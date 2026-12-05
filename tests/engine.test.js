@@ -36,7 +36,6 @@ function makeWorld() {
   const log = [];
   const playing = new Map();
   const audio = {
-    unlock: () => Promise.resolve(true),
     play: (key) => new Promise((resolve) => {
       log.push(key);
       const id = clock.setTimeout(() => { playing.delete(key); resolve('ended'); }, DURATION[key]);

@@ -1,60 +1,35 @@
-// Audio bank — ห่อ <audio> ทุกตัวไว้หลัง key (ดู sounds ใน js/profiles.js)
-// รวมกฎของ iOS ไว้ที่เดียว:
-//   - สิทธิ์เล่นเสียงให้ "ราย element" และต้องขอภายใน user gesture → unlock() จำผลแยกรายตัว ตัวที่พลาดจะลองใหม่ครั้งหน้า
-//   - play() resolve เสมอ ('ended' | 'error' | 'blocked' | 'timeout' | 'cancelled') ไม่มีวันค้าง
-//   - stop/stopAll ปลด promise ที่ค้างอยู่ทันทีด้วย 'cancelled' จึงไม่มี listener หรือ watchdog ตกค้างข้ามรอบ
+// Audio bank — เสียงทุกคลิปเล่นผ่าน <audio> ตัวเดียว แล้วสลับ src เอา (key ดู sounds ใน js/profiles.js)
+//
+// ทำไมตัวเดียว: iOS ให้สิทธิ์เล่นเสียง "ราย element" และต้องเริ่มจาก user gesture
+// แบบเดิมมี element ละคลิป แล้วไล่ปลดล็อกทุกตัวพร้อมกันตอนกดเริ่ม (mute → play → pause) ซึ่งบน iPad
+// ครั้งแรกที่ไฟล์ยังไม่โหลด การปลดล็อกแข่งกันเองจนเสียงนำถูกบล็อก
+// ตัวเดียวไม่ต้องปลดล็อกอะไรเลย: ระฆังถูกเล่นตรงๆ ในจังหวะกดปุ่ม element นี้จึงได้สิทธิ์ทันที
+// แล้วคลิปถัดไป (เสียงนำ, ระฆังท้าย, เตือนหลับ) ก็เล่นต่อบน element เดิมได้โดยไม่ต้องมี gesture อีก
+//
+// กติกา:
+//   - play() resolve เสมอ: 'ended' | 'error' | 'blocked' | 'timeout' | 'cancelled' ไม่มีวันค้าง
+//   - เล่นได้ทีละคลิป play() ใหม่จะยกเลิกคลิปเดิม; fire() เล่นเฉพาะตอนว่าง (ไม่ตัดเสียงที่กำลังเล่น)
+//   - การเล่นครั้งแรกของหน้าต้องถูกเรียกแบบ synchronous ภายใน click handler
 (function (root) {
   'use strict';
 
-  function createAudioBank(sounds) {
-    const elements = {};
-    const unlocked = new Set();
-    const pending = new Map(); // key -> finish(reason) ของ play() ที่ยังไม่จบ
-    const unlocking = new Set(); // กำลัง unlock อยู่ ห้ามไป pause() ไม่งั้น iOS ไม่ให้สิทธิ์
-    let unlockPromise = null;
+  function createAudioBank(sounds, options) {
+    const log = (options && options.log) || function () {};
+    const audio = document.createElement('audio');
+    audio.id = 'sound-main';
+    audio.preload = 'auto';
+    document.body.appendChild(audio);
 
-    Object.keys(sounds).forEach((key) => {
-      const audio = document.createElement('audio');
-      audio.id = 'sound-' + key;
-      audio.preload = 'auto';
-      audio.src = sounds[key];
-      document.body.appendChild(audio);
-      elements[key] = audio;
-    });
+    let currentKey = null;
+    let pendingFinish = null; // finish(reason) ของ play() ที่ยังไม่จบ
 
-    function unlock() {
-      if (unlockPromise) return unlockPromise;
-      const keys = Object.keys(elements).filter((key) =>
-        !unlocked.has(key) && elements[key].paused && !pending.has(key));
-      if (keys.length === 0) return Promise.resolve(true);
-
-      unlockPromise = Promise.all(keys.map(async (key) => {
-        const audio = elements[key];
-        const prevMuted = audio.muted;
-        unlocking.add(key);
-        try {
-          audio.muted = true;
-          await audio.play();
-          audio.pause();
-          try { audio.currentTime = 0; } catch (e) { /* ignore */ }
-          unlocked.add(key);
-        } catch (error) {
-          console.warn('Unlock play prevented', key, error);
-        } finally {
-          unlocking.delete(key);
-          audio.muted = prevMuted;
-        }
-      })).then(() => {
-        unlockPromise = null;
-        return unlocked.size > 0;
-      });
-      return unlockPromise;
+    function isBusy() {
+      return pendingFinish !== null;
     }
 
     function play(key) {
-      const audio = elements[key];
-      if (!audio) return Promise.resolve('error');
-      if (pending.has(key)) pending.get(key)('cancelled');
+      if (!sounds[key]) return Promise.resolve('error');
+      if (pendingFinish) pendingFinish('cancelled');
 
       return new Promise((resolve) => {
         let settled = false;
@@ -67,11 +42,15 @@
           audio.removeEventListener('ended', onEnded);
           audio.removeEventListener('error', onError);
           audio.removeEventListener('loadedmetadata', armWatchdog);
-          if (pending.get(key) === finish) pending.delete(key);
+          if (pendingFinish === finish) pendingFinish = null;
+          log(key + ' → ' + reason);
           resolve(reason);
         };
         const onEnded = () => finish('ended');
-        const onError = () => finish('error');
+        const onError = () => {
+          log(key + ' media error code=' + (audio.error && audio.error.code));
+          finish('error');
+        };
 
         function armWatchdog() {
           clearTimeout(watchdog);
@@ -79,50 +58,58 @@
           const durationMs = isFinite(audio.duration) && audio.duration > 0
             ? audio.duration * 1000
             : 180000;
-          watchdog = setTimeout(() => {
-            console.warn('Audio watchdog fired for', key);
-            finish('timeout');
-          }, durationMs + 5000);
+          watchdog = setTimeout(() => finish('timeout'), durationMs + 5000);
         }
 
-        pending.set(key, finish);
+        pendingFinish = finish;
         // ผูก 'ended' ก่อน play() เสมอ คลิปสั้นจะได้ไม่หลุด
         audio.addEventListener('ended', onEnded);
         audio.addEventListener('error', onError);
         audio.addEventListener('loadedmetadata', armWatchdog);
+
+        if (currentKey !== key) {
+          audio.src = sounds[key];
+          currentKey = key;
+        } else {
+          try { audio.currentTime = 0; } catch (e) { /* not seekable yet */ }
+        }
         armWatchdog();
 
-        try { audio.currentTime = 0; } catch (e) { /* not seekable yet */ }
+        log(key + ' play()');
         const playPromise = audio.play();
         if (playPromise !== undefined) {
           playPromise.catch((e) => {
             if (settled) return; // ถูก stop ไปก่อนแล้ว (AbortError) ไม่ใช่การบล็อก
-            console.error('Playback blocked for', key, e);
-            finish('blocked');
+            log(key + ' play() rejected: ' + (e && e.name));
+            finish(e && e.name === 'NotAllowedError' ? 'blocked' : 'error');
           });
         }
       });
     }
 
-    // เล่นแบบไม่รอผล (เตือนหลับ, ปุ่มเสียงนำแบบกดเอง)
+    // เล่นแบบไม่รอผล และไม่ตัดเสียงที่กำลังเล่นอยู่ (เตือนหลับ, ทดสอบเสียง)
     function fire(key) {
-      play(key);
-    }
-
-    function stop(key) {
-      const audio = elements[key];
-      if (!audio) return;
-      if (pending.has(key)) pending.get(key)('cancelled');
-      if (unlocking.has(key)) return;
-      if (!audio.paused) audio.pause();
-      try { audio.currentTime = 0; } catch (e) { /* ignore */ }
+      if (isBusy()) {
+        log(key + ' skipped (busy)');
+        return Promise.resolve('skipped');
+      }
+      return play(key);
     }
 
     function stopAll() {
-      Object.keys(elements).forEach(stop);
+      if (pendingFinish) pendingFinish('cancelled');
+      if (!audio.paused) audio.pause();
     }
 
-    return { unlock, play, fire, stop, stopAll, elements };
+    function stop(key) {
+      if (currentKey === key) stopAll();
+    }
+
+    function playingKey() {
+      return isBusy() ? currentKey : null;
+    }
+
+    return { play, fire, stop, stopAll, isBusy, playingKey };
   }
 
   root.SamathiAudio = { createAudioBank };

@@ -536,7 +536,7 @@
  <body>
   <div class="timer-wrapper">
    <div class="timer-card" style="position: relative;">
-    <div style="position: absolute; top: 15px; right: 20px; font-size: 0.85em; color: #9ca3af; font-weight: 600; letter-spacing: 1px;">v1.22</div>
+    <div style="position: absolute; top: 15px; right: 20px; font-size: 0.85em; color: #9ca3af; font-weight: 600; letter-spacing: 1px;">v1.23</div>
     <h1 id="mainTitle">จับเวลาสมาธิ</h1>
     <div class="display-mode-toggle"><button class="mode-btn active" id="digitalMode">⏱️ จับเวลา</button> <button class="mode-btn" id="clockMode">🕐 นาฬิกา</button> <a href="./index_old.html" target="_blank" class="mode-btn">แอพเดิม</a>
     </div>
@@ -677,6 +677,7 @@
     }
 
     function setGuideStatus(text, isWarning) {
+      if (text) debug('status: ' + text);
       guideStatus.textContent = text || '';
       guideStatus.classList.toggle('show', !!text);
       guideStatus.classList.toggle('warn', !!isWarning);
@@ -688,7 +689,23 @@
       setTimeout(() => notification.classList.remove('show'), 3000);
     }
 
-    const bank = SamathiAudio.createAudioBank(CONFIG.sounds);
+    // เปิดด้วย ?debug=1 เพื่อดู log ของเสียงบนจอ (ใช้ไล่ปัญหาบน iPhone/iPad ที่เปิด console ไม่ได้)
+    let debugLog = null;
+    if (new URLSearchParams(location.search).get('debug') === '1') {
+      debugLog = document.createElement('pre');
+      debugLog.id = 'debugLog';
+      debugLog.style.cssText = 'margin:20px 0 0;padding:10px;border-radius:10px;background:#111827;color:#a7f3d0;font-size:12px;text-align:left;white-space:pre-wrap;max-height:260px;overflow:auto;';
+      document.querySelector('.timer-card').appendChild(debugLog);
+    }
+    const startedAt = Date.now();
+    function debug(text) {
+      console.log('[audio]', text);
+      if (!debugLog) return;
+      debugLog.textContent += `${((Date.now() - startedAt) / 1000).toFixed(1)}s ${text}\n`;
+      debugLog.scrollTop = debugLog.scrollHeight;
+    }
+
+    const bank = SamathiAudio.createAudioBank(CONFIG.sounds, { log: debug });
     const engine = SamathiEngine.createEngine({
       audio: bank,
       wakeLock: { enable: enableWakeLock, disable: disableWakeLock },
@@ -762,10 +779,9 @@
     function playManualGuide(which) {
       const guide = engine.getState().profile.guide;
       if (!guide) return;
-      // สองปุ่มนี้ไม่เล่นซ้อนกัน: กดอันหนึ่งจะหยุดอีกอัน
-      bank.stop(guide.start.sound);
-      bank.stop(guide.end.sound);
-      bank.fire(guide[which].sound);
+        const busyWith = bank.playingKey();
+      if (busyWith && busyWith !== guide.start.sound && busyWith !== guide.end.sound) return; // ไม่ตัดระฆัง/เสียงของ session
+      bank.play(guide[which].sound);
     }
 
     // Real-time clock mode
@@ -803,10 +819,8 @@
     }
 
     async function testSound() {
-      // Doubles as an audio unlock: this runs inside a click, so tapping it once
-      // grants every clip permission to play later on iOS.
-      await bank.unlock();
-      const result = await bank.play('chime');
+      // fire: ไม่ตัดเสียงนำที่กำลังเล่นอยู่กลาง session
+      const result = await bank.fire('chime');
       if (result === 'blocked') {
         const text = CONFIG.messages.testBlocked;
         setGuideStatus(text, true);

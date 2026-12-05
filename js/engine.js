@@ -7,7 +7,7 @@
 // กฎที่ห้ามทำหาย (ที่มาอยู่ใน CLAUDE.md หัวข้อ iOS):
 //   - นับเวลาจาก deadline ของนาฬิกาจริงเสมอ ห้ามนับจากจำนวน tick
 //   - ทุก await ต้องเช็ก run ซ้ำ ลำดับเสียงที่ถูกยกเลิกแล้วห้ามกลับมาทำอะไรต่อ
-//   - wakeLock.enable() ต้องถูกเรียกแบบ synchronous ภายใน start() (user gesture)
+//   - wakeLock.enable() และ audio.play('chime') ต้องถูกเรียกแบบ synchronous ภายใน start() (user gesture)
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.SamathiEngine = factory();
@@ -152,22 +152,19 @@
       if (phase === PHASE.PAUSED) {
         // ดำเนินการต่อ = session เดิม ไม่มีระฆัง ไม่มีเสียงนำซ้ำ
         run++;
-        audio.unlock();
         beginCounting();
         return;
       }
 
-      // เริ่มรอบใหม่ (จาก idle, done หรือกดเริ่มซ้อนระหว่างเสียงนำท้าย): ล้างของเก่าก่อน unlock
-      // เพราะ stopAll() หลัง unlock จะไป abort การ unlock บน iOS
+      // เริ่มรอบใหม่ (จาก idle, done หรือกดเริ่มซ้อนระหว่างเสียงนำท้าย)
       halt();
       const myRun = run;
       remainingSec = totalSec;
       phase = PHASE.OPENING;
       emit();
 
-      await audio.unlock();
-      if (myRun !== run) return;
-
+      // ห้ามมี await คั่นก่อนบรรทัดนี้: ระฆังต้องถูกสั่งเล่นภายใน gesture แบบ synchronous
+      // เพื่อให้ iOS ให้สิทธิ์ <audio> — คลิปถัดๆ ไปของรอบนี้อาศัยสิทธิ์เดียวกัน
       const chimeResult = await audio.play('chime');
       if (myRun !== run) return;
 

@@ -14,6 +14,8 @@ python3 -m http.server 8000      # serve locally; open http://localhost:8000
 
 There is no linter or build, and the only automated test is `node tests/engine.test.js`. `test-script.md` is a **manual QA checklist in Thai that must be walked through before every deploy** — it covers the timer flow, sleep alert, guided audio, wake lock, the PWA update toast, and offline mode.
 
+Open the page with `?debug=1` to get an on-screen log of every audio call and status message — the way to diagnose an iPhone/iPad without a console.
+
 ## Deploying
 
 Push to `main` → GitHub Actions (`.github/workflows/deploy.yml`) runs `wrangler pages deploy .` to Cloudflare Pages. The README says `master`; that is stale — the branch is `main`.
@@ -38,7 +40,7 @@ Three plain scripts (no modules, no build) plus the page:
 |---|---|
 | `js/profiles.js` | **Data only.** Every practice mode ("แบบ") is one profile: label, minutes, optional `guide` (opening/closing clips, the walk-back `delayMs`, status texts, button labels, theme). Also the `sounds` map and shared messages. Adding or changing a mode happens here and nowhere else. |
 | `js/engine.js` | **The session state machine.** `idle → opening → counting → closing → done`, plus `paused`. Knows nothing about the DOM or about any particular mode; it only reads the selected profile. Audio, wake lock and clock are injected, so it runs under Node. |
-| `js/audio.js` | **The audio bank.** Creates one `<audio>` per entry in `sounds` and owns every iOS audio rule (per-element unlock, `play()` that always resolves, cancellation). |
+| `js/audio.js` | **The audio bank.** One single `<audio>` element; every clip plays through it by swapping `src`. Owns the iOS audio rules (`play()` that always resolves, cancellation, one clip at a time). |
 | `index.html` | CSS, markup and UI glue: builds the preset buttons from the profiles and redraws from the state the engine emits. Also the wake lock and service-worker registration. |
 
 ```bash
@@ -65,14 +67,14 @@ Invariants in the engine — each one is a bug that already happened once:
 
 - **`run` generation counter.** Pause, reset, selecting a profile, starting and finishing all bump it; every `await` in a sequence re-checks it and bails. Only the sequence that still owns `run` may start the countdown.
 - **`start()` is ignored while `opening` or `counting`**, and a fresh start always restores the full duration first (starting from a finished session used to hang at 00:00).
-- **`audio.play()` always resolves** — `ended`, `error`, `blocked`, `timeout` (watchdog) or `cancelled` (stopped). Stopping a clip settles its promise immediately, so no listener or watchdog survives into the next session.
+- **`audio.play()` always resolves** — `ended`, `error`, `blocked`, `timeout` (watchdog) or `cancelled` (stopped or replaced by another clip). `audio.fire()` plays only when nothing else is playing, so the sleep alert and "ทดสอบเสียง" never cut a guide. Stopping a clip settles its promise immediately, so no listener or watchdog survives into the next session.
 - **`wait()`** is a `setTimeout` that records its wall-clock due time; `engine.sync()` (called on `visibilitychange`) fires it late if the OS froze the page through it. Used for the 30-second walk-back gap.
 
 ## iOS is the constraint that shapes this code
 
 Most of the non-obvious code exists because of Safari on iPhone. Before changing anything in the timer or audio path, know these:
 
-- **Audio permission is per `<audio>` element and only granted inside a user gesture.** Any element that will later be started from a timer or an `ended` handler must have `play()` called on it during a click first — this is what `unlock()` in `js/audio.js` is for; it tracks success per element and retries the ones that failed on the next gesture. Getting this wrong silently drops the guide audio on iPhone while working fine on Android.
+- **Audio permission is per `<audio>` element and only granted inside a user gesture.** That is why the app uses **one** `<audio>` element for everything: `engine.start()` calls `audio.play('chime')` synchronously inside the click (no `await` before it), which blesses that element, and the guide, closing chime and sleep alert then reuse it without a gesture. The earlier design had one element per clip and unlocked them all in parallel with muted `play()` → `pause()`; on a first visit to an iPad, before the files were loaded, that left the guide blocked. Do not add a second `<audio>` element or an `await` before the first `play()`. Getting this wrong silently drops the guide audio on iPhone/iPad while working fine on Android and desktop.
 - **Timers stop when the page is hidden or the screen is off.** Never count seconds by decrementing on each tick; always recompute against a wall-clock `deadline`. The same applies to `setTimeout` — hence `wait()` in the engine.
 - **The wake lock is dropped whenever the page is hidden and is never restored automatically.** The `visibilitychange` handler re-acquires it and resyncs the clock. It is held through the closing guide, not released when the countdown hits zero.
 - **Wake Lock API and service workers need a secure context.** Over plain HTTP on a LAN or public IP, `navigator.wakeLock` is absent (NoSleep.js takes over) and the SW will not register, so those two features cannot be tested that way — use HTTPS.
