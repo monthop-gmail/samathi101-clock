@@ -81,13 +81,15 @@ const tests = {
     assert.strictEqual(w.s().remainingSec, 1800);
     await w.advance(300);
     assert.strictEqual(w.s().phase, PHASE.COUNTING);
-    await w.advance(1800 * 1000 + 2400);
-    assert.ok(w.playing.has('sitEnd'), 'เสียงนำท้ายต้องต่อจากระฆังทันที');
+    await w.advance(1800 * 1000 + 2400 + 4900);
+    assert.ok(!w.playing.has('sitEnd'), 'ต้องเว้น 5 วินาทีหลังระฆัง');
+    await w.advance(100);
+    assert.ok(w.playing.has('sitEnd'));
     await w.advance(74600);
     assert.strictEqual(w.s().phase, PHASE.DONE);
   },
 
-  async 'เดินจงกรม: เว้น 30 วินาทีก่อนแผ่เมตตา และใช้กับเวลาที่ปรับเองได้'() {
+  async 'เดินจงกรม: เว้น 15 วินาทีก่อนแผ่เมตตา และใช้กับเวลาที่ปรับเองได้'() {
     const w = makeWorld();
     w.engine.select(profile('walk'), 1);
     assert.strictEqual(w.s().guideEnabled, true);
@@ -95,7 +97,7 @@ const tests = {
     await w.advance(2400 + 15200 + 60000 + 2400);
     assert.strictEqual(w.s().phase, PHASE.CLOSING);
     assert.ok(!w.playing.has('walkEnd'));
-    await w.advance(29900);
+    await w.advance(14900);
     assert.ok(!w.playing.has('walkEnd'));
     await w.advance(100);
     assert.ok(w.playing.has('walkEnd'));
@@ -176,7 +178,7 @@ const tests = {
     assert.ok(!w.wake.on);
   },
 
-  async 'sync() ระหว่างช่วงเว้น 30 วินาที: ไม่ยิงเสียงแผ่เมตตาก่อนเวลา'() {
+  async 'sync() ระหว่างช่วงเว้นหลังระฆัง: ไม่ยิงเสียงแผ่เมตตาก่อนเวลา'() {
     const w = makeWorld();
     w.engine.select(profile('walk'), 1);
     w.engine.setGuideEnabled(true);

@@ -53,7 +53,7 @@ Run it after any change to `js/engine.js` or `js/profiles.js`. It does not cover
 
 **The profile drives the guide audio.** Selecting a profile that has a `guide` turns the guide on; the single guide toggle and the two manual buttons take their labels and colour from that profile and are hidden for profiles without one. "ปรับเวลาเอง" only overrides the duration of the selected profile (`engine.select(profile, minutes)`), so a 1-minute walking session still gets its guide, and reset returns to that custom duration.
 
-**A session is an audio sequence, not just a countdown.** Start is `chime → opening guide → countdown`, and the countdown deliberately does not begin until the guide finishes, so the meditation gets its full 30 minutes. End is `chime → closing guide`, with a 30-second silent gap first in walking mode so the practitioner can walk back to their starting point. Clip lengths matter when reasoning about the flow:
+**A session is an audio sequence, not just a countdown.** Start is `chime → opening guide → countdown`, and the countdown deliberately does not begin until the guide finishes, so the meditation gets its full 30 minutes. End is `chime → silent gap → closing guide`; the gap is the profile's `guide.end.delayMs` — 15 seconds in walking mode so the practitioner can walk back to their starting point, 5 seconds in sitting mode. Clip lengths matter when reasoning about the flow:
 
 | clip | length | clip | length |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Invariants in the engine — each one is a bug that already happened once:
 - **`run` generation counter.** Pause, reset, selecting a profile, starting and finishing all bump it; every `await` in a sequence re-checks it and bails. Only the sequence that still owns `run` may start the countdown.
 - **`start()` is ignored while `opening` or `counting`**, and a fresh start always restores the full duration first (starting from a finished session used to hang at 00:00).
 - **`audio.play()` always resolves** — `ended`, `error`, `blocked`, `timeout` (watchdog) or `cancelled` (stopped or replaced by another clip). `audio.fire()` plays only when nothing else is playing, so the sleep alert and "ทดสอบเสียง" never cut a guide. Stopping a clip settles its promise immediately, so no listener or watchdog survives into the next session.
-- **`wait()`** is a `setTimeout` that records its wall-clock due time; `engine.sync()` (called on `visibilitychange`) fires it late if the OS froze the page through it. Used for the 30-second walk-back gap.
+- **`wait()`** is a `setTimeout` that records its wall-clock due time; `engine.sync()` (called on `visibilitychange`) fires it late if the OS froze the page through it. Used for the gap before the closing guide.
 
 ## iOS is the constraint that shapes this code
 
