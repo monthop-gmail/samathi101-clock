@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A Thai Buddhist meditation timer PWA (เดินจงกรม / นั่งสมาธิ) served as a **static site with no build step** — no `package.json`, no bundler, no framework. The entire live app is one file, `index.html`, containing its own CSS, HTML and JS. The only script dependency is `js/NoSleep.min.js`.
+A Thai Buddhist meditation timer PWA (เดินจงกรม / นั่งสมาธิ) served as a **static site with no build step** — no `package.json`, no bundler, no framework. The live app is `index.html` (CSS, markup, UI glue) plus three plain scripts in `js/` — see Architecture. The only third-party dependency is `js/NoSleep.min.js`.
 
 ## Commands
 
@@ -12,9 +12,7 @@ A Thai Buddhist meditation timer PWA (เดินจงกรม / นั่ง
 python3 -m http.server 8000      # serve locally; open http://localhost:8000
 ```
 
-There is no test runner, linter, or build. `test-script.md` is a **manual QA checklist in Thai that must be walked through before every deploy** — it covers the timer flow, sleep alert, guided audio, wake lock, the PWA update toast, and offline mode.
-
-For logic that can be reasoned about in isolation (countdown math, sequence state), extract it into a throwaway Node script rather than trying to run the page headlessly.
+There is no linter or build, and the only automated test is `node tests/engine.test.js`. `test-script.md` is a **manual QA checklist in Thai that must be walked through before every deploy** — it covers the timer flow, sleep alert, guided audio, wake lock, the PWA update toast, and offline mode.
 
 ## Deploying
 
@@ -24,7 +22,7 @@ Push to `main` → GitHub Actions (`.github/workflows/deploy.yml`) runs `wrangle
 
 ## Frozen files — do not modify
 
-`index.html` is the app. These are kept deliberately as a **stable known-good fallback** and must not be edited, refactored, or "cleaned up", even though they lack the current features:
+`index.html` + `js/` is the app. These are kept deliberately as a **stable known-good fallback** and must not be edited, refactored, or "cleaned up", even though they lack the current features:
 
 - `index_old.html` — the legacy W3.CSS app, linked from the live app as the "แอพเดิม" button
 - `index_th.html`, `index_en.html`, `index_dev.html` — copies of the legacy app
@@ -34,9 +32,24 @@ They are useful as a reference: the legacy app's countdown (`index_old.html:440`
 
 ## Architecture
 
-All state is plain globals near the top of the script in `index.html` — `remainingSeconds`, `deadline`, `isRunning`, `activePresetId`, and the guide/alert toggles. **Nothing is persisted**: there is no localStorage, so dark mode and every toggle reset on reload.
+Three plain scripts (no modules, no build) plus the page:
 
-**Presets drive the guide audio.** `setTimer()` is the hub: choosing `preset2` (เดินจงกรม) or `preset3` (นั่งสมาธิ) auto-enables the matching guide; every other preset disables both. Turning a guide off is what reveals the manual "เปิดเสียงนำ…" buttons for that preset.
+| file | role |
+|---|---|
+| `js/profiles.js` | **Data only.** Every practice mode ("แบบ") is one profile: label, minutes, optional `guide` (opening/closing clips, the walk-back `delayMs`, status texts, button labels, theme). Also the `sounds` map and shared messages. Adding or changing a mode happens here and nowhere else. |
+| `js/engine.js` | **The session state machine.** `idle → opening → counting → closing → done`, plus `paused`. Knows nothing about the DOM or about any particular mode; it only reads the selected profile. Audio, wake lock and clock are injected, so it runs under Node. |
+| `js/audio.js` | **The audio bank.** Creates one `<audio>` per entry in `sounds` and owns every iOS audio rule (per-element unlock, `play()` that always resolves, cancellation). |
+| `index.html` | CSS, markup and UI glue: builds the preset buttons from the profiles and redraws from the state the engine emits. Also the wake lock and service-worker registration. |
+
+```bash
+node tests/engine.test.js        # state-machine tests with a fake clock and fake audio
+```
+
+Run it after any change to `js/engine.js` or `js/profiles.js`. It does not cover real audio, wake lock or iOS behaviour — `test-script.md` still does.
+
+**Nothing is persisted**: there is no localStorage, so dark mode and every toggle reset on reload.
+
+**The profile drives the guide audio.** Selecting a profile that has a `guide` turns the guide on; the single guide toggle and the two manual buttons take their labels and colour from that profile and are hidden for profiles without one. "ปรับเวลาเอง" only overrides the duration of the selected profile (`engine.select(profile, minutes)`), so a 1-minute walking session still gets its guide, and reset returns to that custom duration.
 
 **A session is an audio sequence, not just a countdown.** Start is `chime → opening guide → countdown`, and the countdown deliberately does not begin until the guide finishes, so the meditation gets its full 30 minutes. End is `chime → closing guide`, with a 30-second silent gap first in walking mode so the practitioner can walk back to their starting point. Clip lengths matter when reasoning about the flow:
 
@@ -48,18 +61,19 @@ All state is plain globals near the top of the script in `index.html` — `remai
 
 So a "30 minute" sitting session actually runs ~32 minutes wall-clock, and the clock sits frozen at 30:00 for ~53 seconds at the start. The status line under the dial exists to explain that hold to the user.
 
-Supporting pieces, all in `index.html`:
+Invariants in the engine — each one is a bug that already happened once:
 
-- `playToEnd()` — plays one clip and resolves when it truly ends. Attaches its `ended` listener *before* `play()`, and carries a watchdog so a swallowed event or a blocked `play()` can never hang the sequence.
-- `sequenceToken` — a generation counter. Pause, reset, preset change, and starting a new session all bump it; every step of an in-flight sequence re-checks it and bails, so a stale sequence can never resume over a newer one.
-- `scheduleResilient()` — a `setTimeout` that also records its wall-clock due time, so it still fires on return if the OS froze the page through it (used for the 30-second walk-back gap).
+- **`run` generation counter.** Pause, reset, selecting a profile, starting and finishing all bump it; every `await` in a sequence re-checks it and bails. Only the sequence that still owns `run` may start the countdown.
+- **`start()` is ignored while `opening` or `counting`**, and a fresh start always restores the full duration first (starting from a finished session used to hang at 00:00).
+- **`audio.play()` always resolves** — `ended`, `error`, `blocked`, `timeout` (watchdog) or `cancelled` (stopped). Stopping a clip settles its promise immediately, so no listener or watchdog survives into the next session.
+- **`wait()`** is a `setTimeout` that records its wall-clock due time; `engine.sync()` (called on `visibilitychange`) fires it late if the OS froze the page through it. Used for the 30-second walk-back gap.
 
 ## iOS is the constraint that shapes this code
 
 Most of the non-obvious code exists because of Safari on iPhone. Before changing anything in the timer or audio path, know these:
 
-- **Audio permission is per `<audio>` element and only granted inside a user gesture.** Any element that will later be started from a timer or an `ended` handler must have `play()` called on it during a click first — this is what `unlockAudioForMobile()` is for, and why it must not skip any element. Getting this wrong silently drops the guide audio on iPhone while working fine on Android.
-- **Timers stop when the page is hidden or the screen is off.** Never count seconds by decrementing on each tick; always recompute against a wall-clock `deadline`. The same applies to `setTimeout` — hence `scheduleResilient()`.
+- **Audio permission is per `<audio>` element and only granted inside a user gesture.** Any element that will later be started from a timer or an `ended` handler must have `play()` called on it during a click first — this is what `unlock()` in `js/audio.js` is for; it tracks success per element and retries the ones that failed on the next gesture. Getting this wrong silently drops the guide audio on iPhone while working fine on Android.
+- **Timers stop when the page is hidden or the screen is off.** Never count seconds by decrementing on each tick; always recompute against a wall-clock `deadline`. The same applies to `setTimeout` — hence `wait()` in the engine.
 - **The wake lock is dropped whenever the page is hidden and is never restored automatically.** The `visibilitychange` handler re-acquires it and resyncs the clock. It is held through the closing guide, not released when the countdown hits zero.
 - **Wake Lock API and service workers need a secure context.** Over plain HTTP on a LAN or public IP, `navigator.wakeLock` is absent (NoSleep.js takes over) and the SW will not register, so those two features cannot be tested that way — use HTTPS.
 - **The ring/silent switch still mutes `<audio>` entirely**, regardless of code. This is unhandled; the app only shows a hint telling the user to turn silent mode off.

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samathi-clock-v1.21';
+const CACHE_NAME = 'samathi-clock-v1.22';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,10 @@ const STATIC_ASSETS = [
   './walk-end.mp3',
   './sit-start.mp3',
   './sit-end.mp3',
-  './js/NoSleep.min.js'
+  './js/NoSleep.min.js',
+  './js/profiles.js',
+  './js/audio.js',
+  './js/engine.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -19,10 +22,9 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then((cache) => {
         console.log('Opened cache');
+        // Deliberately not caught: if any asset fails to download the install must
+        // fail, so the previous worker and its complete cache stay in charge.
         return cache.addAll(STATIC_ASSETS);
-      })
-      .catch((err) => {
-        console.error('Failed to cache static assets during install', err);
       })
   );
   self.skipWaiting();

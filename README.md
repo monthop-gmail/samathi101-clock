@@ -9,7 +9,7 @@
 ## 🎯 ฟีเจอร์หลัก (Features)
 1. **ระบบจับเวลาสมาธิ (Meditation Timer)**
    - โหมดวิทิสาสมาธิ, เดินจงกรม, นั่งสมาธิ และจับเวลาทั่วไป
-   - สามารถปรับตั้งเวลาเองได้ตามต้องการ (Custom Timer)
+   - สามารถปรับตั้งเวลาเองได้ตามต้องการ (Custom Timer) โดยเป็นการปรับเวลาของแบบที่เลือกอยู่ เสียงนำของแบบนั้นยังทำงานตามเดิม
 
 2. **ระบบเสียงช่วยเหลือ (Audio Guides & Alerts)**
    - เสียงระฆังเตือนเมื่อเริ่มและจบการทำสมาธิ
@@ -65,7 +65,11 @@
 ---
 
 ## 🛠 เทคโนโลยีที่ใช้ (Tech Stack)
-- **Frontend:** HTML5, CSS3, JavaScript (ES6+) — ไม่มี framework และไม่มีขั้นตอน build ตัวแอปอยู่ในไฟล์ `index.html` ไฟล์เดียว
+- **Frontend:** HTML5, CSS3, JavaScript (ES6+) — ไม่มี framework และไม่มีขั้นตอน build
+  - `js/profiles.js` — นิยามของแต่ละแบบ (วิทิสา / เดินจงกรม / นั่งสมาธิ / จับเวลา) เพิ่มหรือแก้แบบที่ไฟล์นี้ไฟล์เดียว
+  - `js/engine.js` — engine ของ session (ระฆัง → เสียงนำ → นับถอยหลัง → ปิดท้าย) ใช้ร่วมกันทุกแบบ ทดสอบด้วย `node tests/engine.test.js`
+  - `js/audio.js` — จัดการไฟล์เสียงและข้อจำกัดของ iOS
+  - `index.html` — หน้าจอและปุ่มต่างๆ
 - **Offline Capabilities:** Service Worker API, Cache API
 - **Screen Wake Lock:** Screen Wake Lock API พร้อม NoSleep.js เป็นตัวสำรอง
 - **Deployment & Hosting:** Cloudflare Pages (ผสานการทำงานกับ GitHub Actions)

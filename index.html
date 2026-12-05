@@ -8,7 +8,6 @@
   <meta name="theme-color" content="#667eea">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <script src="/_sdk/element_sdk.js"></script>
   <!-- Google Analytics (UA-142087372-1) removed: Universal Analytics shut down July 2023 -->
   <!-- NOTE: Removed Tone.js, using standard HTML Audio for external MP3 -->
   <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script> -->
@@ -256,8 +255,14 @@
         color: white;
     }
     
-    .control-btn-walk-guide.active {
+    .control-btn-walk-guide.active,
+    .control-btn-walk-guide.manual {
         background: #6366f1; /* indigo-500 (On state) */
+    }
+
+    .control-btn.manual {
+        padding: 10px 20px;
+        min-width: 0;
     }
     
     .control-btn-walk-guide:hover {
@@ -272,7 +277,8 @@
         color: white;
     }
     
-    .control-btn-sit-guide.active {
+    .control-btn-sit-guide.active,
+    .control-btn-sit-guide.manual {
         background: #f59e0b; /* amber-500 (On state) */
     }
     
@@ -526,12 +532,11 @@
     }
   </style>
   <style>@view-transition { navigation: auto; }</style>
-  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
  </head>
  <body>
   <div class="timer-wrapper">
    <div class="timer-card" style="position: relative;">
-    <div style="position: absolute; top: 15px; right: 20px; font-size: 0.85em; color: #9ca3af; font-weight: 600; letter-spacing: 1px;">v1.21</div>
+    <div style="position: absolute; top: 15px; right: 20px; font-size: 0.85em; color: #9ca3af; font-weight: 600; letter-spacing: 1px;">v1.22</div>
     <h1 id="mainTitle">จับเวลาสมาธิ</h1>
     <div class="display-mode-toggle"><button class="mode-btn active" id="digitalMode">⏱️ จับเวลา</button> <button class="mode-btn" id="clockMode">🕐 นาฬิกา</button> <a href="./index_old.html" target="_blank" class="mode-btn">แอพเดิม</a>
     </div>
@@ -550,12 +555,7 @@
      </div>
     </div>
     <div class="guide-status" id="guideStatus"></div>
-    <div class="presets"><button class="preset-btn" id="preset1" data-minutes="5"> <span id="preset1Label">วิทิสาสมาธิ</span><br>
-      5 นาที </button> <button class="preset-btn" id="preset2" data-minutes="30"> <span id="preset2Label">เดินจงกรม</span><br>
-      30 นาที </button> <button class="preset-btn" id="preset3" data-minutes="30"> <span id="preset3Label">นั่งสมาธิ</span><br>
-      30 นาที </button> <button class="preset-btn" id="preset4" data-minutes="15"> <span id="preset4Label">จับเวลา</span><br>
-      15 นาที </button>
-    </div>
+    <div class="presets" id="presets"></div>
     <div class="custom-input-group"><label for="customMinutes" id="customLabel">ปรับเวลาเอง:</label> <input type="number" id="customMinutes" class="custom-input" min="1" max="180" placeholder="นาที"> <button class="preset-btn" id="setCustom">ตั้งค่า</button>
     </div>
     <div class="controls">
@@ -563,12 +563,9 @@
       <button class="control-btn pause-btn" id="pauseBtn" style="display: none;">หยุดชั่วคราว</button> 
       <button class="control-btn control-btn-test" id="testSoundBtn">ทดสอบเสียง</button>
       <button class="control-btn control-btn-toggle" id="sleepAlertToggle">เตือนหลับ: เปิด</button> 
-      <button class="control-btn control-btn-walk-guide" id="walkGuideToggle">เสียงนำก่อนและหลังเดินจงกรม: ปิด</button> 
-      <button class="control-btn control-btn-walk-guide" id="manualWalkStartBtn" style="display: none; padding: 10px 20px; min-width: 0; background: #6366f1;">เปิดเสียงนำก่อนเดินจงกรม</button>
-      <button class="control-btn control-btn-walk-guide" id="manualWalkEndBtn" style="display: none; padding: 10px 20px; min-width: 0; background: #6366f1;">เปิดเสียงนำหลังเดินจงกรม</button>
-      <button class="control-btn control-btn-sit-guide" id="sitGuideToggle">เสียงนำก่อนและหลังนั่งสมาธิ: ปิด</button> <!-- ปุ่มนำนั่งสมาธิใหม่ -->
-      <button class="control-btn control-btn-sit-guide" id="manualSitStartBtn" style="display: none; padding: 10px 20px; min-width: 0; background: #f59e0b;">เปิดเสียงนำก่อนนั่งสมาธิ</button>
-      <button class="control-btn control-btn-sit-guide" id="manualSitEndBtn" style="display: none; padding: 10px 20px; min-width: 0; background: #f59e0b;">เปิดเสียงนำหลังนั่งสมาธิ</button>
+      <button class="control-btn" id="guideToggle" style="display: none;"></button>
+      <button class="control-btn" id="manualGuideStartBtn" style="display: none;"></button>
+      <button class="control-btn" id="manualGuideEndBtn" style="display: none;"></button>
       <button class="control-btn control-btn-dark-mode" id="darkModeToggle">โหมดมืด: ปิด</button>
       <button class="control-btn reset-btn" id="resetBtn">รีเซ็ต</button>
     </div>
@@ -590,45 +587,15 @@
   <style>
    @keyframes slideUp { from { transform: translateX(-50%) translateY(100px); opacity:0; } to { transform: translateX(-50%) translateY(0); opacity:1; } }
   </style>
-  <!-- Hidden audio element for the chime sound (Start/End) -->
-  <audio id="chimeSound" src="./bell-v2.mp3" preload="auto"></audio>
-  <!-- Hidden audio element for the sleep alert sound (Every 5 minutes) -->
-  <audio id="sleepAlertSound" src="./bounce-v2.mp3" preload="auto"></audio>
-  <!-- Hidden audio elements for the walking meditation guide -->
-  <audio id="walkStartSound" src="./walk-start.mp3" preload="auto"></audio>
-  <audio id="walkEndSound" src="./walk-end.mp3" preload="auto"></audio>
-  <!-- Hidden audio elements for the sitting meditation guide (NEW) -->
-  <audio id="sitStartSound" src="./sit-start.mp3" preload="auto"></audio>
-  <audio id="sitEndSound" src="./sit-end.mp3" preload="auto"></audio>
+  <!-- <audio> ทุกตัวถูกสร้างจาก sounds ใน js/profiles.js โดย js/audio.js -->
+  <script src="js/profiles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
   <script>
-    // Configuration
-    const defaultConfig = {
-      main_title: "จับเวลาสมาธิ",
-      preset_1_label: "วิทิสาสมาธิ",
-      preset_2_label: "เดินจงกรม",
-      preset_3_label: "นั่งสมาธิ",
-      preset_4_label: "จับเวลา",
-      custom_timer_label: "ปรับเวลาเอง",
-      background_color: "#667eea",
-      gradient_end_color: "#764ba2",
-      text_color: "#333333",
-      card_background: "#ffffff",
-      accent_color: "#667eea"
-    };
-
-    // Timer state
-    let totalSeconds = 0;
-    let remainingSeconds = 0;
-    let timerInterval = null;
-    let isRunning = false;
-    let isSleepAlertActive = true; // เปิดเตือนหลับเป็นค่าเริ่มต้นเหมือนแอปเดิม
-    let isDarkMode = false;
-    let activePresetId = 'preset4'; // Track which preset is currently set (default 'preset4' = 15 minutes)
-    let isWalkGuideActive = true;
-    let isSitGuideActive = true; // New: Sit guide state
-    let deadline = 0; // Wall-clock timestamp (ms) the countdown ends at
-    let sequenceToken = 0; // Bumped to cancel an in-flight start/end audio sequence
-    const WALK_END_DELAY_MS = 30000; // Time to walk back to the starting point before แผ่เมตตา
+    // UI glue เท่านั้น — กติกาของ session อยู่ใน js/engine.js, นิยามแต่ละแบบอยู่ใน js/profiles.js,
+    // กฎเสียงของ iOS อยู่ใน js/audio.js หน้านี้แค่วาดตาม state ที่ engine ส่งมา
+    const CONFIG = window.SAMATHI_PROFILES;
+    const PHASE = SamathiEngine.PHASE;
 
     // DOM elements
     const timerDisplay = document.getElementById('timerDisplay');
@@ -637,26 +604,17 @@
     const pauseBtn = document.getElementById('pauseBtn');
     const resetBtn = document.getElementById('resetBtn');
     const notification = document.getElementById('notification');
-    const presetButtons = document.querySelectorAll('.preset-btn[data-minutes]');
+    const presetsBox = document.getElementById('presets');
     const customMinutesInput = document.getElementById('customMinutes');
     const setCustomBtn = document.getElementById('setCustom');
-    const chimeSound = document.getElementById('chimeSound'); 
     const testSoundBtn = document.getElementById('testSoundBtn');
     const sleepAlertToggle = document.getElementById('sleepAlertToggle');
-    const sleepAlertSound = document.getElementById('sleepAlertSound');
     const darkModeToggle = document.getElementById('darkModeToggle');
-    const walkGuideToggle = document.getElementById('walkGuideToggle'); 
-    const walkStartSound = document.getElementById('walkStartSound'); 
-    const walkEndSound = document.getElementById('walkEndSound');
-    const manualWalkStartBtn = document.getElementById('manualWalkStartBtn');
-    const manualWalkEndBtn = document.getElementById('manualWalkEndBtn');
-    const sitGuideToggle = document.getElementById('sitGuideToggle'); // New: Sit Guide Toggle
-    const manualSitStartBtn = document.getElementById('manualSitStartBtn');
-    const manualSitEndBtn = document.getElementById('manualSitEndBtn');
-    const sitStartSound = document.getElementById('sitStartSound'); // New: Sit Start Audio
-    const sitEndSound = document.getElementById('sitEndSound'); // New: Sit End Audio
+    const guideToggle = document.getElementById('guideToggle');
+    const manualGuideStartBtn = document.getElementById('manualGuideStartBtn');
+    const manualGuideEndBtn = document.getElementById('manualGuideEndBtn');
     const guideStatus = document.getElementById('guideStatus');
-    
+
     // Display mode elements
     const digitalDisplay = document.getElementById('digitalDisplay');
     const clockDisplay = document.getElementById('clockDisplay');
@@ -665,22 +623,18 @@
     const clockTimeDisplay = document.getElementById('clockTimeDisplay');
     const minuteHand = document.getElementById('minuteHand');
     const hourHand = document.getElementById('hourHand');
-    
-    let displayMode = 'digital'; // 'digital' or 'clock'
 
-    // Progress circle constants
     const circumference = 2 * Math.PI * 140;
     const body = document.body;
+    let isDarkMode = false;
 
-    // Wake Lock: prevent screen from sleeping while timer is running
+    // Wake Lock: prevent screen from sleeping while a session is in progress
     let wakeLock = null;
     let wakeLockWanted = false; // true while a session (or its closing guide) is in progress
     const noSleep = new NoSleep();
 
     function enableWakeLock() {
       wakeLockWanted = true;
-      // Already holding a live lock? Nothing to do for the native API path —
-      // but still re-prime NoSleep below when the native lock is missing.
       if (wakeLock && !wakeLock.released) {
         // Native lock is live; nothing else required.
       } else if ('wakeLock' in navigator) {
@@ -688,6 +642,11 @@
         // primed synchronously below — on iOS 16.4+ the Wake Lock API exists but
         // can still fail/release, and NoSleep.enable() must run in this gesture.
         navigator.wakeLock.request('screen').then(lock => {
+          if (!wakeLockWanted) {
+            // รีเซ็ตไปแล้วระหว่างที่คำขอยังไม่กลับมา — ปล่อยทิ้ง ไม่งั้นจอจะค้างสว่างตลอด
+            lock.release().catch(() => {});
+            return;
+          }
           wakeLock = lock;
           console.log('Wake Lock: activated (native API)');
           lock.addEventListener('release', () => {
@@ -699,16 +658,15 @@
       }
 
       // Always prime NoSleep during the gesture as a belt-and-suspenders backup.
-      // Harmless when the native API holds; required when it is absent or flaky.
       try {
         noSleep.enable();
-        console.log('Wake Lock: NoSleep.js primed');
       } catch (err) {
         console.warn('NoSleep enable failed:', err);
       }
     }
 
     function disableWakeLock() {
+      if (!wakeLockWanted && !wakeLock) return;
       wakeLockWanted = false;
       if (wakeLock) {
         wakeLock.release().catch(e => console.warn('Wake Lock release failed:', e));
@@ -718,622 +676,202 @@
       console.log('Wake Lock: disabled');
     }
 
-    // iOS/Android drop the wake lock whenever the page is hidden (call, app switch,
-    // manual screen off) and never restore it. Re-acquire it when we come back,
-    // and resync the countdown, which is driven by wall-clock time.
+    function setGuideStatus(text, isWarning) {
+      guideStatus.textContent = text || '';
+      guideStatus.classList.toggle('show', !!text);
+      guideStatus.classList.toggle('warn', !!isWarning);
+    }
+
+    function showNotification() {
+      // Plain setTimeout on purpose: must hide itself even if the closing sequence is cancelled.
+      notification.classList.add('show');
+      setTimeout(() => notification.classList.remove('show'), 3000);
+    }
+
+    const bank = SamathiAudio.createAudioBank(CONFIG.sounds);
+    const engine = SamathiEngine.createEngine({
+      audio: bank,
+      wakeLock: { enable: enableWakeLock, disable: disableWakeLock },
+      messages: CONFIG.messages,
+      sleepAlertEverySec: CONFIG.sleepAlertEverySec,
+      onChange: render,
+      onStatus: setGuideStatus,
+      onFinish: showNotification
+    });
+
+    // iOS/Android drop the wake lock whenever the page is hidden and never restore it.
+    // Re-acquire it when we come back, and resync the countdown against wall-clock time.
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState !== 'visible') return;
       if (wakeLockWanted) enableWakeLock();
-      if (isRunning) tick();
-      flushPendingSchedules();
+      engine.sync();
     });
 
-    // Initialize
-    function init() {
-      progressCircle.style.strokeDasharray = circumference;
-      progressCircle.style.strokeDashoffset = circumference;
-      
-      // Set default time (15 minutes)
-      setTimer(15, 'preset4');
-      document.getElementById('preset4').classList.add('active');
-      
-      // Initialize toggle button texts
-      updateSleepAlertButton();
-      updateDarkModeButton();
-      updateWalkGuideButton();
-      updateSitGuideButton(); // New call
+    function isBusy(state) {
+      return state.phase === PHASE.OPENING || state.phase === PHASE.COUNTING;
     }
 
-    function setTimer(minutes, presetId = 'custom') {
-      // Ensure timer is stopped before setting new time
-      stopTimer();
-      activePresetId = presetId; // Set the active preset ID
-      totalSeconds = minutes * 60;
-      remainingSeconds = totalSeconds;
-      
-      // Auto-toggle guides based on preset logic
-      if (presetId === 'preset2') { // เดินจงกรม
-          isWalkGuideActive = true;
-          isSitGuideActive = false;
-      } else if (presetId === 'preset3') { // นั่งสมาธิ
-          isWalkGuideActive = false;
-          isSitGuideActive = true;
-      } else { // 5 min, 15 min, Custom
-          isWalkGuideActive = false;
-          isSitGuideActive = false;
+    function render(state) {
+      const minutes = Math.floor(state.remainingSec / 60);
+      const seconds = state.remainingSec % 60;
+      timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+      const progress = state.totalSec > 0 ? state.remainingSec / state.totalSec : 0;
+      progressCircle.style.strokeDashoffset = circumference - (progress * circumference);
+
+      const busy = isBusy(state);
+      startBtn.style.display = busy ? 'none' : 'inline-block';
+      pauseBtn.style.display = busy ? 'inline-block' : 'none';
+      startBtn.textContent = state.phase === PHASE.PAUSED ? 'ดำเนินการต่อ' : 'เริ่ม';
+
+      presetsBox.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.classList.toggle('active', !!state.profile && btn.dataset.profile === state.profile.id);
+      });
+
+      sleepAlertToggle.textContent = state.sleepAlert ? 'เตือนหลับ: เปิด' : 'เตือนหลับ: ปิด';
+      sleepAlertToggle.classList.toggle('active', state.sleepAlert);
+
+      renderGuideControls(state);
+    }
+
+    // ปุ่มเสียงนำมีชุดเดียว หน้าตาและข้อความมาจาก profile ที่เลือกอยู่
+    function renderGuideControls(state) {
+      const guide = state.profile && state.profile.guide;
+      if (!guide) {
+        guideToggle.style.display = 'none';
+        manualGuideStartBtn.style.display = 'none';
+        manualGuideEndBtn.style.display = 'none';
+        return;
       }
-      
-      updateWalkGuideButton();
-      updateSitGuideButton();
 
-      updateDisplay();
-      updateProgress();
-      
-      // Update active state
-      presetButtons.forEach(btn => btn.classList.remove('active'));
+      const themeClass = `control-btn-${guide.theme}-guide`;
+      guideToggle.className = `control-btn ${themeClass}` + (state.guideEnabled ? ' active' : '');
+      guideToggle.textContent = `${guide.toggleLabel}: ${state.guideEnabled ? 'เปิด' : 'ปิด'}`;
+      guideToggle.style.display = 'inline-block';
+
+      // ปิดเสียงนำอัตโนมัติ → มีปุ่มให้กดเล่นเองตามจังหวะที่ต้องการ
+      const manual = state.guideEnabled ? 'none' : 'inline-block';
+      manualGuideStartBtn.className = `control-btn ${themeClass} manual`;
+      manualGuideStartBtn.textContent = guide.start.manualLabel;
+      manualGuideStartBtn.style.display = manual;
+      manualGuideEndBtn.className = `control-btn ${themeClass} manual`;
+      manualGuideEndBtn.textContent = guide.end.manualLabel;
+      manualGuideEndBtn.style.display = manual;
     }
 
-    function updateDisplay() {
-      const minutes = Math.floor(remainingSeconds / 60);
-      const seconds = remainingSeconds % 60;
-      const timeText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-      
-      timerDisplay.textContent = timeText;
-      
-      // Update clock display with real time
-      if (displayMode === 'clock') {
-        const now = new Date();
-        const hours = String(now.getHours()).padStart(2, '0');
-        const mins = String(now.getMinutes()).padStart(2, '0');
-        const secs = String(now.getSeconds()).padStart(2, '0');
-        clockTimeDisplay.textContent = `${hours}:${mins}:${secs}`;
-        updateClockHands();
-      }
+    function playManualGuide(which) {
+      const guide = engine.getState().profile.guide;
+      if (!guide) return;
+      // สองปุ่มนี้ไม่เล่นซ้อนกัน: กดอันหนึ่งจะหยุดอีกอัน
+      bank.stop(guide.start.sound);
+      bank.stop(guide.end.sound);
+      bank.fire(guide[which].sound);
     }
 
-    function updateProgress() {
-      const progress = remainingSeconds / totalSeconds;
-      const offset = circumference - (progress * circumference);
-      progressCircle.style.strokeDashoffset = offset;
-    }
-
-    function updateClockHands() {
-      const now = new Date();
-      const hours = now.getHours() % 12;
-      const minutes = now.getMinutes();
-      const seconds = now.getSeconds();
-      
-      // Calculate angles (12 o'clock = 0 degrees)
-      const minuteAngle = (minutes * 6) + (seconds * 0.1); // 6 degrees per minute
-      const hourAngle = (hours * 30) + (minutes * 0.5); // 30 degrees per hour
-      
-      minuteHand.setAttribute('transform', `rotate(${minuteAngle} 160 160)`);
-      hourHand.setAttribute('transform', `rotate(${hourAngle} 160 160)`);
-    }
-
-    // Real-time clock update interval
+    // Real-time clock mode
     let clockInterval = null;
 
-    function switchDisplayMode(mode) {
-      displayMode = mode;
-      
-      if (mode === 'digital') {
-        digitalDisplay.style.display = 'block';
-        clockDisplay.style.display = 'none';
-        digitalModeBtn.classList.add('active');
-        clockModeBtn.classList.remove('active');
-        
-        // Stop clock updates
-        if (clockInterval) {
-          clearInterval(clockInterval);
-          clockInterval = null;
-        }
-      } else {
-        digitalDisplay.style.display = 'none';
-        clockDisplay.style.display = 'block';
-        digitalModeBtn.classList.remove('active');
-        clockModeBtn.classList.add('active');
-        
-        // Start real-time clock updates
-        updateClockDisplay();
-        clockInterval = setInterval(updateClockDisplay, 1000);
-      }
-    }
-    
     function updateClockDisplay() {
       const now = new Date();
       const hours = String(now.getHours()).padStart(2, '0');
       const mins = String(now.getMinutes()).padStart(2, '0');
       const secs = String(now.getSeconds()).padStart(2, '0');
       clockTimeDisplay.textContent = `${hours}:${mins}:${secs}`;
-      updateClockHands();
-    }
-    
-    // Function to play the sleep alert sound (every 5 minutes)
-    function playSleepAlertSound() {
-      sleepAlertSound.currentTime = 0;
-      sleepAlertSound.play().catch(e => console.error("Sleep alert sound playback failed:", e));
+
+      // 12 o'clock = 0 degrees
+      const minuteAngle = (now.getMinutes() * 6) + (now.getSeconds() * 0.1);
+      const hourAngle = ((now.getHours() % 12) * 30) + (now.getMinutes() * 0.5);
+      minuteHand.setAttribute('transform', `rotate(${minuteAngle} 160 160)`);
+      hourHand.setAttribute('transform', `rotate(${hourAngle} 160 160)`);
     }
 
-    // Function to test the sound (Chime/Bell)
+    function switchDisplayMode(mode) {
+      const isDigital = mode === 'digital';
+      digitalDisplay.style.display = isDigital ? 'block' : 'none';
+      clockDisplay.style.display = isDigital ? 'none' : 'block';
+      digitalModeBtn.classList.toggle('active', isDigital);
+      clockModeBtn.classList.toggle('active', !isDigital);
+
+      if (clockInterval) {
+        clearInterval(clockInterval);
+        clockInterval = null;
+      }
+      if (!isDigital) {
+        updateClockDisplay();
+        clockInterval = setInterval(updateClockDisplay, 1000);
+      }
+    }
+
     async function testSound() {
       // Doubles as an audio unlock: this runs inside a click, so tapping it once
       // grants every clip permission to play later on iOS.
-      await unlockAudioForMobile();
-      chimeSound.currentTime = 0; // Rewind to start
-      chimeSound.play().catch(e => {
-        console.error("Audio test playback failed:", e);
-        setGuideStatus('⚠️ เล่นเสียงไม่ได้ ตรวจสอบว่าปิดโหมดเงียบ (สวิตช์ข้างเครื่อง) และเปิดระดับเสียงแล้ว', true);
-        scheduleResilient(8000, () => setGuideStatus(''));
-      });
-    }
-
-    // Function to toggle the sleep alert state
-    function updateSleepAlertButton() {
-        if (isSleepAlertActive) {
-            sleepAlertToggle.textContent = 'เตือนหลับ: เปิด'; // Indicates it's ON and can be clicked to turn off
-            sleepAlertToggle.classList.add('active');
-        } else {
-            sleepAlertToggle.textContent = 'เตือนหลับ: ปิด';
-            sleepAlertToggle.classList.remove('active');
-        }
+      await bank.unlock();
+      const result = await bank.play('chime');
+      if (result === 'blocked') {
+        const text = CONFIG.messages.testBlocked;
+        setGuideStatus(text, true);
+        setTimeout(() => { if (guideStatus.textContent === text) setGuideStatus(''); }, 8000);
+      }
     }
 
     function toggleSleepAlert() {
-        isSleepAlertActive = !isSleepAlertActive;
-        updateSleepAlertButton();
-        // Play sound preview when turning it on
-        if (isSleepAlertActive) {
-            playSleepAlertSound();
-        }
+      const next = !engine.getState().sleepAlert;
+      engine.setSleepAlert(next);
+      if (next) bank.fire('alert'); // preview
     }
-    
-    // Function to toggle Dark Mode
-    function updateDarkModeButton() {
-        if (isDarkMode) {
-            darkModeToggle.textContent = 'โหมดมืด: เปิด';
-            darkModeToggle.classList.add('active');
-        } else {
-            darkModeToggle.textContent = 'โหมดมืด: ปิด';
-            darkModeToggle.classList.remove('active');
-        }
-    }
-    
+
     function toggleDarkMode() {
-        isDarkMode = !isDarkMode;
-        body.classList.toggle('dark-mode', isDarkMode);
-        updateDarkModeButton();
-    }
-    
-    // Function to toggle Walk Guide Mode
-    function updateWalkGuideButton() {
-        if (isWalkGuideActive) {
-            walkGuideToggle.textContent = 'เสียงนำก่อนและหลังเดินจงกรม: เปิด';
-            walkGuideToggle.classList.add('active');
-        } else {
-            walkGuideToggle.textContent = 'เสียงนำก่อนและหลังเดินจงกรม: ปิด';
-            walkGuideToggle.classList.remove('active');
-        }
-        
-        if (!isWalkGuideActive && activePresetId === 'preset2') {
-            manualWalkStartBtn.style.display = 'inline-block';
-            manualWalkEndBtn.style.display = 'inline-block';
-        } else {
-            manualWalkStartBtn.style.display = 'none';
-            manualWalkEndBtn.style.display = 'none';
-        }
+      isDarkMode = !isDarkMode;
+      body.classList.toggle('dark-mode', isDarkMode);
+      darkModeToggle.textContent = isDarkMode ? 'โหมดมืด: เปิด' : 'โหมดมืด: ปิด';
+      darkModeToggle.classList.toggle('active', isDarkMode);
     }
 
-    function toggleWalkGuide() {
-        isWalkGuideActive = !isWalkGuideActive;
-        updateWalkGuideButton();
-    }
-    
-    // New: Function to toggle Sit Guide Mode
-    function updateSitGuideButton() {
-        if (isSitGuideActive) {
-            sitGuideToggle.textContent = 'เสียงนำก่อนและหลังนั่งสมาธิ: เปิด';
-            sitGuideToggle.classList.add('active');
-        } else {
-            sitGuideToggle.textContent = 'เสียงนำก่อนและหลังนั่งสมาธิ: ปิด';
-            sitGuideToggle.classList.remove('active');
-        }
-        
-        if (!isSitGuideActive && activePresetId === 'preset3') {
-            manualSitStartBtn.style.display = 'inline-block';
-            manualSitEndBtn.style.display = 'inline-block';
-        } else {
-            manualSitStartBtn.style.display = 'none';
-            manualSitEndBtn.style.display = 'none';
-        }
+    function findProfile(id) {
+      return CONFIG.profiles.find(profile => profile.id === id);
     }
 
-    function toggleSitGuide() {
-        isSitGuideActive = !isSitGuideActive;
-        updateSitGuideButton();
-    }
-
-
-    // Unlock audio for mobile browsers (must run from a user gesture).
-    // iOS grants permission per <audio> element. Elements started later from a
-    // timer or an 'ended' handler (guides, end chime, sleep alert) MUST be
-    // unlocked here. We mute + play + pause + await so the unlock settles
-    // BEFORE real playback — otherwise cancelSequences()/chime.play() can
-    // AbortError the unlock plays and iOS never grants permission.
-    let audioUnlocked = false;
-    let unlockPromise = null;
-    function unlockAudioForMobile() {
-        if (audioUnlocked) return Promise.resolve(true);
-        if (unlockPromise) return unlockPromise;
-
-        unlockPromise = (async () => {
-            const elements = [
-                chimeSound, sleepAlertSound,
-                walkStartSound, walkEndSound,
-                sitStartSound, sitEndSound
-            ];
-            const results = await Promise.all(elements.map(async (audio) => {
-                const prevMuted = audio.muted;
-                try {
-                    audio.muted = true;
-                    await audio.play();
-                    audio.pause();
-                    try { audio.currentTime = 0; } catch (e) { /* ignore */ }
-                    return true;
-                } catch (error) {
-                    console.warn('Unlock play prevented', audio.id, error);
-                    return false;
-                } finally {
-                    audio.muted = prevMuted;
-                }
-            }));
-            audioUnlocked = results.some(Boolean);
-            if (!audioUnlocked) {
-                // Allow a later gesture (e.g. "ทดสอบเสียง" or a second Start) to retry.
-                unlockPromise = null;
-            }
-            return audioUnlocked;
-        })();
-
-        return unlockPromise;
-    }
-
-    function setGuideStatus(text, isWarning) {
-        guideStatus.textContent = text || '';
-        guideStatus.classList.toggle('show', !!text);
-        guideStatus.classList.toggle('warn', !!isWarning);
-    }
-
-    // Timeouts that must survive the tab being suspended (iOS freezes timers when the
-    // screen is off). Each one records the wall-clock time it is due, so it can be
-    // fired on the way back in even if the underlying setTimeout never ran.
-    const pendingSchedules = new Set();
-
-    function scheduleResilient(delayMs, fn) {
-        const entry = { dueAt: Date.now() + delayMs, fn, fired: false };
-        entry.timer = setTimeout(() => runSchedule(entry), delayMs);
-        pendingSchedules.add(entry);
-        return entry;
-    }
-
-    function runSchedule(entry) {
-        if (entry.fired) return;
-        entry.fired = true;
-        clearTimeout(entry.timer);
-        pendingSchedules.delete(entry);
-        entry.fn();
-    }
-
-    function cancelSchedule(entry) {
-        if (!entry || entry.fired) return;
-        entry.fired = true;
-        clearTimeout(entry.timer);
-        pendingSchedules.delete(entry);
-        // Let an awaiting caller unblock instead of hanging on a promise that
-        // will never settle; it re-checks its token and bails out.
-        if (entry.onCancel) entry.onCancel();
-    }
-
-    function flushPendingSchedules() {
-        const now = Date.now();
-        [...pendingSchedules].forEach(entry => {
-            if (now >= entry.dueAt) runSchedule(entry);
+    function buildPresets() {
+      CONFIG.profiles.forEach(profile => {
+        const btn = document.createElement('button');
+        btn.className = 'preset-btn';
+        btn.dataset.profile = profile.id;
+        const label = document.createElement('span');
+        label.textContent = profile.label;
+        btn.append(label, document.createElement('br'), `${profile.minutes} นาที`);
+        btn.addEventListener('click', () => {
+          if (isBusy(engine.getState())) return; // เปลี่ยนแบบได้เฉพาะตอนไม่ได้จับเวลา
+          engine.select(profile);
         });
-    }
-
-    // Play one clip and resolve when it genuinely finishes. Never hangs: the 'ended'
-    // listener is attached BEFORE play() (so a fast clip cannot slip past it), and a
-    // watchdog resolves anyway if iOS swallows the event or blocks playback outright.
-    function playToEnd(audio) {
-        return new Promise((resolve) => {
-            let settled = false;
-            let watchdog = null;
-
-            const finish = (reason) => {
-                if (settled) return;
-                settled = true;
-                clearTimeout(watchdog);
-                audio.removeEventListener('ended', onEnded);
-                audio.removeEventListener('error', onError);
-                audio.removeEventListener('loadedmetadata', armWatchdog);
-                resolve(reason || 'ended');
-            };
-            const onEnded = () => finish('ended');
-            const onError = () => finish('error');
-
-            function armWatchdog() {
-                clearTimeout(watchdog);
-                // Fall back to 3 minutes when duration is unknown — longer than the
-                // longest clip (sit-end, ~75s) so it never cuts a guide short.
-                const durationMs = isFinite(audio.duration) && audio.duration > 0
-                    ? audio.duration * 1000
-                    : 180000;
-                watchdog = setTimeout(() => {
-                    console.warn('Audio watchdog fired for', audio.id);
-                    finish('timeout');
-                }, durationMs + 5000);
-            }
-
-            audio.addEventListener('ended', onEnded);
-            audio.addEventListener('error', onError);
-            audio.addEventListener('loadedmetadata', armWatchdog);
-            armWatchdog();
-
-            try { audio.currentTime = 0; } catch (e) { /* not seekable yet */ }
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise.catch(e => {
-                    console.error('Playback blocked for', audio.id, e);
-                    finish('blocked');
-                });
-            }
-        });
-    }
-
-    function stopGuideAudio() {
-        [walkStartSound, walkEndSound, sitStartSound, sitEndSound].forEach(audio => {
-            audio.pause();
-            try { audio.currentTime = 0; } catch (e) { /* ignore */ }
-        });
-    }
-
-    // Cancels any start/end audio sequence still in flight
-    function cancelSequences() {
-        sequenceToken++;
-        [...pendingSchedules].forEach(cancelSchedule);
-        stopGuideAudio();
-        setGuideStatus('');
-    }
-
-    function getStartGuideSound() {
-        if (activePresetId === 'preset2' && isWalkGuideActive) return walkStartSound;
-        if (activePresetId === 'preset3' && isSitGuideActive) return sitStartSound;
-        return null;
-    }
-
-    // Start sequence: Chime -> Guide -> Countdown.
-    // The countdown deliberately waits for the guide so the session is a full 30 minutes.
-    async function playStartSequence() {
-      const token = ++sequenceToken;
-
-      const chimeResult = await playToEnd(chimeSound);
-      if (token !== sequenceToken || !isRunning) return;
-
-      if (chimeResult === 'blocked') {
-        // The chime is played straight from the click, so if even that was refused
-        // the guide has no chance either — warn and start counting instead of stalling.
-        setGuideStatus('⚠️ อุปกรณ์ไม่อนุญาตให้เล่นเสียง ลองปิดโหมดเงียบ (สวิตช์ข้างเครื่อง) แล้วกดปุ่ม "ทดสอบเสียง"', true);
-        return;
-      }
-
-      const guideSound = getStartGuideSound();
-      if (!guideSound) return;
-
-      setGuideStatus('🗣️ กำลังเล่นเสียงนำ… นาฬิกาจะเริ่มนับเมื่อเสียงนำจบ');
-      const guideResult = await playToEnd(guideSound);
-      if (token !== sequenceToken) return;
-
-      if (guideResult === 'blocked') {
-        setGuideStatus('⚠️ เล่นเสียงนำไม่ได้ เริ่มจับเวลาต่อเลย', true);
-        scheduleResilient(6000, () => setGuideStatus(''));
-      } else {
-        setGuideStatus('');
-      }
-    }
-
-    // Drive the countdown from wall-clock time, not from counting ticks. iOS throttles
-    // and suspends timers whenever the screen is off, so a tick counter drifts badly —
-    // recomputing against a deadline stays correct across any suspension.
-    function beginCounting() {
-      if (timerInterval) clearInterval(timerInterval);
-      deadline = Date.now() + remainingSeconds * 1000;
-      timerInterval = setInterval(tick, 250);
-    }
-
-    function tick() {
-      // timerInterval also means "the countdown has actually started". Without this
-      // guard, a tick during the opening guide (isRunning is already true, but the
-      // deadline is not set yet) would read a stale deadline and end the session.
-      if (!isRunning || !timerInterval) return;
-
-      const previous = remainingSeconds;
-      remainingSeconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      if (remainingSeconds === previous) return; // same second, nothing to redraw
-
-      updateDisplay();
-      updateProgress();
-
-      // Sleep alert every 5 minutes. Only fires on a normal one-second step: if the
-      // app was suspended and we jumped over the mark, the alert is stale — skip it
-      // rather than playing it at the wrong moment.
-      if (isSleepAlertActive && remainingSeconds > 0 &&
-          remainingSeconds % 300 === 0 && previous - remainingSeconds === 1) {
-        playSleepAlertSound();
-      }
-
-      if (remainingSeconds <= 0) {
-        stopTimer({ keepAwake: true }); // closing guide still needs the screen on
-        showNotification();
-      }
-    }
-
-    async function startTimer() {
-      if (totalSeconds === 0) return;
-
-      const isStartingFresh = startBtn.textContent === 'เริ่ม';
-
-      // Cancel any stale sequence BEFORE unlock. Calling cancelSequences() after
-      // unlockAudioForMobile() used to pause() the in-flight unlock plays and
-      // AbortError them on iOS — so guide elements never received permission,
-      // the post-chime guide was blocked, and the flow skipped to countdown.
-      if (isStartingFresh) {
-          cancelSequences();
-      }
-
-      // Wake Lock / NoSleep must be primed synchronously inside the click.
-      enableWakeLock();
-
-      // Await muted unlock so pause() finishes before chime/guide play.
-      // After a successful unlock, later play() calls no longer need a gesture.
-      await unlockAudioForMobile();
-
-      isRunning = true;
-      startBtn.style.display = 'none';
-      pauseBtn.style.display = 'inline-block';
-
-      // Play start sound sequence ONLY if starting fresh
-      if (isStartingFresh) {
-          await playStartSequence();
-      }
-
-      // Start the actual countdown if still in running state
-      if (isRunning) {
-          beginCounting();
-      }
-    }
-
-    function pauseTimer() {
-      isRunning = false;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      cancelSequences(); // stop a guide that is still playing
-      startBtn.style.display = 'inline-block';
-      pauseBtn.style.display = 'none';
-      startBtn.textContent = 'ดำเนินการต่อ';
-    }
-
-    function stopTimer(options) {
-      const keepAwake = options && options.keepAwake;
-      isRunning = false;
-      clearInterval(timerInterval);
-      timerInterval = null;
-      if (!keepAwake) {
-        cancelSequences();
-        disableWakeLock();
-      }
-      startBtn.style.display = 'inline-block';
-      pauseBtn.style.display = 'none';
-      startBtn.textContent = 'เริ่ม';
-    }
-
-    function resetTimer() {
-      stopTimer();
-      const currentPresetButton = document.getElementById(activePresetId);
-      const minutes = currentPresetButton ? parseInt(currentPresetButton.getAttribute('data-minutes')) : 15;
-      
-      // Reset timer based on current active preset duration
-      totalSeconds = minutes * 60;
-      remainingSeconds = totalSeconds;
-
-      updateDisplay();
-      updateProgress();
-      startBtn.textContent = 'เริ่ม'; // Ensure button text is "Start" after reset
-    }
-
-    async function showNotification() {
-      // Snapshot the session: the user may change preset while the closing guide runs
-      const endedPresetId = activePresetId;
-      const walkGuideWasActive = isWalkGuideActive;
-      const sitGuideWasActive = isSitGuideActive;
-      const token = ++sequenceToken;
-
-      // 1. Show visual notification. Plain setTimeout on purpose: this must still
-      //    hide itself even if the sequence below gets cancelled.
-      notification.classList.add('show');
-      setTimeout(() => notification.classList.remove('show'), 3000);
-
-      // 2. Play chime sound (Base end sound)
-      await playToEnd(chimeSound);
-      if (token !== sequenceToken) return;
-
-      // 3. Play end guide AFTER chime finishes. The wake lock is deliberately still
-      //    held here — this is the longest unattended stretch of the whole session
-      //    (30s of silence for walking, then a 75s dedication for sitting), and if
-      //    the screen sleeps iOS suspends both the timer and the playback.
-      if (endedPresetId === 'preset2' && walkGuideWasActive) {
-        setGuideStatus('🚶 เดินกลับที่จุดเริ่มต้น อีก 30 วินาทีจะเริ่มเสียงแผ่เมตตา');
-        await new Promise(resolve => {
-          const entry = scheduleResilient(WALK_END_DELAY_MS, resolve);
-          entry.onCancel = resolve;
-        });
-        if (token !== sequenceToken) return;
-        setGuideStatus('🙏 กำลังเล่นเสียงแผ่เมตตาท้ายเดินจงกรม');
-        await playToEnd(walkEndSound);
-      } else if (endedPresetId === 'preset3' && sitGuideWasActive) {
-        setGuideStatus('🙏 กำลังเล่นเสียงนำหลังนั่งสมาธิ');
-        await playToEnd(sitEndSound);
-      }
-
-      if (token !== sequenceToken) return;
-      setGuideStatus('');
-      disableWakeLock(); // session is fully over, let the screen sleep again
+        presetsBox.appendChild(btn);
+      });
     }
 
     // Event listeners
-    startBtn.addEventListener('click', startTimer);
-    pauseBtn.addEventListener('click', pauseTimer);
-    resetBtn.addEventListener('click', resetTimer);
-    testSoundBtn.addEventListener('click', testSound); 
-    sleepAlertToggle.addEventListener('click', toggleSleepAlert); 
-    darkModeToggle.addEventListener('click', toggleDarkMode); 
-    walkGuideToggle.addEventListener('click', toggleWalkGuide); 
-    sitGuideToggle.addEventListener('click', toggleSitGuide); // New: Sit Guide Toggle Event
-    manualSitStartBtn.addEventListener('click', () => {
-        sitStartSound.currentTime = 0;
-        sitStartSound.play().catch(e => console.error("Manual sit start failed:", e));
+    // ปุ่มเริ่มกับปุ่มหยุดอยู่ตำแหน่งเดียวกัน ดับเบิลแท็ป "เริ่ม" จึงไปโดน "หยุดชั่วคราว" ทันที — เมินแท็ปที่ตามมาติดๆ
+    let lastStartTap = 0;
+    startBtn.addEventListener('click', () => {
+      lastStartTap = Date.now();
+      engine.start();
     });
-    manualSitEndBtn.addEventListener('click', () => {
-        sitEndSound.currentTime = 0;
-        sitEndSound.play().catch(e => console.error("Manual sit end failed:", e));
+    pauseBtn.addEventListener('click', () => {
+      if (Date.now() - lastStartTap < 600) return;
+      engine.pause();
     });
-    manualWalkStartBtn.addEventListener('click', () => {
-        walkStartSound.currentTime = 0;
-        walkStartSound.play().catch(e => console.error("Manual walk start failed:", e));
-    });
-    manualWalkEndBtn.addEventListener('click', () => {
-        walkEndSound.currentTime = 0;
-        walkEndSound.play().catch(e => console.error("Manual walk end failed:", e));
-    });
+    resetBtn.addEventListener('click', () => engine.reset());
+    testSoundBtn.addEventListener('click', testSound);
+    sleepAlertToggle.addEventListener('click', toggleSleepAlert);
+    darkModeToggle.addEventListener('click', toggleDarkMode);
+    guideToggle.addEventListener('click', () => engine.setGuideEnabled(!engine.getState().guideEnabled));
+    manualGuideStartBtn.addEventListener('click', () => playManualGuide('start'));
+    manualGuideEndBtn.addEventListener('click', () => playManualGuide('end'));
 
-    presetButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!isRunning) {
-          const minutes = parseInt(btn.getAttribute('data-minutes'));
-          // Pass the button ID
-          setTimer(minutes, btn.id); 
-          btn.classList.add('active');
-          startBtn.textContent = 'เริ่ม';
-        }
-      });
-    });
-
+    // "ปรับเวลาเอง" เปลี่ยนแค่ระยะเวลาของแบบที่เลือกอยู่ เสียงนำของแบบนั้นยังทำงานตามเดิม
     setCustomBtn.addEventListener('click', () => {
-      const minutes = parseInt(customMinutesInput.value);
-      if (minutes > 0 && minutes <= 180 && !isRunning) {
-        // Pass 'custom' ID
-        setTimer(minutes, 'custom');
-        presetButtons.forEach(btn => btn.classList.remove('active'));
-        startBtn.textContent = 'เริ่ม';
+      const minutes = parseInt(customMinutesInput.value, 10);
+      const state = engine.getState();
+      if (minutes > 0 && minutes <= 180 && !isBusy(state)) {
+        engine.select(state.profile, minutes);
         customMinutesInput.value = '';
       }
     });
@@ -1344,112 +882,20 @@
       }
     });
 
-    // Display mode toggle
     digitalModeBtn.addEventListener('click', () => switchDisplayMode('digital'));
     clockModeBtn.addEventListener('click', () => switchDisplayMode('clock'));
 
-    // Element SDK implementation
-    async function onConfigChange(config) {
-      const mainTitle = document.getElementById('mainTitle');
-      const preset1Label = document.getElementById('preset1Label');
-      const preset2Label = document.getElementById('preset2Label');
-      const preset3Label = document.getElementById('preset3Label');
-      const preset4Label = document.getElementById('preset4Label');
-      const customLabel = document.getElementById('customLabel');
-      
-      mainTitle.textContent = config.main_title || defaultConfig.main_title;
-      preset1Label.textContent = config.preset_1_label || defaultConfig.preset_1_label;
-      preset2Label.textContent = config.preset_2_label || defaultConfig.preset_2_label;
-      preset3Label.textContent = config.preset_3_label || defaultConfig.preset_3_label;
-      preset4Label.textContent = config.preset_4_label || defaultConfig.preset_4_label;
-      customLabel.textContent = (config.custom_timer_label || defaultConfig.custom_timer_label) + ':';
-      
-      // Apply colors (Note: Dark mode overrides some of these via CSS class)
-      const backgroundColor = config.background_color || defaultConfig.background_color;
-      const gradientEndColor = config.gradient_end_color || defaultConfig.gradient_end_color;
-      const textColor = config.text_color || defaultConfig.text_color;
-      const accentColor = config.accent_color || defaultConfig.accent_color;
-      const cardBackground = config.card_background || defaultConfig.card_background;
-      
-      // These will be overridden by .dark-mode CSS if active, but set defaults here.
-      if (!body.classList.contains('dark-mode')) {
-        document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${gradientEndColor} 100%)`;
-        mainTitle.style.color = textColor;
-        timerDisplay.style.color = textColor;
-        document.querySelector('.timer-card').style.background = `rgba(255, 255, 255, 0.95)`;
-        progressCircle.style.stroke = accentColor;
-      }
-      
-      const presetBtns = document.querySelectorAll('.preset-btn');
-      presetBtns.forEach(btn => {
-        btn.style.borderColor = accentColor;
-      });
-      
-      const customInput = document.querySelector('.custom-input');
-      customInput.style.borderColor = accentColor;
-      
-      const startButton = document.querySelector('.start-btn');
-      startButton.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${gradientEndColor} 100%)`;
-    }
-
-    if (window.elementSdk) {
-      window.elementSdk.init({
-        defaultConfig,
-        onConfigChange,
-        mapToCapabilities: (config) => ({
-          recolorables: [
-            {
-              get: () => config.background_color || defaultConfig.background_color,
-              set: (value) => {
-                config.background_color = value;
-                window.elementSdk.setConfig({ background_color: value });
-              }
-            },
-            {
-              get: () => config.gradient_end_color || defaultConfig.gradient_end_color,
-              set: (value) => {
-                config.gradient_end_color = value;
-                window.elementSdk.setConfig({ gradient_end_color: value });
-              }
-            },
-            {
-              get: () => config.text_color || defaultConfig.text_color,
-              set: (value) => {
-                config.text_color = value;
-                window.elementSdk.setConfig({ text_color: value });
-              }
-            },
-            {
-              get: () => config.accent_color || defaultConfig.accent_color,
-              set: (value) => {
-                config.accent_color = value;
-                window.elementSdk.setConfig({ accent_color: value });
-              }
-            }
-          ],
-          borderables: [],
-          fontEditable: undefined,
-          fontSizeable: undefined
-        }),
-        mapToEditPanelValues: (config) => new Map([
-          ["main_title", config.main_title || defaultConfig.main_title],
-          ["preset_1_label", config.preset_1_label || defaultConfig.preset_1_label],
-          ["preset_2_label", config.preset_2_label || defaultConfig.preset_2_label],
-          ["preset_3_label", config.preset_3_label || defaultConfig.preset_3_label],
-          ["preset_4_label", config.preset_4_label || defaultConfig.preset_4_label],
-          ["custom_timer_label", config.custom_timer_label || defaultConfig.custom_timer_label]
-        ])
-      });
-    }
-
-    // Initialize timer
-    init();
+    // Initialize
+    progressCircle.style.strokeDasharray = circumference;
+    buildPresets();
+    engine.select(findProfile(CONFIG.defaultProfile) || CONFIG.profiles[0]);
 
     // Register Service Worker for PWA
     if ('serviceWorker' in navigator) {
-      // Listen for update message from SW
+      // เปิดครั้งแรก (ยังไม่มี SW คุมหน้า) การ activate ไม่ใช่ "เวอร์ชันใหม่" — ไม่ต้องขึ้น toast
+      const hadController = !!navigator.serviceWorker.controller;
       navigator.serviceWorker.addEventListener('message', (event) => {
-        if (event.data && event.data.type === 'SW_UPDATED') {
+        if (event.data && event.data.type === 'SW_UPDATED' && hadController) {
           console.log('New version available:', event.data.version);
           document.getElementById('updateToast').style.display = 'block';
         }

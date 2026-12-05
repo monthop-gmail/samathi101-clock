@@ -16,7 +16,8 @@ description: How to deploy updates to Samathi Clock PWA (Cloudflare Pages)
 2. Update the visible version label in `index.html` (top-right of the timer card) to the SAME number — `test-script.md` §5 checks that the two match
 3. If any NEW files were added to the project that are used by `index.html`, add them to the `STATIC_ASSETS` array in `sw.js`
 4. If any files were REMOVED, also remove them from `STATIC_ASSETS`
-5. Walk through `test-script.md` on a real iPhone. §7 (iOS Regression) cannot be verified on desktop, and §4–§7 need an HTTPS origin — Wake Lock and the Service Worker are disabled on plain `http://`
+5. Run `node tests/engine.test.js`
+6. Walk through `test-script.md` on a real iPhone. §7 (iOS Regression) cannot be verified on desktop, and §4–§7 need an HTTPS origin — Wake Lock and the Service Worker are disabled on plain `http://`
 
 ## Deploy Steps
 
@@ -39,4 +40,4 @@ description: How to deploy updates to Samathi Clock PWA (Cloudflare Pages)
 - **Offline**: All files in `STATIC_ASSETS` are cached during SW install, enabling full offline use.
 - **Wake Lock**: `index.html` uses Wake Lock API (with NoSleep.js fallback) to keep the screen on during the timer, and holds it through the closing guide audio so iOS cannot suspend playback mid-dedication. It is re-acquired on `visibilitychange`, since the OS drops it whenever the page is hidden and never restores it.
 - **Timer accuracy does NOT depend on the wake lock.** The countdown is computed against a wall-clock `deadline`, not by decrementing on each tick, so it stays correct even if the screen sleeps or the app is backgrounded. This replaced the old tick-counting loop that drifted (the "bounce back" bug the wake lock was originally added to paper over). Do not reintroduce tick-counting on the assumption that the wake lock keeps the page alive — the user can always press the power button.
-- **iOS audio**: every `<audio>` element that is later started outside a user gesture must have `play()` called on it during a click first (`unlockAudioForMobile`). Skipping even one silently kills that clip on iPhone while it still works on Android.
+- **iOS audio**: every `<audio>` element that is later started outside a user gesture must have `play()` called on it during a click first (`unlock()` in `js/audio.js`). Skipping even one silently kills that clip on iPhone while it still works on Android.
