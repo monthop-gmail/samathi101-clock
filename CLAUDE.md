@@ -49,6 +49,8 @@ node tests/engine.test.js        # state-machine tests with a fake clock and fak
 
 Run it after any change to `js/engine.js` or `js/profiles.js`. It does not cover real audio, wake lock or iOS behaviour — `test-script.md` still does.
 
+**The "ลำดับของ…" box at the bottom of the card** (`describeSequence()` in `index.html`) spells out the selected profile's sequence and total time for the team to verify. It is generated from the profile and the current settings — the same data the engine reads — so it must never be hand-written; if the engine gains a step, add it there too. Clip lengths for it come from `soundSeconds` in `js/profiles.js`.
+
 **Nothing is persisted**: there is no localStorage, so dark mode and every toggle reset on reload.
 
 **The profile drives the guide audio.** Selecting a profile that has a `guide` turns the guide on; the single guide toggle and the two manual buttons take their labels and colour from that profile and are hidden for profiles without one. "ปรับเวลาเอง" only overrides the duration of the selected profile (`engine.select(profile, minutes)`), so a 1-minute walking session still gets its guide, and reset returns to that custom duration.
