@@ -173,8 +173,6 @@
     onStatus: (text, warn) => { $('status').textContent = text || ''; $('status').classList.toggle('warn', !!warn); },
     onFinish: () => {}
   });
-  engine.setSleepAlert(false); // 5 นาที ไม่ต้องเตือนหลับ
-
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     if (wakeWanted) enableWakeLock();
@@ -295,6 +293,8 @@
     }
   }
 
+  // ต้องอยู่หลังประกาศตัวแปรทั้งหมด: setSleepAlert() เรียก render() ทันที
+  engine.setSleepAlert(false); // 5 นาที ไม่ต้องเตือนหลับ
   loadEpisodes().then((src) => renderLibrary(src || ''));
   </script>
 </body>
