@@ -87,3 +87,16 @@ Most of the non-obvious code exists because of Safari on iPhone. Before changing
 `.cursorrules` requires communicating with the user in **Thai**, and prefixes all shell commands with `wsl` — that prefix applies only on the maintainer's Windows/WSL machine, not on a native Linux checkout. User-facing strings in the app are Thai; keep them Thai.
 
 `.agent/workflows/` holds the maintainer's deploy and git procedures and is the source of the cache-bump rule above.
+
+## shorts.html — ต้นแบบ "คลิปสั้น → วิทิสาสมาธิ 5 นาที" (branch feat/shorts-vitisa)
+
+หน้าแยกจากแอปหลัก ใช้ `js/engine.js` `js/audio.js` และแบบ `vitisa` ใน `js/profiles.js` ตัวเดียวกัน ไม่ได้แก้สามไฟล์นั้น
+ลำดับ: เลือกตอน → เล่นคลิปแนวตั้ง → หน้าสะพาน (ประโยคชวน, เริ่มเองใน 6 วินาที) → engine จับเวลา 5 นาที → หน้าอนุโมทนา (สะสมนาทีใน localStorage เฉพาะหน้านี้)
+
+- **iOS:** ระฆังหลังคลิปจบไม่มี gesture รองรับ จึงเล่น `silence.mp3` ผ่าน audio bank แบบ synchronous ในจังหวะแตะเลือกตอน (คู่กับ `video.play()`) เพื่อให้สิทธิ์ `<audio>` ตัวเดียวไว้ล่วงหน้า ห้ามมี `await` ก่อนสองบรรทัดนั้น
+- **รายการตอน:** `shorts/episodes.json` (อยู่ใน git) ชี้ไปคลิป YouTube ที่เผยแพร่แล้ว ด้วย `"youtube": "<video id>"` เล่นผ่าน IFrame Player API แล้วจับ ENDED เข้าหน้าสะพาน
+- **คลิปไฟล์ในเครื่องไม่อยู่ใน git:** `shorts/*` ถูก ignore ยกเว้น `episodes.json` ถ้ามี `shorts/episodes.local.json` (ใช้ `"video": "shorts/xxx.mp4"`) หน้าจะใช้แทน — ไว้ลองคลิปที่ยังเผยแพร่ไม่ได้
+- **service worker ข้าม `/shorts/` และไฟล์วิดีโอ** ไม่แคช เพราะ Safari เล่นวิดีโอด้วย Range request
+- ยังไม่มีลิงก์จาก `index.html` เปิดตรงที่ `/shorts.html`
+- **iOS + YouTube:** iframe ของ YouTube อาจไม่เล่นเองจากการแตะการ์ด ผู้ใช้แตะปุ่มเล่นในคลิปอีกครั้ง ต้องเช็กว่าระฆังหลังคลิปจบยังดังเอง (`?debug=1` ใช้ได้เหมือนหน้าหลัก)
+- ทดสอบมือบน iPhone/iPad ตามลำดับ: แตะตอน → คลิปมีเสียง → คลิปจบ → หน้าสะพาน → ระฆังดังเองโดยไม่ต้องแตะ → นับ 5 นาที → ระฆังจบ → หน้าอนุโมทนา; ลองล็อกจอระหว่างนับด้วย
