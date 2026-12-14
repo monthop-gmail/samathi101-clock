@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>คลิปสั้น + วิทิสาสมาธิ 5 นาที (ต้นแบบ)</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="js/NoSleep.min.js"></script>
+  <style>
+    :root { --gold: #f5c86a; --ink: #0f172a; --card: rgba(255,255,255,0.06); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--ink); color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif; }
+    .screen { display: none; min-height: 100%; }
+    .screen.active { display: flex; flex-direction: column; }
+
+    /* หน้าเลือกตอน */
+    #library { padding: 24px 18px 40px; max-width: 640px; margin: 0 auto; }
+    #library h1 { font-size: 1.4em; margin: 0 0 4px; }
+    #library .sub { color: #94a3b8; margin: 0 0 20px; font-size: 0.95em; }
+    .ep { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 12px; margin-bottom: 12px; cursor: pointer; text-align: left; color: inherit; width: 100%; font: inherit; }
+    .ep:active { transform: scale(0.99); }
+    .ep .thumb { width: 64px; height: 112px; border-radius: 10px; background: #1e293b center/cover no-repeat; flex: none; }
+    .ep .code { color: var(--gold); font-size: 0.8em; letter-spacing: 0.04em; }
+    .ep .title { font-size: 1.1em; font-weight: 600; margin: 2px 0 6px; }
+    .ep .meta { color: #94a3b8; font-size: 0.85em; }
+    .ep .note { display: inline-block; margin-top: 6px; font-size: 0.75em; color: #fbbf24; border: 1px solid #fbbf2466; border-radius: 6px; padding: 1px 6px; }
+    .empty { color: #94a3b8; line-height: 1.6; background: var(--card); padding: 16px; border-radius: 12px; }
+    .back-link { color: #94a3b8; font-size: 0.9em; display: inline-block; margin-top: 18px; }
+
+    /* หน้าเล่นคลิป */
+    #player { background: #000; align-items: center; justify-content: center; position: fixed; inset: 0; }
+    #player video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .top-bar { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; z-index: 2; }
+    .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
+
+    /* สะพาน / จับเวลา / จบ */
+    .calm { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #1e3a5f 0%, #0f172a 60%, #020617 100%); }
+    .quote { font-size: 1.35em; line-height: 1.7; max-width: 520px; margin: 0 0 28px; }
+    .quote::before, .quote::after { color: var(--gold); }
+    .quote::before { content: "“"; } .quote::after { content: "”"; }
+    .count-hint { color: #94a3b8; margin-bottom: 22px; }
+    .btn { font: inherit; font-size: 1.05em; border: none; border-radius: 14px; padding: 14px 26px; margin: 6px; cursor: pointer; }
+    .btn-main { background: linear-gradient(135deg, #f5c86a, #e09b3d); color: #1f1300; font-weight: 700; }
+    .btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.25); }
+    .ring { position: relative; width: min(72vw, 300px); aspect-ratio: 1; margin: 10px auto 18px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 10; }
+    .ring .bg { stroke: rgba(255,255,255,0.08); }
+    .ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 0.4s linear; filter: drop-shadow(0 0 8px #f5c86a88); }
+    .ring .time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.2em; font-variant-numeric: tabular-nums; font-weight: 300; }
+    .label { color: var(--gold); letter-spacing: 0.08em; margin: 0; }
+    .status { min-height: 1.6em; color: #cbd5e1; margin: 4px 0 14px; font-size: 0.95em; }
+    .status.warn { color: #fbbf24; }
+    .stat { color: #94a3b8; margin: 10px 0 24px; }
+    #debugLog { position: fixed; bottom: 0; left: 0; right: 0; max-height: 30vh; overflow: auto; margin: 0; padding: 8px; background: #111827ee; color: #a7f3d0; font-size: 11px; white-space: pre-wrap; z-index: 9; }
+  </style>
+</head>
+<body>
+
+  <!-- 1) เลือกตอน -->
+  <section class="screen active" id="library">
+    <h1>ฟังเรื่องเล่า แล้วทำวิทิสาสมาธิ</h1>
+    <p class="sub">ดูคลิปสั้นจบ ระบบจะพาเข้าวิทิสาสมาธิ 5 นาทีต่อทันที</p>
+    <div id="episodeList"></div>
+    <a class="back-link" href="./index.html">← กลับไปหน้าจับเวลา</a>
+  </section>
+
+  <!-- 2) เล่นคลิป -->
+  <section class="screen" id="player">
+    <div class="top-bar">
+      <button class="pill" id="playerBack">← ตอนอื่น</button>
+      <button class="pill" id="skipToMeditate">ข้ามไปทำสมาธิ →</button>
+    </div>
+    <video id="video" playsinline preload="auto"></video>
+  </section>
+
+  <!-- 3) สะพาน: ประโยคชวนทำสมาธิ แล้วเริ่มเอง -->
+  <section class="screen calm" id="bridge">
+    <p class="label">วิทิสาสมาธิ</p>
+    <p class="quote" id="bridgeQuote"></p>
+    <p class="count-hint" id="bridgeCount"></p>
+    <div>
+      <button class="btn btn-main" id="startNow">เริ่มเลย</button>
+      <button class="btn btn-ghost" id="bridgeCancel">ยังไม่ทำตอนนี้</button>
+    </div>
+  </section>
+
+  <!-- 4) จับเวลา -->
+  <section class="screen calm" id="timer">
+    <p class="label">วิทิสาสมาธิ</p>
+    <div class="ring">
+      <svg viewBox="0 0 320 320"><circle class="bg" cx="160" cy="160" r="140"/><circle class="fg" id="ringFg" cx="160" cy="160" r="140"/></svg>
+      <div class="time" id="timeText">05:00</div>
+    </div>
+    <p class="status" id="status"></p>
+    <div>
+      <button class="btn btn-ghost" id="pauseBtn">หยุดชั่วคราว</button>
+      <button class="btn btn-ghost" id="stopBtn">จบ</button>
+    </div>
+  </section>
+
+  <!-- 5) จบ -->
+  <section class="screen calm" id="done">
+    <p class="label">อนุโมทนาบุญ</p>
+    <p class="quote" id="doneQuote">ขอให้พลังจิตที่สะสมไว้ เป็นที่พึ่งในทุกวัน</p>
+    <p class="stat" id="doneStat"></p>
+    <div>
+      <button class="btn btn-main" id="doneBack">เลือกตอนต่อไป</button>
+    </div>
+  </section>
+
+  <script src="js/profiles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script>
+  'use strict';
+  // หน้าต้นแบบ "1+5 นาที": คลิปสั้นแนวตั้ง → ประโยคสะพาน → วิทิสาสมาธิ 5 นาที (engine เดียวกับหน้าจับเวลา)
+  //
+  // iOS: คลิปจบแล้วระฆังต้องดังเองโดยไม่มี gesture จึงต้อง "ให้สิทธิ์" <audio> ตัวเดียวของ audio bank ไว้ก่อน
+  // ตอนผู้ใช้แตะเลือกตอน — เล่น silence.mp3 ผ่าน bank แบบ synchronous ในจังหวะแตะเดียวกับ video.play()
+  // ห้ามมี await ก่อนสองบรรทัดนั้น (กติกาเดียวกับ engine.start() ใน CLAUDE.md)
+  const CONFIG = window.SAMATHI_PROFILES;
+  const PHASE = SamathiEngine.PHASE;
+  const $ = (id) => document.getElementById(id);
+  const BRIDGE_SEC = 6;
+  const STAT_KEY = 'samathi-shorts-minutes';
+
+  // ---------- debug (?debug=1) เหมือนหน้าหลัก
+  let debugLog = null;
+  if (new URLSearchParams(location.search).get('debug') === '1') {
+    debugLog = document.createElement('pre'); debugLog.id = 'debugLog'; document.body.appendChild(debugLog);
+  }
+  const t0 = Date.now();
+  function debug(text) {
+    console.log('[shorts]', text);
+    if (debugLog) { debugLog.textContent += `${((Date.now() - t0) / 1000).toFixed(1)}s ${text}\n`; debugLog.scrollTop = 1e9; }
+  }
+
+  // ---------- wake lock (ย่อจาก index.html): จอติดตลอดตั้งแต่แตะเล่นคลิปจนจบสมาธิ
+  let wakeLock = null, wakeWanted = false;
+  const noSleep = new NoSleep();
+  function enableWakeLock() {
+    wakeWanted = true;
+    if ('wakeLock' in navigator && !(wakeLock && !wakeLock.released)) {
+      navigator.wakeLock.request('screen').then((lock) => {
+        if (!wakeWanted) { lock.release().catch(() => {}); return; }
+        wakeLock = lock;
+      }).catch((e) => debug('wakeLock failed: ' + e));
+    }
+    try { noSleep.enable(); } catch (e) { /* ต้องอยู่ใน gesture ครั้งแรก — ครั้งต่อไปไม่เป็นไร */ }
+  }
+  function disableWakeLock() {
+    wakeWanted = false;
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    noSleep.disable();
+  }
+
+  // ---------- audio bank + engine (ใช้แบบ "วิทิสาสมาธิ" จาก profiles.js)
+  const sounds = Object.assign({}, CONFIG.sounds, { silence: './silence.mp3' });
+  const bank = SamathiAudio.createAudioBank(sounds, { log: debug });
+  const vitisa = CONFIG.profiles.find((p) => p.id === 'vitisa');
+  const engine = SamathiEngine.createEngine({
+    audio: bank,
+    wakeLock: { enable: enableWakeLock, disable: disableWakeLock },
+    messages: CONFIG.messages,
+    sleepAlertEverySec: CONFIG.sleepAlertEverySec,
+    onChange: render,
+    onStatus: (text, warn) => { $('status').textContent = text || ''; $('status').classList.toggle('warn', !!warn); },
+    onFinish: () => {}
+  });
+  engine.setSleepAlert(false); // 5 นาที ไม่ต้องเตือนหลับ
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (wakeWanted) enableWakeLock();
+    engine.sync();
+  });
+
+  // ---------- หน้าจอ
+  function show(id) {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+  }
+
+  let episodes = [], current = null, bridgeTimer = null, sessionCounted = false;
+
+  async function loadEpisodes() {
+    // shorts/episodes.json คือรายการจริง (ไม่อยู่ใน git เพราะคลิปยังไม่ได้รับอนุญาตให้เผยแพร่)
+    // ถ้าไม่มี ใช้ shorts/episodes.example.json ที่บอกวิธีวางไฟล์
+    for (const url of ['shorts/episodes.json', 'shorts/episodes.example.json']) {
+      try {
+        const r = await fetch(url, { cache: 'no-store' });
+        if (r.ok) { episodes = await r.json(); debug('loaded ' + url); return url; }
+      } catch (e) { debug('load ' + url + ' failed'); }
+    }
+    return null;
+  }
+
+  function renderLibrary(src) {
+    const list = $('episodeList');
+    list.innerHTML = '';
+    if (!episodes.length || src.endsWith('example.json')) {
+      const p = document.createElement('div'); p.className = 'empty';
+      p.innerHTML = 'ยังไม่มีคลิป: วางไฟล์คลิปไว้ในโฟลเดอร์ <b>shorts/</b> แล้วสร้าง <b>shorts/episodes.json</b> ตามแบบ <b>shorts/episodes.example.json</b>';
+      list.appendChild(p);
+      if (!episodes.length) return;
+    }
+    episodes.forEach((ep) => {
+      const b = document.createElement('button'); b.className = 'ep';
+      const thumb = document.createElement('div'); thumb.className = 'thumb';
+      if (ep.poster) thumb.style.backgroundImage = `url("${ep.poster}")`;
+      const info = document.createElement('div');
+      info.innerHTML = `<div class="code"></div><div class="title"></div><div class="meta"></div>`;
+      info.querySelector('.code').textContent = ep.code || '';
+      info.querySelector('.title').textContent = ep.title || '';
+      info.querySelector('.meta').textContent = [ep.timeline_badge, `สมาธิ ${Math.round((ep.meditation_sec || 300) / 60)} นาที`].filter(Boolean).join(' · ');
+      if (ep.note) { const n = document.createElement('span'); n.className = 'note'; n.textContent = ep.note; info.appendChild(n); }
+      b.append(thumb, info);
+      b.addEventListener('click', () => openEpisode(ep));
+      list.appendChild(b);
+    });
+  }
+
+  // แตะเลือกตอน = gesture: เริ่มคลิป + ให้สิทธิ์ <audio> + จอติด ทั้งหมดแบบ synchronous
+  function openEpisode(ep) {
+    current = ep; sessionCounted = false;
+    engine.select(vitisa, (ep.meditation_sec || 300) / 60);
+    const v = $('video');
+    v.src = ep.video;
+    if (ep.poster) v.poster = ep.poster;
+    show('player');
+    const pv = v.play();
+    bank.play('silence');           // ห้ามย้ายไปหลัง await ใด ๆ
+    enableWakeLock();
+    if (pv) pv.catch((e) => { debug('video play rejected: ' + e.name); v.controls = true; });
+  }
+
+  $('video').addEventListener('ended', () => goBridge());
+  $('skipToMeditate').addEventListener('click', () => { $('video').pause(); goBridge(); });
+  $('playerBack').addEventListener('click', () => { $('video').pause(); backToLibrary(); });
+  $('video').addEventListener('click', () => { const v = $('video'); v.paused ? v.play() : v.pause(); });
+
+  function goBridge() {
+    $('bridgeQuote').textContent = (current && current.bridge_quote) || 'วางมือถือลง แล้วมาทำวิทิสาสมาธิด้วยกัน';
+    show('bridge');
+    let left = BRIDGE_SEC;
+    const tick = () => {
+      $('bridgeCount').textContent = `เริ่มเองใน ${left} วินาที`;
+      if (left-- <= 0) { clearInterval(bridgeTimer); bridgeTimer = null; startMeditation(); }
+    };
+    clearInterval(bridgeTimer); tick(); bridgeTimer = setInterval(tick, 1000);
+  }
+
+  function startMeditation() {
+    clearInterval(bridgeTimer); bridgeTimer = null;
+    show('timer');
+    engine.start(); // ถ้าเรียกจากปุ่ม "เริ่มเลย" ก็อยู่ใน gesture; ถ้าเริ่มเอง อาศัยสิทธิ์ที่ได้ตอนแตะเลือกตอน
+  }
+  $('startNow').addEventListener('click', startMeditation);
+  $('bridgeCancel').addEventListener('click', backToLibrary);
+
+  $('pauseBtn').addEventListener('click', () => {
+    const s = engine.getState();
+    if (s.phase === PHASE.PAUSED) engine.start(); else engine.pause();
+  });
+  $('stopBtn').addEventListener('click', () => { engine.reset(); backToLibrary(); });
+  $('doneBack').addEventListener('click', backToLibrary);
+
+  function backToLibrary() {
+    clearInterval(bridgeTimer); bridgeTimer = null;
+    engine.reset(); disableWakeLock();
+    const v = $('video'); v.pause(); v.removeAttribute('src'); v.load();
+    show('library');
+  }
+
+  const circumference = 2 * Math.PI * 140;
+  $('ringFg').style.strokeDasharray = circumference;
+
+  function render(state) {
+    const m = Math.floor(state.remainingSec / 60), s = state.remainingSec % 60;
+    $('timeText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    const frac = state.totalSec ? state.remainingSec / state.totalSec : 1;
+    $('ringFg').style.strokeDashoffset = circumference * (1 - frac);
+    $('pauseBtn').textContent = state.phase === PHASE.PAUSED ? 'ทำต่อ' : 'หยุดชั่วคราว';
+    if (state.phase === PHASE.DONE && !sessionCounted) {
+      sessionCounted = true;
+      const total = (parseFloat(localStorage.getItem(STAT_KEY)) || 0) + state.totalSec / 60;
+      localStorage.setItem(STAT_KEY, String(total));
+      $('doneStat').textContent = `สะสมจากหน้านี้แล้ว ${Math.round(total)} นาที`;
+      show('done');
+    }
+  }
+
+  loadEpisodes().then((src) => renderLibrary(src || ''));
+  </script>
+</body>
+</html>

@@ -2,3 +2,7 @@ backup_audio/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# คลิปและรายการตอนจริงของหน้า shorts.html ไม่ขึ้น repo (ยังไม่ได้รับอนุญาตให้เผยแพร่)
+/shorts/*
+!/shorts/episodes.example.json

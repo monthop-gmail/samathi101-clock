@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samathi-clock-v1.26';
+const CACHE_NAME = 'samathi-clock-v1.27';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,8 @@ const STATIC_ASSETS = [
   './walk-end.mp3',
   './sit-start.mp3',
   './sit-end.mp3',
+  './silence.mp3',
+  './shorts.html',
   './js/NoSleep.min.js',
   './js/profiles.js',
   './js/audio.js',
@@ -56,6 +58,12 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   // Ignore non-GET requests and google analytics
   if (event.request.method !== 'GET' || event.request.url.includes('google-analytics') || event.request.url.includes('googletagmanager')) {
+    return;
+  }
+
+  // คลิปของหน้า shorts.html: ไม่ผ่านแคช — ไฟล์ใหญ่ และ Safari เล่นวิดีโอต้องใช้ Range request ที่แคชตอบไม่ได้
+  const url = new URL(event.request.url);
+  if (url.pathname.includes('/shorts/') || /\.(mp4|webm|m4v)$/i.test(url.pathname)) {
     return;
   }
 
