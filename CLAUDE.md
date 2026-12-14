@@ -94,7 +94,9 @@ Most of the non-obvious code exists because of Safari on iPhone. Before changing
 ลำดับ: เลือกตอน → เล่นคลิปแนวตั้ง → หน้าสะพาน (ประโยคชวน, เริ่มเองใน 6 วินาที) → engine จับเวลา 5 นาที → หน้าอนุโมทนา (สะสมนาทีใน localStorage เฉพาะหน้านี้)
 
 - **iOS:** ระฆังหลังคลิปจบไม่มี gesture รองรับ จึงเล่น `silence.mp3` ผ่าน audio bank แบบ synchronous ในจังหวะแตะเลือกตอน (คู่กับ `video.play()`) เพื่อให้สิทธิ์ `<audio>` ตัวเดียวไว้ล่วงหน้า ห้ามมี `await` ก่อนสองบรรทัดนั้น
-- **คลิปไม่อยู่ใน git:** `shorts/*` ถูก ignore ยกเว้น `shorts/episodes.example.json` วางคลิปจริงและ `shorts/episodes.json` เองบนเครื่องหรือเซิร์ฟเวอร์ที่ใช้ทดสอบ
+- **รายการตอน:** `shorts/episodes.json` (อยู่ใน git) ชี้ไปคลิป YouTube ที่เผยแพร่แล้ว ด้วย `"youtube": "<video id>"` เล่นผ่าน IFrame Player API แล้วจับ ENDED เข้าหน้าสะพาน
+- **คลิปไฟล์ในเครื่องไม่อยู่ใน git:** `shorts/*` ถูก ignore ยกเว้น `episodes.json` ถ้ามี `shorts/episodes.local.json` (ใช้ `"video": "shorts/xxx.mp4"`) หน้าจะใช้แทน — ไว้ลองคลิปที่ยังเผยแพร่ไม่ได้
 - **service worker ข้าม `/shorts/` และไฟล์วิดีโอ** ไม่แคช เพราะ Safari เล่นวิดีโอด้วย Range request
-- ยังไม่มีลิงก์จาก `index.html` เปิดตรงที่ `/shorts.html` (`?debug=1` ใช้ได้เหมือนหน้าหลัก)
+- ยังไม่มีลิงก์จาก `index.html` เปิดตรงที่ `/shorts.html`
+- **iOS + YouTube:** iframe ของ YouTube อาจไม่เล่นเองจากการแตะการ์ด ผู้ใช้แตะปุ่มเล่นในคลิปอีกครั้ง ต้องเช็กว่าระฆังหลังคลิปจบยังดังเอง (`?debug=1` ใช้ได้เหมือนหน้าหลัก)
 - ทดสอบมือบน iPhone/iPad ตามลำดับ: แตะตอน → คลิปมีเสียง → คลิปจบ → หน้าสะพาน → ระฆังดังเองโดยไม่ต้องแตะ → นับ 5 นาที → ระฆังจบ → หน้าอนุโมทนา; ลองล็อกจอระหว่างนับด้วย

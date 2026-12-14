@@ -3,6 +3,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# คลิปและรายการตอนจริงของหน้า shorts.html ไม่ขึ้น repo (ยังไม่ได้รับอนุญาตให้เผยแพร่)
+# หน้า shorts.html: ไฟล์คลิปและ episodes.local.json ในเครื่องไม่ขึ้น repo (ยังไม่ได้รับอนุญาตให้เผยแพร่)
+# shorts/episodes.json ขึ้น repo ได้ — ชี้ไปคลิป YouTube ที่เผยแพร่แล้วเท่านั้น
 /shorts/*
-!/shorts/episodes.example.json
+!/shorts/episodes.json
