@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samathi-clock-v1.29';
+const CACHE_NAME = 'samathi-clock-v1.30';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -55,6 +55,15 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
+// Cloudflare Pages ตอบ /index.html และ /shorts.html ด้วย 308 ไปยัง URL ที่ไม่มี .html แคชจึงเก็บ response ที่ redirected
+// ถ้าส่ง response แบบนี้ตอบการเปิดหน้า (navigate) เบราว์เซอร์จะปฏิเสธทั้งหน้า ต้องสร้าง Response ใหม่ที่ไม่มีธง redirected ก่อน
+function unredirect(response) {
+  if (!response || !response.redirected) return response;
+  return response.blob().then((body) => new Response(body, {
+    status: response.status, statusText: response.statusText, headers: response.headers
+  }));
+}
+
 self.addEventListener('fetch', (event) => {
   // Ignore non-GET requests and google analytics
   if (event.request.method !== 'GET' || event.request.url.includes('google-analytics') || event.request.url.includes('googletagmanager')) {
@@ -72,7 +81,7 @@ self.addEventListener('fetch', (event) => {
       .then((response) => {
         // Cache hit
         if (response) {
-          return response;
+          return unredirect(response);
         }
 
         // Cache miss: fetch from network and dynamically cache
@@ -97,7 +106,7 @@ self.addEventListener('fetch', (event) => {
         ).catch(() => {
           // If network fails and it's navigation, return index.html
           if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
+            return caches.match('./index.html').then(unredirect);
           }
         });
       })
