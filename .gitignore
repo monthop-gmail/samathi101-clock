@@ -7,3 +7,8 @@ Thumbs.db
 # shorts/episodes.json ขึ้น repo ได้ — ชี้ไปคลิป YouTube ที่เผยแพร่แล้วเท่านั้น
 /shorts/*
 !/shorts/episodes.json
+
+# หน้า ajariyawat.html: entries.local.json และไฟล์เสียงบรรยายในเครื่องไม่ขึ้น repo (ยังไม่ได้รับอนุญาตให้เผยแพร่)
+# ajariyawat/entries.json ขึ้น repo ได้ — เฉพาะรายการที่เทียบกับหนังสือแล้วและได้รับอนุญาตแล้ว
+/ajariyawat/*
+!/ajariyawat/entries.json
