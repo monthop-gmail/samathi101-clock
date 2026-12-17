@@ -59,12 +59,38 @@
     ],
     "practice": [
       {
+        "type": "card",
+        "title": "เตรียมตัวเดินจงกรม",
+        "text": [
+          "เตรียมตัวเดินจงกรม",
+          "เตรียมสถานที่ให้พร้อม",
+          "พร้อมแล้วกดปุ่ม ไปต่อ"
+        ],
+        "intro": "ต่อไปเป็นการปฏิบัติเดินจงกรม ขอเชิญนักศึกษาเตรียมตัว เตรียมสถานที่ให้พร้อม เมื่อพร้อมแล้ว กดปุ่ม ไปต่อ ค่ะ",
+        "advance": "tap",
+        "intro_voice": "salee",
+        "intro_audio": "mc/09_salee.mp3"
+      },
+      {
         "type": "practice",
         "intro": "ขอเชิญนักศึกษาปฏิบัติเดินจงกรม 30 นาทีค่ะ",
         "profile": "walk",
         "minutes": 30,
         "intro_voice": "salee",
-        "intro_audio": "mc/08_salee.mp3"
+        "intro_audio": "mc/10_salee.mp3"
+      },
+      {
+        "type": "card",
+        "title": "เตรียมตัวนั่งสมาธิ",
+        "text": [
+          "เตรียมตัวนั่งสมาธิ",
+          "เตรียมที่นั่งให้พร้อม",
+          "พร้อมแล้วกดปุ่ม ไปต่อ"
+        ],
+        "intro": "ต่อไปเป็นการปฏิบัตินั่งสมาธิ ขอเชิญนักศึกษาเตรียมตัว เตรียมที่นั่งให้พร้อม เมื่อพร้อมแล้ว กดปุ่ม ไปต่อ ค่ะ",
+        "advance": "tap",
+        "intro_voice": "salee",
+        "intro_audio": "mc/11_salee.mp3"
       },
       {
         "type": "practice",
@@ -72,7 +98,7 @@
         "profile": "sit",
         "minutes": 30,
         "intro_voice": "salee",
-        "intro_audio": "mc/09_salee.mp3"
+        "intro_audio": "mc/12_salee.mp3"
       }
     ],
     "closing": [
@@ -83,7 +109,7 @@
         "youtube": "XXXXXXXXXXX",
         "minutes": 1,
         "intro_voice": "salee",
-        "intro_audio": "mc/10_salee.mp3"
+        "intro_audio": "mc/13_salee.mp3"
       }
     ]
   },
@@ -144,6 +170,18 @@
           "intro_audio": "mc/07_salee.mp3"
         },
         {
+          "type": "card",
+          "title": "ขอบคุณอาจารย์ผู้บรรยาย",
+          "text": [
+            "ขอขอบพระคุณ",
+            "อาจารย์ผู้บรรยาย"
+          ],
+          "intro": "ขอขอบพระคุณอาจารย์ผู้บรรยายค่ะ",
+          "seconds": 4,
+          "intro_voice": "salee",
+          "intro_audio": "mc/08_salee.mp3"
+        },
+        {
           "use": "practice"
         },
         {
@@ -160,7 +198,7 @@
           ],
           "seconds": 6,
           "intro_voice": "monthop",
-          "intro_audio": "mc/11_monthop.mp3"
+          "intro_audio": "mc/14_monthop.mp3"
         },
         {
           "type": "link",
@@ -168,7 +206,7 @@
           "label": "บันทึกผลการเรียน การบ้าน เรียนเสริม",
           "url": "https://example.org/form",
           "intro_voice": "monthop",
-          "intro_audio": "mc/12_monthop.mp3"
+          "intro_audio": "mc/15_monthop.mp3"
         }
       ]
     }
