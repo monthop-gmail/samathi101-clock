@@ -106,10 +106,10 @@ Most of the non-obvious code exists because of Safari on iPhone. Before changing
 หน้าแยกจากแอปหลัก โครงเดียวกับ `shorts.html` ใช้ `js/engine.js` `js/audio.js` และแบบ `vitisa` ตัวเดียวกัน ไม่ได้แก้สามไฟล์นั้น
 ลำดับ: เลือกวัน → ข้อความอาจาริยวาทขึ้นทีละบรรทัด ตามด้วยชื่อผู้กล่าวและที่มา → หน้าสะพาน (เริ่มเองใน 6 วินาที) → engine จับเวลา 5 นาที → หน้าอนุโมทนา (สะสมนาทีใน localStorage เฉพาะหน้านี้)
 
-- **ไม่มีวิดีโอ:** ข้อความแสดงเป็น HTML ในหน้าเอง รูปแบบรายการเดียวกับ `entries/*.json` ของ repo `samathi-ajariyawat-short` (`date`, `date_text`, `lines`, `author`, `author_sub`, `source`, `verified`) เพิ่มได้: `audio` (ไฟล์เสียงบรรยาย), `audio_sec` (ความยาวเสียง ใช้ย่อ/ยืดจังหวะบรรทัด), `bridge_quote`, `meditation_sec`
+- **ไม่มีวิดีโอ:** ข้อความแสดงเป็น HTML ในหน้าเอง รูปแบบรายการเดียวกับ `entries/*.json` ของ repo `samathi-ajariyawat-short` (`date`, `date_text`, `lines`, `author`, `author_sub`, `source`) เพิ่มได้: `audio` (ไฟล์เสียงบรรยาย), `audio_sec` (ความยาวเสียง ใช้ย่อ/ยืดจังหวะบรรทัด), `bridge_quote`, `meditation_sec`
 - **iOS:** เสียงบรรยาย (หรือ `silence.mp3` ถ้ารายการไม่มีเสียง) เล่นผ่าน audio bank แบบ synchronous ในจังหวะแตะเลือกวัน เพื่อให้สิทธิ์ `<audio>` ตัวเดียวไว้ล่วงหน้า ห้ามมี `await` ก่อนบรรทัดนั้น เสียงบรรยายใช้ key `nar:<date>` ที่เติมเข้า `sounds` ตอนแตะ
-- **รายการ:** `ajariyawat/entries.json` (อยู่ใน git ตอนนี้เป็น `[]`) ใส่ได้เฉพาะรายการที่เทียบกับหนังสือแล้วและได้รับอนุญาตให้เผยแพร่แล้ว เพราะ repo นี้เป็น public
-- **ลองในเครื่อง:** `ajariyawat/*` ถูก ignore ยกเว้น `entries.json` ถ้ามี `ajariyawat/entries.local.json` หน้าจะใช้แทน ไฟล์เสียงลองวางใน `ajariyawat/` ได้เช่นกัน
+- **รายการ:** `ajariyawat/entries.json` (อยู่ใน git) คือรายการที่เผยแพร่ ผู้ประสานงานตัดสิน 17 ธ.ค. 2569 ว่าเผยแพร่ได้ และ**ข้อความใช้ตามภาพอาจาริยวาทของอาจารย์ผู้จัดทำ ไม่แก้ไขถ้อยคำหรือตัวสะกด** คัดลอกจาก `entries/` ของ repo `samathi-ajariyawat-short-content`
+- **ลองในเครื่อง:** `ajariyawat/*` ถูก ignore ยกเว้น `entries.json` ถ้ามี `ajariyawat/entries.local.json` หน้าจะใช้แทน ไฟล์เสียงลองวางใน `ajariyawat/` ได้เช่นกัน (ไฟล์เสียงที่จะเผยแพร่ต้องเปิดใน `.gitignore` ก่อน)
 - **service worker ข้าม `/ajariyawat/`** ไม่แคช รายการรายวันจึงไม่ค้างของเก่า (ผลคือออฟไลน์เปิดหน้าได้แต่ไม่มีรายการ)
 - จังหวะบรรทัดประมาณจากจำนวนตัวอักษร (ค่าเดียวกับ `tools/make_short.py`) ยังไม่จับจังหวะตามคำพูดจริง และนับด้วย `setTimeout` ธรรมดา ถ้าล็อกจอระหว่างอ่านจะช้าไปตามที่ระบบหยุดหน้า
 - ยังไม่มีลิงก์จาก `index.html` เปิดตรงที่ `/ajariyawat.html`

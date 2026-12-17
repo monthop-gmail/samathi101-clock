@@ -206,8 +206,8 @@
   let readRun = 0, readTimers = [];
 
   async function loadEntries() {
-    // ajariyawat/entries.json อยู่ใน git: รายการที่เทียบกับหนังสือแล้วและได้รับอนุญาตให้เผยแพร่แล้วเท่านั้น
-    // ajariyawat/entries.local.json ไม่อยู่ใน git: ไว้ลองรายการที่ยังเผยแพร่ไม่ได้ ถ้ามีจะใช้แทน
+    // ajariyawat/entries.json อยู่ใน git: รายการที่เผยแพร่ ข้อความตามภาพอาจาริยวาทของอาจารย์ผู้จัดทำ ไม่แก้ไข
+    // ajariyawat/entries.local.json ไม่อยู่ใน git: ไว้ลองรายการหรือเสียงในเครื่องก่อนเผยแพร่ ถ้ามีจะใช้แทน
     // รูปแบบรายการเดียวกับ entries/*.json ของ repo samathi-ajariyawat-short (เพิ่ม "audio", "audio_sec", "bridge_quote" ได้)
     for (const url of ['ajariyawat/entries.local.json', 'ajariyawat/entries.json']) {
       try {
@@ -245,7 +245,7 @@
       info.querySelector('.code').textContent = (en.date === today ? 'วันนี้ · ' : '') + (en.date_text || en.date || '');
       info.querySelector('.title').textContent = (en.lines && en.lines[0]) || '';
       info.querySelector('.meta').textContent = [en.source, `สมาธิ ${Math.round((en.meditation_sec || 300) / 60)} นาที`].filter(Boolean).join(' · ');
-      const notes = [en.note_label, en.verified === false ? 'ยังไม่ได้เทียบกับหนังสือ' : '', en.audio ? '' : 'ไม่มีเสียงบรรยาย'].filter(Boolean);
+      const notes = [en.note_label, en.audio ? '' : 'ไม่มีเสียงบรรยาย'].filter(Boolean);
       if (notes.length) { const n = document.createElement('span'); n.className = 'note'; n.textContent = notes.join(' · '); info.appendChild(n); }
       b.append(thumb, info);
       b.addEventListener('click', () => openEntry(en));

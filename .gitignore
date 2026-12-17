@@ -8,7 +8,7 @@ Thumbs.db
 /shorts/*
 !/shorts/episodes.json
 
-# หน้า ajariyawat.html: entries.local.json และไฟล์เสียงบรรยายในเครื่องไม่ขึ้น repo (ยังไม่ได้รับอนุญาตให้เผยแพร่)
-# ajariyawat/entries.json ขึ้น repo ได้ — เฉพาะรายการที่เทียบกับหนังสือแล้วและได้รับอนุญาตแล้ว
+# หน้า ajariyawat.html: entries.local.json และไฟล์ลองในเครื่องไม่ขึ้น repo
+# ajariyawat/entries.json ขึ้น repo — รายการที่เผยแพร่ (ข้อความตามภาพของอาจารย์ผู้จัดทำ ไม่แก้ไข)
 /ajariyawat/*
 !/ajariyawat/entries.json
