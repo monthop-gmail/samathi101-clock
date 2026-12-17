@@ -70,6 +70,7 @@
       display: none; gap: 10px; align-items: flex-start; text-align: left; }
     #mc.on { display: flex; }
     #mc .who { flex: none; color: var(--gold); font-weight: 700; font-size: 0.85em; padding-top: 2px; white-space: nowrap; }
+    #mc .who small { display: block; font-weight: 400; color: #cbd5e1; }
     #mcText { line-height: 1.6; font-size: 0.98em; }
     .controls { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 6px; }
     .controls .btn { margin: 0; padding: 13px 16px; white-space: nowrap; }
@@ -105,7 +106,7 @@
       <div id="view"></div>
       <div class="countdown" id="countdown"></div>
     </div>
-    <div id="mc"><span class="who">พิธีกร AI</span><span id="mcText"></span></div>
+    <div id="mc"><span class="who" id="mcWho">พิธีกร AI</span><span id="mcText"></span></div>
     <div id="pausedNote"></div>
     <div class="controls">
       <button class="btn btn-ghost" id="prevBtn">← ย้อน</button>
@@ -328,6 +329,10 @@
   }
 
   // ---------- พิธีกร
+  // intro_voice บอกว่าบทนี้เป็นของเสียงไหน (มณฑปเปิดและปิด สาลีพาช่วงกลาง) ไฟล์เสียงจริงอยู่ใน intro_audio
+  // เสียงอ่านชั่วคราวของเครื่องมีเสียงเดียว จึงปรับระดับเสียงสูงต่ำให้พอแยกสองเสียงออก
+  const VOICE_LABEL = { monthop: 'เสียงมณฑป', salee: 'เสียงสาลี' };
+  const VOICE_PITCH = { monthop: 0.75, salee: 1.15 };
   function thaiVoice() {
     if (!('speechSynthesis' in window)) return null;
     return speechSynthesis.getVoices().find((v) => /^th(-|_|$)/i.test(v.lang)) || null;
@@ -337,6 +342,8 @@
   // คืน { promise, pause, resume, cancel } — pause ของเสียงพูด = หยุดแล้วพูดประโยคนี้ใหม่ตอนไปต่อ
   function mcSpeak(step, index) {
     const text = step.intro;
+    const vname = VOICE_LABEL[step.intro_voice] || '';
+    $('mcWho').innerHTML = 'พิธีกร AI' + (vname ? `<small>${vname}</small>` : '');
     $('mcText').textContent = text; $('mc').classList.add('on');
     const readMs = Math.max(3000, text.length * 90);
     if (step.intro_audio) {
@@ -354,7 +361,7 @@
     const finish = (why) => { if (done) return; done = true; clearTimeout(guard); resolve(why); };
     const say = () => {
       const u = new SpeechSynthesisUtterance(text);
-      u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
+      u.voice = voice; u.lang = voice.lang; u.rate = 0.95; u.pitch = VOICE_PITCH[step.intro_voice] || 1;
       u.onend = () => finish('ended');
       u.onerror = (e) => { debug('mc speech error: ' + e.error); if (e.error !== 'canceled' && e.error !== 'interrupted') finish('error'); };
       speechSynthesis.cancel();
