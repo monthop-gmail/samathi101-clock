@@ -277,7 +277,7 @@
     if (en.youtube) {                 // คลิปอาจาริยวาท: เล่นจบแล้วเข้าหน้าสะพาน
       show('player');
       $('yt').classList.remove('hidden');
-      if (ytReady) yt.loadVideoById(en.youtube); else ytPending = en.youtube;
+      ytMaxT = 0; if (ytReady) yt.loadVideoById(en.youtube); else ytPending = en.youtube;
       bank.play('silence');           // ให้สิทธิ์ <audio> ไว้สำหรับระฆัง — ห้ามย้ายไปหลัง await ใด ๆ
       enableWakeLock();
       return;
@@ -323,23 +323,36 @@
   }
 
   // ---------- YouTube (IFrame Player API) — เหมือน shorts.html
-  let yt = null, ytReady = false, ytPending = null;
+  let yt = null, ytReady = false, ytPending = null, ytMaxT = 0;
   function loadYouTubeApi() {
     if (document.getElementById('ytApi')) return;
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player('yt', {
         width: '100%', height: '100%',
-        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
         events: {
           onReady: () => {
             ytReady = true; debug('yt ready');
             if (ytPending) { yt.loadVideoById(ytPending); ytPending = null; }
           },
-          onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) clipEnded(); },
+          onStateChange: (e) => { debug('yt state ' + e.data); if (e.data === YT.PlayerState.ENDED) clipEnded(); },
           onError: (e) => debug('yt error ' + e.data)
         }
       });
     };
+    // สำรอง: บางเบราว์เซอร์ไม่ส่ง ENDED กลับมา — เช็กทุก 0.5 วิ ว่าเล่นถึงท้ายคลิปแล้วหรือยัง
+    setInterval(() => {
+      if (!ytReady || !$('player').classList.contains('active')) return;
+      try {
+        const st = yt.getPlayerState(), dur = yt.getDuration(), t = yt.getCurrentTime();
+        // คลิป Shorts อาจเล่นวนเอง: ถ้าเคยเล่นเกิน 80% แล้วเวลากลับไปต้นคลิป ถือว่าจบรอบแรกแล้ว
+        const looped = dur > 0 && ytMaxT > dur * 0.8 && t < ytMaxT - 2;
+        ytMaxT = Math.max(ytMaxT, t);
+        if (st === YT.PlayerState.ENDED || looped || (dur > 0 && t >= dur - 0.8 && st !== YT.PlayerState.BUFFERING)) {
+          debug(`yt end by poll st=${st} t=${t.toFixed(1)}/${dur.toFixed(1)} looped=${looped}`); clipEnded();
+        }
+      } catch (e) { /* player ยังไม่พร้อม */ }
+    }, 500);
     const s = document.createElement('script');
     s.id = 'ytApi'; s.src = 'https://www.youtube.com/iframe_api';
     s.onerror = () => debug('yt api load failed');
@@ -351,7 +364,9 @@
   }
   // เข้าหน้าสะพานเฉพาะตอนยังอยู่หน้าเล่นคลิป (กัน ENDED ที่มาช้าหลังผู้ใช้กดข้าม/ย้อนกลับ)
   function clipEnded() {
-    if ($('player').classList.contains('active')) goBridge();
+    if (!$('player').classList.contains('active')) return;
+    stopClip();   // หยุดตัวเล่น ไม่ให้วนเล่นซ้ำหรือค้างหน้าจบของ YouTube อยู่ข้างหลัง
+    goBridge();
   }
   $('skipClip').addEventListener('click', () => { stopClip(); goBridge(); });
   $('playerBack').addEventListener('click', () => { stopClip(); backToLibrary(); });
