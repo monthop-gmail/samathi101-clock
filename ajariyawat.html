@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>อาจาริยวาท + วิทิสาสมาธิ 5 นาที (ต้นแบบ)</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="js/NoSleep.min.js"></script>
+  <style>
+    :root { --gold: #f5c86a; --ink: #0f172a; --card: rgba(255,255,255,0.06); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--ink); color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif; }
+    .screen { display: none; min-height: 100%; }
+    .screen.active { display: flex; flex-direction: column; }
+
+    /* หน้าเลือกตอน */
+    #library { padding: 24px 18px 40px; max-width: 640px; margin: 0 auto; }
+    #library h1 { font-size: 1.4em; margin: 0 0 4px; }
+    #library .sub { color: #94a3b8; margin: 0 0 20px; font-size: 0.95em; }
+    .ep { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 12px; margin-bottom: 12px; cursor: pointer; text-align: left; color: inherit; width: 100%; font: inherit; }
+    .ep:active { transform: scale(0.99); }
+    .ep .thumb { width: 56px; height: 56px; border-radius: 14px; background: #1e4a3a; flex: none; display: flex; align-items: center; justify-content: center; color: var(--gold); font-size: 1.5em; font-weight: 700; }
+    .ep .code { color: var(--gold); font-size: 0.8em; letter-spacing: 0.04em; }
+    .ep .title { font-size: 1.1em; font-weight: 600; margin: 2px 0 6px; }
+    .ep .meta { color: #94a3b8; font-size: 0.85em; }
+    .ep .note { display: inline-block; margin-top: 6px; font-size: 0.75em; color: #fbbf24; border: 1px solid #fbbf2466; border-radius: 6px; padding: 1px 6px; }
+    .empty { color: #94a3b8; line-height: 1.6; background: var(--card); padding: 16px; border-radius: 12px; }
+    .back-link { color: #94a3b8; font-size: 0.9em; display: inline-block; margin-top: 18px; }
+
+    /* หน้าอ่านอาจาริยวาท: ข้อความขึ้นทีละบรรทัด */
+    #reader { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 72px 20px 40px;
+      background: radial-gradient(circle at 50% 40%, #1e4a3a 0%, #10291f 60%, #07140f 100%); overflow: auto; }
+    #reader .head { color: var(--gold); letter-spacing: 0.08em; margin: 0 0 4px; font-size: 1.05em; }
+    #reader .date { color: #a8b8ac; font-size: 0.9em; margin: 0 0 26px; }
+    #readerLines { font-family: "Noto Serif Thai", "Thonburi", "Sarabun", serif; font-size: clamp(1.25em, 5.6vw, 1.9em); line-height: 1.9; font-weight: 600; color: #f7f0dc; }
+    #readerLines div, #readerBy { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    #readerLines div.on, #readerBy.on { opacity: 1; transform: none; }
+    #readerBy { margin-top: 30px; }
+    #readerBy .who { font-size: 1.05em; font-weight: 600; }
+    #readerBy .sub { color: #a8b8ac; font-size: 0.88em; margin-top: 2px; }
+    #readerBy .src { color: var(--gold); font-size: 0.95em; margin-top: 10px; }
+    #readerBy .src::before { content: ""; display: block; width: 64px; height: 2px; background: var(--gold); margin: 0 auto 10px; opacity: 0.8; }
+    .top-bar { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; z-index: 2; }
+    .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
+    #reader .top-bar { display: none; } #reader.active .top-bar { display: flex; }
+
+    /* สะพาน / จับเวลา / จบ */
+    .calm { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #1e3a5f 0%, #0f172a 60%, #020617 100%); }
+    .quote { font-size: 1.35em; line-height: 1.7; max-width: 520px; margin: 0 0 28px; }
+    .quote::before, .quote::after { color: var(--gold); }
+    .quote::before { content: "“"; } .quote::after { content: "”"; }
+    .count-hint { color: #94a3b8; margin-bottom: 22px; }
+    .btn { font: inherit; font-size: 1.05em; border: none; border-radius: 14px; padding: 14px 26px; margin: 6px; cursor: pointer; }
+    .btn-main { background: linear-gradient(135deg, #f5c86a, #e09b3d); color: #1f1300; font-weight: 700; }
+    .btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.25); }
+    .ring { position: relative; width: min(72vw, 300px); aspect-ratio: 1; margin: 10px auto 18px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 10; }
+    .ring .bg { stroke: rgba(255,255,255,0.08); }
+    .ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 0.4s linear; filter: drop-shadow(0 0 8px #f5c86a88); }
+    .ring .time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.2em; font-variant-numeric: tabular-nums; font-weight: 300; }
+    .label { color: var(--gold); letter-spacing: 0.08em; margin: 0; }
+    .status { min-height: 1.6em; color: #cbd5e1; margin: 4px 0 14px; font-size: 0.95em; }
+    .status.warn { color: #fbbf24; }
+    .stat { color: #94a3b8; margin: 10px 0 24px; }
+    #debugLog { position: fixed; bottom: 0; left: 0; right: 0; max-height: 30vh; overflow: auto; margin: 0; padding: 8px; background: #111827ee; color: #a7f3d0; font-size: 11px; white-space: pre-wrap; z-index: 9; }
+  </style>
+</head>
+<body>
+
+  <!-- 1) เลือกวัน -->
+  <section class="screen active" id="library">
+    <h1>อาจาริยวาท แล้วทำวิทิสาสมาธิ</h1>
+    <p class="sub">อ่านคำสอนประจำวันจบ ระบบจะพาเข้าวิทิสาสมาธิ 5 นาทีต่อทันที</p>
+    <div id="entryList"></div>
+    <a class="back-link" href="./">← กลับไปหน้าจับเวลา</a>
+  </section>
+
+  <!-- 2) อ่านอาจาริยวาท -->
+  <section class="screen" id="reader">
+    <div class="top-bar">
+      <button class="pill" id="readerBack">← วันอื่น</button>
+      <button class="pill" id="skipToMeditate">ข้ามไปทำสมาธิ →</button>
+    </div>
+    <div>
+      <p class="head">อาจาริยวาท</p>
+      <p class="date" id="readerDate"></p>
+      <div id="readerLines"></div>
+      <div id="readerBy"><div class="who"></div><div class="sub"></div><div class="src"></div></div>
+    </div>
+  </section>
+
+  <!-- 3) สะพาน: ประโยคชวนทำสมาธิ แล้วเริ่มเอง -->
+  <section class="screen calm" id="bridge">
+    <p class="label">วิทิสาสมาธิ</p>
+    <p class="quote" id="bridgeQuote"></p>
+    <p class="count-hint" id="bridgeCount"></p>
+    <div>
+      <button class="btn btn-main" id="startNow">เริ่มเลย</button>
+      <button class="btn btn-ghost" id="bridgeCancel">ยังไม่ทำตอนนี้</button>
+    </div>
+  </section>
+
+  <!-- 4) จับเวลา -->
+  <section class="screen calm" id="timer">
+    <p class="label">วิทิสาสมาธิ</p>
+    <div class="ring">
+      <svg viewBox="0 0 320 320"><circle class="bg" cx="160" cy="160" r="140"/><circle class="fg" id="ringFg" cx="160" cy="160" r="140"/></svg>
+      <div class="time" id="timeText">05:00</div>
+    </div>
+    <p class="status" id="status"></p>
+    <div>
+      <button class="btn btn-ghost" id="pauseBtn">หยุดชั่วคราว</button>
+      <button class="btn btn-ghost" id="stopBtn">จบ</button>
+    </div>
+  </section>
+
+  <!-- 5) จบ -->
+  <section class="screen calm" id="done">
+    <p class="label">อนุโมทนาบุญ</p>
+    <p class="quote" id="doneQuote">ขอให้พลังจิตที่สะสมไว้ เป็นที่พึ่งในทุกวัน</p>
+    <p class="stat" id="doneStat"></p>
+    <div>
+      <button class="btn btn-main" id="doneBack">กลับไปหน้ารายการ</button>
+    </div>
+  </section>
+
+  <script src="js/profiles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script>
+  'use strict';
+  // หน้าต้นแบบ "อาจาริยวาท → วิทิสาสมาธิ 5 นาที": ข้อความขึ้นทีละบรรทัด (มีเสียงบรรยายถ้ารายการมี "audio")
+  // → ประโยคสะพาน → วิทิสาสมาธิ 5 นาที (engine เดียวกับหน้าจับเวลา) โครงเดียวกับ shorts.html
+  //
+  // iOS: อ่านจบแล้วระฆังต้องดังเองโดยไม่มี gesture จึงต้อง "ให้สิทธิ์" <audio> ตัวเดียวของ audio bank ไว้ก่อน
+  // ตอนผู้ใช้แตะเลือกวัน — เล่นเสียงบรรยาย (หรือ silence.mp3 ถ้าไม่มีเสียง) ผ่าน bank แบบ synchronous ในจังหวะแตะ
+  // ห้ามมี await ก่อนบรรทัดนั้น (กติกาเดียวกับ engine.start() ใน CLAUDE.md)
+  const CONFIG = window.SAMATHI_PROFILES;
+  const PHASE = SamathiEngine.PHASE;
+  const $ = (id) => document.getElementById(id);
+  const BRIDGE_SEC = 6;
+  const STAT_KEY = 'samathi-ajariyawat-minutes';
+  const SEC_PER_CHAR = 0.125, MIN_LINE_SEC = 1.5, HOLD_SEC = 4; // จังหวะอ่านเมื่อไม่มีเสียงบรรยาย (ตรงกับ make_short.py)
+
+  // ---------- debug (?debug=1) เหมือนหน้าหลัก
+  let debugLog = null;
+  if (new URLSearchParams(location.search).get('debug') === '1') {
+    debugLog = document.createElement('pre'); debugLog.id = 'debugLog'; document.body.appendChild(debugLog);
+  }
+  const t0 = Date.now();
+  function debug(text) {
+    console.log('[ajariyawat]', text);
+    if (debugLog) { debugLog.textContent += `${((Date.now() - t0) / 1000).toFixed(1)}s ${text}\n`; debugLog.scrollTop = 1e9; }
+  }
+
+  // ---------- wake lock (ย่อจาก index.html): จอติดตลอดตั้งแต่แตะเล่นคลิปจนจบสมาธิ
+  let wakeLock = null, wakeWanted = false;
+  const noSleep = new NoSleep();
+  function enableWakeLock() {
+    wakeWanted = true;
+    if ('wakeLock' in navigator && !(wakeLock && !wakeLock.released)) {
+      navigator.wakeLock.request('screen').then((lock) => {
+        if (!wakeWanted) { lock.release().catch(() => {}); return; }
+        wakeLock = lock;
+      }).catch((e) => debug('wakeLock failed: ' + e));
+    }
+    try { noSleep.enable(); } catch (e) { /* ต้องอยู่ใน gesture ครั้งแรก — ครั้งต่อไปไม่เป็นไร */ }
+  }
+  function disableWakeLock() {
+    wakeWanted = false;
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    noSleep.disable();
+  }
+
+  // ---------- audio bank + engine (ใช้แบบ "วิทิสาสมาธิ" จาก profiles.js)
+  const sounds = Object.assign({}, CONFIG.sounds, { silence: './silence.mp3' });
+  const bank = SamathiAudio.createAudioBank(sounds, { log: debug });
+  const vitisa = CONFIG.profiles.find((p) => p.id === 'vitisa');
+  const engine = SamathiEngine.createEngine({
+    audio: bank,
+    wakeLock: { enable: enableWakeLock, disable: disableWakeLock },
+    messages: CONFIG.messages,
+    sleepAlertEverySec: CONFIG.sleepAlertEverySec,
+    onChange: render,
+    onStatus: (text, warn) => { $('status').textContent = text || ''; $('status').classList.toggle('warn', !!warn); },
+    onFinish: () => {}
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (wakeWanted) enableWakeLock();
+    engine.sync();
+  });
+
+  // ---------- หน้าจอ
+  function show(id) {
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
+  }
+
+  let entries = [], current = null, bridgeTimer = null, sessionCounted = false;
+  let readRun = 0, readTimers = [];
+
+  async function loadEntries() {
+    // ajariyawat/entries.json อยู่ใน git: รายการที่เผยแพร่ ข้อความตามภาพอาจาริยวาทของอาจารย์ผู้จัดทำ ไม่แก้ไข
+    // ajariyawat/entries.local.json ไม่อยู่ใน git: ไว้ลองรายการหรือเสียงในเครื่องก่อนเผยแพร่ ถ้ามีจะใช้แทน
+    // รูปแบบรายการเดียวกับ entries/*.json ของ repo samathi-ajariyawat-short (เพิ่ม "audio", "audio_sec", "bridge_quote" ได้)
+    for (const url of ['ajariyawat/entries.local.json', 'ajariyawat/entries.json']) {
+      try {
+        const r = await fetch(url, { cache: 'no-store' });
+        if (r.ok) {
+          const data = await r.json();
+          if (Array.isArray(data)) { entries = data.slice().sort((a, b) => String(b.date).localeCompare(String(a.date))); debug('loaded ' + url); return url; }
+        }
+      } catch (e) { debug('load ' + url + ' failed'); }
+    }
+    return null;
+  }
+
+  function todayIso() {
+    const d = new Date(), p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+
+  function renderLibrary() {
+    const list = $('entryList');
+    list.innerHTML = '';
+    if (!entries.length) {
+      const p = document.createElement('div'); p.className = 'empty';
+      p.textContent = 'ยังไม่มีอาจาริยวาท';
+      list.appendChild(p);
+      return;
+    }
+    const today = todayIso();
+    entries.forEach((en) => {
+      const b = document.createElement('button'); b.className = 'ep';
+      const thumb = document.createElement('div'); thumb.className = 'thumb';
+      thumb.textContent = String(parseInt(String(en.date).slice(8, 10), 10) || '');
+      const info = document.createElement('div');
+      info.innerHTML = `<div class="code"></div><div class="title"></div><div class="meta"></div>`;
+      info.querySelector('.code').textContent = (en.date === today ? 'วันนี้ · ' : '') + (en.date_text || en.date || '');
+      info.querySelector('.title').textContent = (en.lines && en.lines[0]) || '';
+      info.querySelector('.meta').textContent = [en.source, `สมาธิ ${Math.round((en.meditation_sec || 300) / 60)} นาที`].filter(Boolean).join(' · ');
+      const notes = [en.note_label, en.audio ? '' : 'ไม่มีเสียงบรรยาย'].filter(Boolean);
+      if (notes.length) { const n = document.createElement('span'); n.className = 'note'; n.textContent = notes.join(' · '); info.appendChild(n); }
+      b.append(thumb, info);
+      b.addEventListener('click', () => openEntry(en));
+      list.appendChild(b);
+    });
+  }
+
+  // แตะเลือกวัน = gesture: เริ่มเสียง (ให้สิทธิ์ <audio>) + จอติด ทั้งหมดแบบ synchronous
+  function openEntry(en) {
+    current = en; sessionCounted = false;
+    engine.select(vitisa, (en.meditation_sec || 300) / 60);
+    const run = ++readRun;
+    let key = 'silence';
+    if (en.audio) { key = 'nar:' + en.date; sounds[key] = en.audio; }
+    const played = bank.play(key);    // ห้ามย้ายไปหลัง await ใด ๆ
+    enableWakeLock();
+
+    const lines = en.lines || [];
+    $('readerDate').textContent = en.date_text || '';
+    const box = $('readerLines'); box.innerHTML = '';
+    const els = lines.map((text) => { const d = document.createElement('div'); d.textContent = text; box.appendChild(d); return d; });
+    const by = $('readerBy'); by.classList.remove('on');
+    by.querySelector('.who').textContent = en.author || '';
+    by.querySelector('.sub').textContent = en.author_sub || '';
+    by.querySelector('.src').textContent = en.source || '';
+    show('reader');
+    $('reader').scrollTop = 0;
+
+    // จังหวะบรรทัด: ประมาณจากจำนวนตัวอักษร ถ้ารู้ความยาวเสียง (audio_sec) จะย่อ/ยืดให้ข้อความจบก่อนช่วงอ่านชื่อและที่มา
+    let durs = lines.map((t) => Math.max(MIN_LINE_SEC, t.length * SEC_PER_CHAR));
+    const sum = durs.reduce((a, b) => a + b, 0) || 1;
+    if (en.audio && en.audio_sec > 0) { const k = Math.max(0.6, (en.audio_sec - HOLD_SEC) / sum); durs = durs.map((d) => d * k); }
+    clearReadTimers();
+    let at = 0.4;
+    els.forEach((el, i) => { readTimers.push(setTimeout(() => el.classList.add('on'), at * 1000)); at += durs[i]; });
+    readTimers.push(setTimeout(() => by.classList.add('on'), at * 1000));
+    const textDoneMs = (at + HOLD_SEC) * 1000;
+
+    const finish = (why) => { if (run === readRun && $('reader').classList.contains('active')) { debug('read done: ' + why); goBridge(); } };
+    if (en.audio) {
+      // มีเสียง: จบเมื่อเสียงจบ; ถ้าเสียงเล่นไม่ได้ ใช้เวลาของข้อความแทน
+      const t0r = Date.now();
+      played.then((reason) => {
+        if (reason === 'ended') { els.forEach((el) => el.classList.add('on')); by.classList.add('on'); readTimers.push(setTimeout(() => finish('audio'), 1200)); }
+        else if (reason !== 'cancelled') readTimers.push(setTimeout(() => finish('audio ' + reason), Math.max(0, textDoneMs - (Date.now() - t0r))));
+      });
+    } else {
+      readTimers.push(setTimeout(() => finish('text'), textDoneMs));
+    }
+  }
+
+  function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
+  function stopReading() { readRun++; clearReadTimers(); bank.stopAll(); }
+
+  $('skipToMeditate').addEventListener('click', () => { stopReading(); goBridge(); });
+  $('readerBack').addEventListener('click', () => { stopReading(); backToLibrary(); });
+
+  function goBridge() {
+    $('bridgeQuote').textContent = (current && current.bridge_quote) || 'วางมือถือลง แล้วมาทำวิทิสาสมาธิ 5 นาทีด้วยกัน';
+    show('bridge');
+    let left = BRIDGE_SEC;
+    const tick = () => {
+      $('bridgeCount').textContent = `เริ่มเองใน ${left} วินาที`;
+      if (left-- <= 0) { clearInterval(bridgeTimer); bridgeTimer = null; startMeditation(); }
+    };
+    clearInterval(bridgeTimer); tick(); bridgeTimer = setInterval(tick, 1000);
+  }
+
+  function startMeditation() {
+    clearInterval(bridgeTimer); bridgeTimer = null;
+    show('timer');
+    engine.start(); // ถ้าเรียกจากปุ่ม "เริ่มเลย" ก็อยู่ใน gesture; ถ้าเริ่มเอง อาศัยสิทธิ์ที่ได้ตอนแตะเลือกตอน
+  }
+  $('startNow').addEventListener('click', startMeditation);
+  $('bridgeCancel').addEventListener('click', backToLibrary);
+
+  $('pauseBtn').addEventListener('click', () => {
+    const s = engine.getState();
+    if (s.phase === PHASE.PAUSED) engine.start(); else engine.pause();
+  });
+  $('stopBtn').addEventListener('click', () => { engine.reset(); backToLibrary(); });
+  $('doneBack').addEventListener('click', backToLibrary);
+
+  function backToLibrary() {
+    clearInterval(bridgeTimer); bridgeTimer = null;
+    stopReading();
+    engine.reset(); disableWakeLock();
+    show('library');
+  }
+
+  const circumference = 2 * Math.PI * 140;
+  $('ringFg').style.strokeDasharray = circumference;
+
+  function render(state) {
+    const m = Math.floor(state.remainingSec / 60), s = state.remainingSec % 60;
+    $('timeText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    const frac = state.totalSec ? state.remainingSec / state.totalSec : 1;
+    $('ringFg').style.strokeDashoffset = circumference * (1 - frac);
+    $('pauseBtn').textContent = state.phase === PHASE.PAUSED ? 'ทำต่อ' : 'หยุดชั่วคราว';
+    if (state.phase === PHASE.DONE && !sessionCounted) {
+      sessionCounted = true;
+      const total = (parseFloat(localStorage.getItem(STAT_KEY)) || 0) + state.totalSec / 60;
+      localStorage.setItem(STAT_KEY, String(total));
+      $('doneStat').textContent = `สะสมจากหน้านี้แล้ว ${Math.round(total)} นาที`;
+      show('done');
+    }
+  }
+
+  // ต้องอยู่หลังประกาศตัวแปรทั้งหมด: setSleepAlert() เรียก render() ทันที
+  engine.setSleepAlert(false); // 5 นาที ไม่ต้องเตือนหลับ
+  loadEntries().then(renderLibrary);
+  </script>
+</body>
+</html>
