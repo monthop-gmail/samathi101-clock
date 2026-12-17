@@ -12,3 +12,8 @@ Thumbs.db
 # ajariyawat/entries.json ขึ้น repo — รายการที่เผยแพร่ (ข้อความตามภาพของอาจารย์ผู้จัดทำ ไม่แก้ไข)
 /ajariyawat/*
 !/ajariyawat/entries.json
+
+# หน้า vituntasa.html (ต้นแบบพิธีกร AI): class.local.json และสื่อลองในเครื่องไม่ขึ้น repo
+# เนื้อหาจริงของหลักสูตรมีลิขสิทธิ์ ห้ามขึ้น repo นี้ — vituntasa/class.json เป็นคิวจำลอง ไม่มีคลิปและลิงก์จริง
+/vituntasa/*
+!/vituntasa/class.json
