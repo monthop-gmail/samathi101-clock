@@ -48,6 +48,12 @@
     .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
     #reader .top-bar { display: none; } #reader.active .top-bar { display: flex; }
 
+    /* หน้าเล่นคลิป (รายการที่มี "youtube") เหมือน shorts.html */
+    #player { background: #000; align-items: center; justify-content: center; position: fixed; inset: 0; }
+    #player iframe { width: 100%; height: 100%; background: #000; border: 0; }
+    #player .hidden { display: none; }
+    #player .top-bar { position: absolute; }
+
     /* สะพาน / จับเวลา / จบ */
     .calm { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px;
       background: radial-gradient(circle at 50% 35%, #1e3a5f 0%, #0f172a 60%, #020617 100%); }
@@ -95,6 +101,15 @@
     </div>
   </section>
 
+  <!-- 2b) เล่นคลิปอาจาริยวาท (YouTube) -->
+  <section class="screen" id="player">
+    <div class="top-bar">
+      <button class="pill" id="playerBack">← วันอื่น</button>
+      <button class="pill" id="skipClip">ข้ามไปทำสมาธิ →</button>
+    </div>
+    <div id="yt" class="hidden"></div>
+  </section>
+
   <!-- 3) สะพาน: ประโยคชวนทำสมาธิ แล้วเริ่มเอง -->
   <section class="screen calm" id="bridge">
     <p class="label">วิทิสาสมาธิ</p>
@@ -135,7 +150,8 @@
   <script src="js/engine.js"></script>
   <script>
   'use strict';
-  // หน้าต้นแบบ "อาจาริยวาท → วิทิสาสมาธิ 5 นาที": ข้อความขึ้นทีละบรรทัด (มีเสียงบรรยายถ้ารายการมี "audio")
+  // หน้าต้นแบบ "อาจาริยวาท → วิทิสาสมาธิ 5 นาที": รายการที่มี "youtube" เล่นคลิปอาจาริยวาท (จาก samathi-ajariyawat-short)
+  // ผ่าน YouTube IFrame Player แบบเดียวกับ shorts.html; รายการที่ไม่มี ข้อความขึ้นทีละบรรทัด (มีเสียงบรรยายถ้ารายการมี "audio")
   // → ประโยคสะพาน → วิทิสาสมาธิ 5 นาที (engine เดียวกับหน้าจับเวลา) โครงเดียวกับ shorts.html
   //
   // iOS: อ่านจบแล้วระฆังต้องดังเองโดยไม่มี gesture จึงต้อง "ให้สิทธิ์" <audio> ตัวเดียวของ audio bank ไว้ก่อน
@@ -236,6 +252,7 @@
       return;
     }
     const today = todayIso();
+    if (entries.some((en) => en.youtube)) loadYouTubeApi();
     entries.forEach((en) => {
       const b = document.createElement('button'); b.className = 'ep';
       const thumb = document.createElement('div'); thumb.className = 'thumb';
@@ -245,7 +262,7 @@
       info.querySelector('.code').textContent = (en.date === today ? 'วันนี้ · ' : '') + (en.date_text || en.date || '');
       info.querySelector('.title').textContent = (en.lines && en.lines[0]) || '';
       info.querySelector('.meta').textContent = [en.source, `สมาธิ ${Math.round((en.meditation_sec || 300) / 60)} นาที`].filter(Boolean).join(' · ');
-      const notes = [en.note_label, en.audio ? '' : 'ไม่มีเสียงบรรยาย'].filter(Boolean);
+      const notes = [en.note_label, (en.audio || en.youtube) ? '' : 'ไม่มีเสียงบรรยาย'].filter(Boolean);
       if (notes.length) { const n = document.createElement('span'); n.className = 'note'; n.textContent = notes.join(' · '); info.appendChild(n); }
       b.append(thumb, info);
       b.addEventListener('click', () => openEntry(en));
@@ -257,6 +274,14 @@
   function openEntry(en) {
     current = en; sessionCounted = false;
     engine.select(vitisa, (en.meditation_sec || 300) / 60);
+    if (en.youtube) {                 // คลิปอาจาริยวาท: เล่นจบแล้วเข้าหน้าสะพาน
+      show('player');
+      $('yt').classList.remove('hidden');
+      if (ytReady) yt.loadVideoById(en.youtube); else ytPending = en.youtube;
+      bank.play('silence');           // ให้สิทธิ์ <audio> ไว้สำหรับระฆัง — ห้ามย้ายไปหลัง await ใด ๆ
+      enableWakeLock();
+      return;
+    }
     const run = ++readRun;
     let key = 'silence';
     if (en.audio) { key = 'nar:' + en.date; sounds[key] = en.audio; }
@@ -297,6 +322,40 @@
     }
   }
 
+  // ---------- YouTube (IFrame Player API) — เหมือน shorts.html
+  let yt = null, ytReady = false, ytPending = null;
+  function loadYouTubeApi() {
+    if (document.getElementById('ytApi')) return;
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player('yt', {
+        width: '100%', height: '100%',
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+        events: {
+          onReady: () => {
+            ytReady = true; debug('yt ready');
+            if (ytPending) { yt.loadVideoById(ytPending); ytPending = null; }
+          },
+          onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) clipEnded(); },
+          onError: (e) => debug('yt error ' + e.data)
+        }
+      });
+    };
+    const s = document.createElement('script');
+    s.id = 'ytApi'; s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => debug('yt api load failed');
+    document.head.appendChild(s);
+  }
+  function stopClip() {
+    ytPending = null;
+    if (ytReady) { try { yt.stopVideo(); } catch (e) { /* ignore */ } }
+  }
+  // เข้าหน้าสะพานเฉพาะตอนยังอยู่หน้าเล่นคลิป (กัน ENDED ที่มาช้าหลังผู้ใช้กดข้าม/ย้อนกลับ)
+  function clipEnded() {
+    if ($('player').classList.contains('active')) goBridge();
+  }
+  $('skipClip').addEventListener('click', () => { stopClip(); goBridge(); });
+  $('playerBack').addEventListener('click', () => { stopClip(); backToLibrary(); });
+
   function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
   function stopReading() { readRun++; clearReadTimers(); bank.stopAll(); }
 
@@ -331,7 +390,7 @@
 
   function backToLibrary() {
     clearInterval(bridgeTimer); bridgeTimer = null;
-    stopReading();
+    stopReading(); stopClip();
     engine.reset(); disableWakeLock();
     show('library');
   }
