@@ -25,7 +25,8 @@
           "เตรียมความพร้อมเข้าสู่บทเรียน"
         ],
         "seconds": 6,
-        "intro_voice": "monthop"
+        "intro_voice": "monthop",
+        "intro_audio": "mc/01_monthop.mp3"
       },
       {
         "type": "card",
@@ -37,7 +38,8 @@
         ],
         "seconds": 8,
         "intro": "ขอแจ้งคำเตือนเรื่องลิขสิทธิ์ครับ ห้ามคัดลอก ทำสำเนา แจกจ่าย หรือบันทึกวีดิทัศน์และสื่อการสอนของหลักสูตรครับ",
-        "intro_voice": "monthop"
+        "intro_voice": "monthop",
+        "intro_audio": "mc/02_monthop.mp3"
       },
       {
         "type": "video",
@@ -51,7 +53,8 @@
         "intro": "ขอเชิญนักศึกษาเข้าสู่บทเรียน ร่วมบูชาพระรัตนตรัย และกล่าวคำสัตย์ปฏิญาณโดยพร้อมเพรียงกันค่ะ",
         "youtube": "XXXXXXXXXXX",
         "minutes": 2,
-        "intro_voice": "salee"
+        "intro_voice": "salee",
+        "intro_audio": "mc/03_salee.mp3"
       }
     ],
     "practice": [
@@ -60,14 +63,16 @@
         "intro": "ขอเชิญนักศึกษาปฏิบัติเดินจงกรม 30 นาทีค่ะ",
         "profile": "walk",
         "minutes": 30,
-        "intro_voice": "salee"
+        "intro_voice": "salee",
+        "intro_audio": "mc/08_salee.mp3"
       },
       {
         "type": "practice",
         "intro": "ขอเชิญนักศึกษาปฏิบัตินั่งสมาธิ 30 นาทีค่ะ",
         "profile": "sit",
         "minutes": 30,
-        "intro_voice": "salee"
+        "intro_voice": "salee",
+        "intro_audio": "mc/09_salee.mp3"
       }
     ],
     "closing": [
@@ -77,7 +82,8 @@
         "intro": "ขอเชิญนักศึกษาทุกท่านร่วมบูชาพระรัตนตรัยโดยพร้อมเพรียงกันค่ะ",
         "youtube": "XXXXXXXXXXX",
         "minutes": 1,
-        "intro_voice": "salee"
+        "intro_voice": "salee",
+        "intro_audio": "mc/10_salee.mp3"
       }
     ]
   },
@@ -104,7 +110,8 @@
             "หนังสือครูสมาธิ เล่มที่ 2 หน้าที่ 4-7"
           ],
           "seconds": 6,
-          "intro_voice": "monthop"
+          "intro_voice": "monthop",
+          "intro_audio": "mc/04_monthop.mp3"
         },
         {
           "type": "audio",
@@ -113,7 +120,8 @@
           "src": "audio/2.1.01.mp3",
           "srt": "audio/2.1.01.srt",
           "minutes": 44.6,
-          "intro_voice": "salee"
+          "intro_voice": "salee",
+          "intro_audio": "mc/05_salee.mp3"
         },
         {
           "type": "card",
@@ -123,7 +131,8 @@
           ],
           "intro": "ฟังการบรรยายจบแล้ว ขอเชิญกล่าวคำว่า กราบนมัสการ พระอาจารย์ ค่ะ",
           "advance": "tap",
-          "intro_voice": "salee"
+          "intro_voice": "salee",
+          "intro_audio": "mc/06_salee.mp3"
         },
         {
           "type": "video",
@@ -131,7 +140,8 @@
           "intro": "ขอเชิญนักศึกษาฟังเทปทบทวนการบรรยาย หัวข้อ 2.1.01 ลักษณะของสมาธิ โดยอาจารย์ประจำสถาบัน ความยาวประมาณ 16 นาทีค่ะ",
           "youtube": "XXXXXXXXXXX",
           "minutes": 15.8,
-          "intro_voice": "salee"
+          "intro_voice": "salee",
+          "intro_audio": "mc/07_salee.mp3"
         },
         {
           "use": "practice"
@@ -149,14 +159,16 @@
             "ขั้นตอนของสมาธิ"
           ],
           "seconds": 6,
-          "intro_voice": "monthop"
+          "intro_voice": "monthop",
+          "intro_audio": "mc/11_monthop.mp3"
         },
         {
           "type": "link",
           "intro": "ขอเชิญนักศึกษาบันทึกผลการเรียนในแบบบันทึกของสาขาด้วยครับ ขออนุโมทนาบุญครับ",
           "label": "บันทึกผลการเรียน การบ้าน เรียนเสริม",
           "url": "https://example.org/form",
-          "intro_voice": "monthop"
+          "intro_voice": "monthop",
+          "intro_audio": "mc/12_monthop.mp3"
         }
       ]
     }
