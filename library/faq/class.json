@@ -93,6 +93,7 @@
       "date": "2026-12-19",
       "kind": "activity",
       "title": "จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป",
+      "note": "การบริกรรม",
       "steps": [
         {
           "use": "opening"
@@ -127,13 +128,54 @@
         {
           "use": "closing"
         }
-      ],
-      "note": "การบริกรรม"
+      ]
     },
     {
       "date": "2026-12-20",
       "kind": "activity",
+      "title": "เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม",
+      "note": "การบริกรรม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "use": "voice_note"
+        },
+        {
+          "type": "card",
+          "title": "คำถามวันนี้",
+          "text": [
+            "เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม"
+          ],
+          "seconds": 5,
+          "intro": "คำถามวันนี้คือ เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม ครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/07_monthop.mp3"
+        },
+        {
+          "type": "audio",
+          "title": "เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม",
+          "src": "read/faq-0307.mp3",
+          "srt": "read/faq-0307.srt",
+          "minutes": 0.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "record"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "activity",
       "title": "อะไรคือการพักจิต",
+      "note": "การพักจิต จิตนิ่ง จิตว่าง เพ่งจิต กำหนดจิต",
       "steps": [
         {
           "use": "opening"
@@ -150,7 +192,7 @@
           "seconds": 5,
           "intro": "คำถามวันนี้คือ อะไรคือการพักจิต ครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/07_monthop.mp3"
+          "intro_audio": "mc/08_monthop.mp3"
         },
         {
           "type": "audio",
@@ -168,8 +210,89 @@
         {
           "use": "closing"
         }
-      ],
-      "note": "การพักจิต จิตนิ่ง จิตว่าง เพ่งจิต กำหนดจิต"
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "activity",
+      "title": "สวดมนต์ก่อนทำสมาธิดีไหม",
+      "note": "การสวดมนต์",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "use": "voice_note"
+        },
+        {
+          "type": "card",
+          "title": "คำถามวันนี้",
+          "text": [
+            "สวดมนต์ก่อนทำสมาธิดีไหม"
+          ],
+          "seconds": 5,
+          "intro": "คำถามวันนี้คือ สวดมนต์ก่อนทำสมาธิดีไหม ครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/09_monthop.mp3"
+        },
+        {
+          "type": "audio",
+          "title": "สวดมนต์ก่อนทำสมาธิดีไหม",
+          "src": "read/faq-0504.mp3",
+          "srt": "read/faq-0504.srt",
+          "minutes": 1.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "record"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "activity",
+      "title": "ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม",
+      "note": "ความตั้งใจ-วางใจ-กำหนดจิต",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "use": "voice_note"
+        },
+        {
+          "type": "card",
+          "title": "คำถามวันนี้",
+          "text": [
+            "ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม"
+          ],
+          "seconds": 5,
+          "intro": "คำถามวันนี้คือ ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม ครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/10_monthop.mp3"
+        },
+        {
+          "type": "audio",
+          "title": "ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม",
+          "src": "read/faq-0701.mp3",
+          "srt": "read/faq-0701.srt",
+          "minutes": 0.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "record"
+        },
+        {
+          "use": "closing"
+        }
+      ]
     }
   ]
 }
