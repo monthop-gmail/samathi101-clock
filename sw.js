@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samathi-clock-v1.42';
+const CACHE_NAME = 'samathi-clock-v1.43';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -15,6 +15,7 @@ const STATIC_ASSETS = [
   './shorts.html',
   './ajariyawat.html',
   './vituntasa.html',
+  './library.html',
   './js/NoSleep.min.js',
   './js/profiles.js',
   './js/audio.js',
@@ -58,7 +59,7 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Cloudflare Pages ตอบ /index.html, /shorts.html, /ajariyawat.html และ /vituntasa.html ด้วย 308 ไปยัง URL ที่ไม่มี .html แคชจึงเก็บ response ที่ redirected
+// Cloudflare Pages ตอบ /index.html, /shorts.html, /ajariyawat.html, /vituntasa.html และ /library.html ด้วย 308 ไปยัง URL ที่ไม่มี .html แคชจึงเก็บ response ที่ redirected
 // ถ้าส่ง response แบบนี้ตอบการเปิดหน้า (navigate) เบราว์เซอร์จะปฏิเสธทั้งหน้า ต้องสร้าง Response ใหม่ที่ไม่มีธง redirected ก่อน
 function unredirect(response) {
   if (!response || !response.redirected) return response;
@@ -76,7 +77,7 @@ self.addEventListener('fetch', (event) => {
   // คลิปของหน้า shorts.html: ไม่ผ่านแคช — ไฟล์ใหญ่ และ Safari เล่นวิดีโอต้องใช้ Range request ที่แคชตอบไม่ได้
   const url = new URL(event.request.url);
   // ข้อมูลของหน้า ajariyawat.html (/ajariyawat/): ไม่ผ่านแคชเช่นกัน — รายการเปลี่ยนทุกวัน แคชแบบ cache-first จะค้างของเก่า
-  if (url.pathname.includes('/shorts/') || url.pathname.includes('/ajariyawat/') || url.pathname.includes('/vituntasa/') || /\.(mp4|webm|m4v)$/i.test(url.pathname)) {
+  if (url.pathname.includes('/shorts/') || url.pathname.includes('/ajariyawat/') || url.pathname.includes('/vituntasa/') || url.pathname.includes('/library/') || /\.(mp4|webm|m4v)$/i.test(url.pathname)) {
     return;
   }
 
