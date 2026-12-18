@@ -1,0 +1,8415 @@
+{
+  "format": "samathi-class/1",
+  "repo": "monthop-gmail/samathi-library",
+  "status": "draft",
+  "timezone": "Asia/Bangkok",
+  "window": {
+    "open": "00:00",
+    "close": "23:59"
+  },
+  "id": "library-overseas-demo",
+  "title": "ห้องสมุดธรรม · ธรรมะต่างแดน",
+  "subtitle": "ต้นแบบ: ธรรมะหลวงพ่อวิริยังค์ สิรินฺธโร ชุดธรรมะต่างแดน จากเพลย์ลิสต์ YouTube แล้วต่อด้วยการปฏิบัติ",
+  "shared_steps": {
+    "opening": [
+      {
+        "type": "card",
+        "title": "ห้องสมุดธรรม",
+        "text": [
+          "ห้องสมุดธรรม",
+          "ธรรมะต่างแดน"
+        ],
+        "seconds": 5,
+        "intro": "ขอต้อนรับสู่ห้องสมุดธรรม ช่วงธรรมะต่างแดนครับ",
+        "intro_voice": "monthop",
+        "intro_audio": "mc/01_monthop.mp3"
+      }
+    ],
+    "vitisa": [
+      {
+        "type": "card",
+        "title": "ต่อด้วยวิทิสาสมาธิ",
+        "text": [
+          "ฟังธรรมะจบแล้ว",
+          "ต่อด้วยวิทิสาสมาธิ ๕ นาที"
+        ],
+        "seconds": 5,
+        "intro": "ขอเชิญทำวิทิสาสมาธิ ห้านาที ต่อเลยค่ะ",
+        "intro_voice": "salee",
+        "intro_audio": "mc/02_salee.mp3"
+      },
+      {
+        "type": "practice",
+        "profile": "vitisa",
+        "minutes": 5
+      }
+    ],
+    "closing": [
+      {
+        "type": "card",
+        "title": "อนุโมทนา",
+        "text": [
+          "ขออนุโมทนาบุญ"
+        ],
+        "seconds": 6,
+        "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในห้องสมุดธรรมครับ",
+        "intro_voice": "monthop",
+        "intro_audio": "mc/03_monthop.mp3"
+      }
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-19",
+      "kind": "activity",
+      "title": "ตอน 1",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 1",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 1",
+          "youtube": "loeA-ZiG99Y",
+          "minutes": 8.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "activity",
+      "title": "ตอน 2",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 2",
+            "ความยาวประมาณ 6 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 2",
+          "youtube": "mMhV44tOlM4",
+          "minutes": 6.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "kind": "activity",
+      "title": "ตอน 3",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 3",
+            "ความยาวประมาณ 5 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 3",
+          "youtube": "r4FbHFTNixI",
+          "minutes": 4.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "kind": "activity",
+      "title": "ตอน 4",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 4",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 4",
+          "youtube": "H5on-RbZryw",
+          "minutes": 9.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "kind": "activity",
+      "title": "ตอน 5",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 5",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 5",
+          "youtube": "dTiLYwkFRH8",
+          "minutes": 9.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "kind": "activity",
+      "title": "ตอน 6",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 6",
+            "ความยาวประมาณ 7 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 6",
+          "youtube": "SYivWLQ-KbE",
+          "minutes": 6.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "kind": "activity",
+      "title": "ตอน 7",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 7",
+            "ความยาวประมาณ 4 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 7",
+          "youtube": "rkc-K6cDGAU",
+          "minutes": 4.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "activity",
+      "title": "ตอน 8",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 8",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 8",
+          "youtube": "NSsWGqqLimw",
+          "minutes": 8.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "activity",
+      "title": "ตอน 9",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 9",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 9",
+          "youtube": "7VjaBguj6is",
+          "minutes": 10.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "activity",
+      "title": "ตอน 10",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 10",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 10",
+          "youtube": "0AS7pZxlPu0",
+          "minutes": 10.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "activity",
+      "title": "ตอน 11",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 11",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 11",
+          "youtube": "IyCCsUj1zgA",
+          "minutes": 10.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "kind": "activity",
+      "title": "ตอน 12",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 12",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 12",
+          "youtube": "6Bk0vyuPjjA",
+          "minutes": 10.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "kind": "activity",
+      "title": "ตอน 13",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 13",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 13",
+          "youtube": "XW2brL776TE",
+          "minutes": 7.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "kind": "activity",
+      "title": "ตอน 14",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 14",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 14",
+          "youtube": "YJhSDoi9U3Y",
+          "minutes": 8.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "kind": "activity",
+      "title": "ตอน 15",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 15",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 15",
+          "youtube": "mjWmjopGCqg",
+          "minutes": 9.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "kind": "activity",
+      "title": "ตอน 16",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 16",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 16",
+          "youtube": "41WS62E3lec",
+          "minutes": 8.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "kind": "activity",
+      "title": "ตอน 17",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 17",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 17",
+          "youtube": "G1dRyts7_1w",
+          "minutes": 9.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "kind": "activity",
+      "title": "ตอน 18",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 18",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 18",
+          "youtube": "uunx1WxWGm4",
+          "minutes": 10.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "kind": "activity",
+      "title": "ตอน 19",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 19",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 19",
+          "youtube": "S0syLsJc4UY",
+          "minutes": 7.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "kind": "activity",
+      "title": "ตอน 20",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 20",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 20",
+          "youtube": "s1ST7X37EhY",
+          "minutes": 9.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "kind": "activity",
+      "title": "ตอน 21",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 21",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 21",
+          "youtube": "OdTm83kaFmE",
+          "minutes": 11.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "kind": "activity",
+      "title": "ตอน 22",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 22",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 22",
+          "youtube": "A6_C6Kpb-5E",
+          "minutes": 7.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "kind": "activity",
+      "title": "ตอน 23",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 23",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 23",
+          "youtube": "AbL4TDal93I",
+          "minutes": 11.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "kind": "activity",
+      "title": "ตอน 24",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 24",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 24",
+          "youtube": "FLC5F3DSzMk",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "kind": "activity",
+      "title": "ตอน 25",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 25",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 25",
+          "youtube": "1OVcGULFZU0",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "kind": "activity",
+      "title": "ตอน 26",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 26",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 26",
+          "youtube": "L8gW93WeKM4",
+          "minutes": 12.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "kind": "activity",
+      "title": "ตอน 27",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 27",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 27",
+          "youtube": "uxtPwd09CgY",
+          "minutes": 10.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "kind": "activity",
+      "title": "ตอน 28",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 28",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 28",
+          "youtube": "u85eWqNxGiA",
+          "minutes": 11.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "kind": "activity",
+      "title": "ตอน 29",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 29",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 29",
+          "youtube": "9pvob9kHfWg",
+          "minutes": 14.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-17",
+      "kind": "activity",
+      "title": "ตอน 30",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 30",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 30",
+          "youtube": "DOuIQMavOLI",
+          "minutes": 11.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "kind": "activity",
+      "title": "ตอน 31",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 31",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 31",
+          "youtube": "N7diwP35U-0",
+          "minutes": 13.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "kind": "activity",
+      "title": "ตอน 32",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 32",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 32",
+          "youtube": "BYNoW8j3yt0",
+          "minutes": 10.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "kind": "activity",
+      "title": "ตอน 33",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 33",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 33",
+          "youtube": "5xudnhkLri8",
+          "minutes": 10.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "kind": "activity",
+      "title": "ตอน 34",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 34",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 34",
+          "youtube": "fj5i4DHo5p4",
+          "minutes": 13.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "kind": "activity",
+      "title": "ตอน 35",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 35",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 35",
+          "youtube": "9b2L-mcnwQQ",
+          "minutes": 10.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "kind": "activity",
+      "title": "ตอน 36",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 36",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 36",
+          "youtube": "7b_WQbosH2A",
+          "minutes": 11.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "kind": "activity",
+      "title": "ตอน 37",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 37",
+            "ความยาวประมาณ 7 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 37",
+          "youtube": "sZsiXsaQcc8",
+          "minutes": 7.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-25",
+      "kind": "activity",
+      "title": "ตอน 38",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 38",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 38",
+          "youtube": "BpQjjMqhwHI",
+          "minutes": 8.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-26",
+      "kind": "activity",
+      "title": "ตอน 39",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 39",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 39",
+          "youtube": "gwv83pEZe2U",
+          "minutes": 7.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-27",
+      "kind": "activity",
+      "title": "ตอน 40",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 40",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 40",
+          "youtube": "322wr64eSfM",
+          "minutes": 7.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "kind": "activity",
+      "title": "ตอน 41",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 41",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 41",
+          "youtube": "qnXHSnbwlNQ",
+          "minutes": 7.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-29",
+      "kind": "activity",
+      "title": "ตอน 42",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 42",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 42",
+          "youtube": "_eBVQm9XQF0",
+          "minutes": 7.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-30",
+      "kind": "activity",
+      "title": "ตอน 43",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 43",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 43",
+          "youtube": "AzbUd8ipMFA",
+          "minutes": 11.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-31",
+      "kind": "activity",
+      "title": "ตอน 44",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 44",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 44",
+          "youtube": "fXn3UGqOhdE",
+          "minutes": 8.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-01",
+      "kind": "activity",
+      "title": "ตอน 45",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 45",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 45",
+          "youtube": "lNsm4nMtWEg",
+          "minutes": 9.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-02",
+      "kind": "activity",
+      "title": "ตอน 46",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 46",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 46",
+          "youtube": "HUq4cgve_ZM",
+          "minutes": 11.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-03",
+      "kind": "activity",
+      "title": "ตอน 47",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 47",
+            "ความยาวประมาณ 7 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 47",
+          "youtube": "86GHTaioKzU",
+          "minutes": 7.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-04",
+      "kind": "activity",
+      "title": "ตอน 48",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 48",
+            "ความยาวประมาณ 7 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 48",
+          "youtube": "Dhd40yZZSa8",
+          "minutes": 6.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-05",
+      "kind": "activity",
+      "title": "ตอน 49",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 49",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 49",
+          "youtube": "Twy6q5HYQJw",
+          "minutes": 7.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-06",
+      "kind": "activity",
+      "title": "ตอน 50",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 50",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 50",
+          "youtube": "PvJqshCKmvY",
+          "minutes": 14.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-07",
+      "kind": "activity",
+      "title": "ตอน 51",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 51",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 51",
+          "youtube": "7SzbU_RnU8Q",
+          "minutes": 9.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-08",
+      "kind": "activity",
+      "title": "ตอน 52",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 52",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 52",
+          "youtube": "o8QodCYOIfI",
+          "minutes": 10.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-09",
+      "kind": "activity",
+      "title": "ตอน 53",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 53",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 53",
+          "youtube": "RalIQ7IfQ_w",
+          "minutes": 12.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-10",
+      "kind": "activity",
+      "title": "ตอน 54",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 54",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 54",
+          "youtube": "Xjib38T9UOk",
+          "minutes": 15.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-11",
+      "kind": "activity",
+      "title": "ตอน 55",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 55",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 55",
+          "youtube": "qqEkRCgT12g",
+          "minutes": 9.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-12",
+      "kind": "activity",
+      "title": "ตอน 56",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 56",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 56",
+          "youtube": "bp2GOx3dNS8",
+          "minutes": 8.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-13",
+      "kind": "activity",
+      "title": "ตอน 57",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 57",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 57",
+          "youtube": "q0m7prmaAFU",
+          "minutes": 8.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-14",
+      "kind": "activity",
+      "title": "ตอน 58",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 58",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 58",
+          "youtube": "N_yU9waKGCY",
+          "minutes": 11.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-15",
+      "kind": "activity",
+      "title": "ตอน 59",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 59",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 59",
+          "youtube": "bpW5PUxdbh4",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-16",
+      "kind": "activity",
+      "title": "ตอน 60",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 60",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 60",
+          "youtube": "RwSuRtII5Q4",
+          "minutes": 10.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-17",
+      "kind": "activity",
+      "title": "ตอน 61",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 61",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 61",
+          "youtube": "2uF1mMi6yas",
+          "minutes": 8.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-18",
+      "kind": "activity",
+      "title": "ตอน 62",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 62",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 62",
+          "youtube": "Qw617Y8_fKk",
+          "minutes": 8.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-19",
+      "kind": "activity",
+      "title": "ตอน 63",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 63",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 63",
+          "youtube": "GC-VkxmIlyA",
+          "minutes": 10.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-20",
+      "kind": "activity",
+      "title": "ตอน 64",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 64",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 64",
+          "youtube": "swSMQE62j6s",
+          "minutes": 11.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-21",
+      "kind": "activity",
+      "title": "ตอน 65",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 65",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 65",
+          "youtube": "fZJwbYIBmn0",
+          "minutes": 12.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-22",
+      "kind": "activity",
+      "title": "ตอน 66",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 66",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 66",
+          "youtube": "o4H7113arR4",
+          "minutes": 9.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-23",
+      "kind": "activity",
+      "title": "ตอน 67",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 67",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 67",
+          "youtube": "NCAO4HD0ejA",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-24",
+      "kind": "activity",
+      "title": "ตอน 68",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 68",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 68",
+          "youtube": "__QOjiXrq6c",
+          "minutes": 8.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-25",
+      "kind": "activity",
+      "title": "ตอน 69",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 69",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 69",
+          "youtube": "fc3MNPMQuNg",
+          "minutes": 10.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-26",
+      "kind": "activity",
+      "title": "ตอน 70",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 70",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 70",
+          "youtube": "Un27Odaf5qQ",
+          "minutes": 13.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-27",
+      "kind": "activity",
+      "title": "ตอน 71",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 71",
+            "ความยาวประมาณ 17 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 71",
+          "youtube": "smNjviza_wY",
+          "minutes": 17.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-02-28",
+      "kind": "activity",
+      "title": "ตอน 72",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 72",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 72",
+          "youtube": "OsqsjzXPkwY",
+          "minutes": 8.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-01",
+      "kind": "activity",
+      "title": "ตอน 73",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 73",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 73",
+          "youtube": "QrCZcNE51zc",
+          "minutes": 10.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-02",
+      "kind": "activity",
+      "title": "ตอน 74",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 74",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 74",
+          "youtube": "HZ-6v6P-xAQ",
+          "minutes": 13.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-03",
+      "kind": "activity",
+      "title": "ตอน 75",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 75",
+            "ความยาวประมาณ 17 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 75",
+          "youtube": "b4X4fCKbIXo",
+          "minutes": 17.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-04",
+      "kind": "activity",
+      "title": "ตอน 77",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 77",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 77",
+          "youtube": "tQ-CxrsB1EI",
+          "minutes": 12.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-05",
+      "kind": "activity",
+      "title": "ตอน 76",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 76",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 76",
+          "youtube": "jW3MDarZPjk",
+          "minutes": 10.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-06",
+      "kind": "activity",
+      "title": "ตอน 78",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 78",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 78",
+          "youtube": "LU2dVa1uozc",
+          "minutes": 9.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-07",
+      "kind": "activity",
+      "title": "ตอน 79",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 79",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 79",
+          "youtube": "WrVdCbspgOk",
+          "minutes": 8.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-08",
+      "kind": "activity",
+      "title": "ตอน 80",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 80",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 80",
+          "youtube": "JN5bYxfiM-o",
+          "minutes": 9.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-09",
+      "kind": "activity",
+      "title": "ตอน 81",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 81",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 81",
+          "youtube": "NrEQWMAJ4Q4",
+          "minutes": 9.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-10",
+      "kind": "activity",
+      "title": "ตอน 82",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 82",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 82",
+          "youtube": "ePen6RMByHs",
+          "minutes": 9.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-11",
+      "kind": "activity",
+      "title": "ตอน 83",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 83",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 83",
+          "youtube": "vVUaQ97303k",
+          "minutes": 8.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "kind": "activity",
+      "title": "ตอน 84",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 84",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 84",
+          "youtube": "XjEzeVtL6b4",
+          "minutes": 9.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "kind": "activity",
+      "title": "ตอน 85",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 85",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 85",
+          "youtube": "yB4yC1lzxX8",
+          "minutes": 14.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "kind": "activity",
+      "title": "ตอน 86",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 86",
+            "ความยาวประมาณ 18 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 86",
+          "youtube": "yhneOcbQ0_4",
+          "minutes": 18.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "kind": "activity",
+      "title": "ตอน 87",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 87",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 87",
+          "youtube": "I0vuVbE4GmI",
+          "minutes": 12.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-16",
+      "kind": "activity",
+      "title": "ตอน 88",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 88",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 88",
+          "youtube": "M4OitQU7nfU",
+          "minutes": 12.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-17",
+      "kind": "activity",
+      "title": "ตอน 89",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 89",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 89",
+          "youtube": "JlCkBa27sLM",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-18",
+      "kind": "activity",
+      "title": "ตอน 90",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 90",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 90",
+          "youtube": "UuW9T3OAWrQ",
+          "minutes": 8.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-19",
+      "kind": "activity",
+      "title": "ตอน 91",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 91",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 91",
+          "youtube": "tBILpcsKIY0",
+          "minutes": 8.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-20",
+      "kind": "activity",
+      "title": "ตอน 92",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 92",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 92",
+          "youtube": "iy09gfCqpcE",
+          "minutes": 7.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-21",
+      "kind": "activity",
+      "title": "ตอน 93",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 93",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 93",
+          "youtube": "QkcRWzIa6Kk",
+          "minutes": 10.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "kind": "activity",
+      "title": "ตอน 94",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 94",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 94",
+          "youtube": "trege19lqGg",
+          "minutes": 9.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "kind": "activity",
+      "title": "ตอน 95",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 95",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 95",
+          "youtube": "nemdmF_qUEg",
+          "minutes": 10.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "kind": "activity",
+      "title": "ตอน 96",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 96",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 96",
+          "youtube": "7f7Wir9geGA",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "kind": "activity",
+      "title": "ตอน 97",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 97",
+            "ความยาวประมาณ 17 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 97",
+          "youtube": "evm_Jsu867o",
+          "minutes": 16.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-26",
+      "kind": "activity",
+      "title": "ตอน 98",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 98",
+            "ความยาวประมาณ 19 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 98",
+          "youtube": "E1heOE-3_m8",
+          "minutes": 18.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-27",
+      "kind": "activity",
+      "title": "ตอน 99",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 99",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 99",
+          "youtube": "W1q7jl7S9ZQ",
+          "minutes": 11.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-28",
+      "kind": "activity",
+      "title": "ตอน 100",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 100",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 100",
+          "youtube": "DxrogKejXZ4",
+          "minutes": 15.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-29",
+      "kind": "activity",
+      "title": "ตอน 101",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 101",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 101",
+          "youtube": "4ejuWwppZg4",
+          "minutes": 11.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-30",
+      "kind": "activity",
+      "title": "ตอน 102",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 102",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 102",
+          "youtube": "XpClQoax-y8",
+          "minutes": 11.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-31",
+      "kind": "activity",
+      "title": "ตอน 103",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 103",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 103",
+          "youtube": "G-Z2Gqg0eHo",
+          "minutes": 12.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-01",
+      "kind": "activity",
+      "title": "ตอน 104",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 104",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 104",
+          "youtube": "em2lyjS6Zfc",
+          "minutes": 12.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-02",
+      "kind": "activity",
+      "title": "ตอน 105",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 105",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 105",
+          "youtube": "aSJIf5cuGos",
+          "minutes": 8.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-03",
+      "kind": "activity",
+      "title": "ตอน 106",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 106",
+            "ความยาวประมาณ 6 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 106",
+          "youtube": "RhtsocQpOH0",
+          "minutes": 5.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-04",
+      "kind": "activity",
+      "title": "ตอน 107",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 107",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 107",
+          "youtube": "gSaUfNgvvzQ",
+          "minutes": 10.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-05",
+      "kind": "activity",
+      "title": "ตอน 108",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 108",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 108",
+          "youtube": "OsQ2_RmRyy0",
+          "minutes": 12.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-06",
+      "kind": "activity",
+      "title": "ตอน 109",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 109",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 109",
+          "youtube": "jrgr_VbiDCU",
+          "minutes": 10.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-07",
+      "kind": "activity",
+      "title": "ตอน 110",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 110",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 110",
+          "youtube": "khUwM9ChZC8",
+          "minutes": 9.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-08",
+      "kind": "activity",
+      "title": "ตอน 111",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 111",
+            "ความยาวประมาณ 20 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 111",
+          "youtube": "hZN2IhoLGCk",
+          "minutes": 19.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-09",
+      "kind": "activity",
+      "title": "ตอน 112",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 112",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 112",
+          "youtube": "n19BCOG4KD4",
+          "minutes": 12.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-10",
+      "kind": "activity",
+      "title": "ตอน 113",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 113",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 113",
+          "youtube": "R6bfRkzHqQ4",
+          "minutes": 9.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-11",
+      "kind": "activity",
+      "title": "ตอน 114",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 114",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 114",
+          "youtube": "jImb84PBM6U",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-12",
+      "kind": "activity",
+      "title": "ตอน 115",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 115",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 115",
+          "youtube": "1CaaoxX_Q5I",
+          "minutes": 12.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-13",
+      "kind": "activity",
+      "title": "ตอน 116",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 116",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 116",
+          "youtube": "bJ7ZiSytPPU",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-14",
+      "kind": "activity",
+      "title": "ตอน 117",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 117",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 117",
+          "youtube": "i1Hf3QEOhVo",
+          "minutes": 13.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-15",
+      "kind": "activity",
+      "title": "ตอน 118",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 118",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 118",
+          "youtube": "_W4hprxhXpc",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-16",
+      "kind": "activity",
+      "title": "ตอน 119",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 119",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 119",
+          "youtube": "UpJbBJbLd2g",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-17",
+      "kind": "activity",
+      "title": "ตอน 120",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 120",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 120",
+          "youtube": "Z1rUCEklVI0",
+          "minutes": 12.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-18",
+      "kind": "activity",
+      "title": "ตอน 121",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 121",
+            "ความยาวประมาณ 16 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 121",
+          "youtube": "wUbiuEPCWWQ",
+          "minutes": 15.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-19",
+      "kind": "activity",
+      "title": "ตอน 122",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 122",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 122",
+          "youtube": "L-qrVpFCK94",
+          "minutes": 13.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-20",
+      "kind": "activity",
+      "title": "ตอน 123",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 123",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 123",
+          "youtube": "_OVD2YZ5v8k",
+          "minutes": 12.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-21",
+      "kind": "activity",
+      "title": "ตอน 124",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 124",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 124",
+          "youtube": "1Gryi4dmUBY",
+          "minutes": 12.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-22",
+      "kind": "activity",
+      "title": "ตอน 125",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 125",
+            "ความยาวประมาณ 17 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 125",
+          "youtube": "vVO7pESV5lI",
+          "minutes": 17.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-23",
+      "kind": "activity",
+      "title": "ตอน 126",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 126",
+            "ความยาวประมาณ 16 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 126",
+          "youtube": "plSaN9fQhxg",
+          "minutes": 16.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-24",
+      "kind": "activity",
+      "title": "ตอน 127",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 127",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 127",
+          "youtube": "_pIpWAkCA9U",
+          "minutes": 11.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-25",
+      "kind": "activity",
+      "title": "ตอน 128",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 128",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 128",
+          "youtube": "GqUuUJLipQY",
+          "minutes": 10.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-26",
+      "kind": "activity",
+      "title": "ตอน 129",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 129",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 129",
+          "youtube": "Wr9NIvhq1GE",
+          "minutes": 12.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-27",
+      "kind": "activity",
+      "title": "ตอน 130",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 130",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 130",
+          "youtube": "mMBO9RfK21A",
+          "minutes": 10.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-28",
+      "kind": "activity",
+      "title": "ตอน 131",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 131",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 131",
+          "youtube": "2AJtcPp1Te4",
+          "minutes": 13.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-29",
+      "kind": "activity",
+      "title": "ตอน 132",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 132",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 132",
+          "youtube": "Bb_4APVksXU",
+          "minutes": 14.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-04-30",
+      "kind": "activity",
+      "title": "ตอน 133",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 133",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 133",
+          "youtube": "TH3kSvMIGQw",
+          "minutes": 13.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-01",
+      "kind": "activity",
+      "title": "ตอน 134",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 134",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 134",
+          "youtube": "xcVDL9at9po",
+          "minutes": 14.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-02",
+      "kind": "activity",
+      "title": "ตอน 135",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 135",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 135",
+          "youtube": "aZ10Ymtr7z8",
+          "minutes": 11.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-03",
+      "kind": "activity",
+      "title": "ตอน 136",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 136",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 136",
+          "youtube": "K8_PwmC-Eb0",
+          "minutes": 13.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-04",
+      "kind": "activity",
+      "title": "ตอน 137",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 137",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 137",
+          "youtube": "sk7mnAaNdmw",
+          "minutes": 13.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-05",
+      "kind": "activity",
+      "title": "ตอน 138",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 138",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 138",
+          "youtube": "x43no43YIRk",
+          "minutes": 10.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-06",
+      "kind": "activity",
+      "title": "ตอน 139",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 139",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 139",
+          "youtube": "S1yz1ryMm9A",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-07",
+      "kind": "activity",
+      "title": "ตอน 140",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 140",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 140",
+          "youtube": "MdfEDNY9P78",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-08",
+      "kind": "activity",
+      "title": "ตอน 141",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 141",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 141",
+          "youtube": "zIcWmZJ1qcA",
+          "minutes": 14.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-09",
+      "kind": "activity",
+      "title": "ตอน 142",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 142",
+            "ความยาวประมาณ 19 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 142",
+          "youtube": "v6zRjf4EB-Y",
+          "minutes": 18.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-10",
+      "kind": "activity",
+      "title": "ตอน 143",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 143",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 143",
+          "youtube": "aIUJOpKr77o",
+          "minutes": 10.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-11",
+      "kind": "activity",
+      "title": "ตอน 144",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 144",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 144",
+          "youtube": "voxs6Hz5jKg",
+          "minutes": 13.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-12",
+      "kind": "activity",
+      "title": "ตอน 145",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 145",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 145",
+          "youtube": "LM1zMbfAlvM",
+          "minutes": 13.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-13",
+      "kind": "activity",
+      "title": "ตอน 146",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 146",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 146",
+          "youtube": "j23YpOpr2d0",
+          "minutes": 10.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-14",
+      "kind": "activity",
+      "title": "ตอน 147",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 147",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 147",
+          "youtube": "oIQL7rBthLM",
+          "minutes": 11.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-15",
+      "kind": "activity",
+      "title": "ตอน 148",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 148",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 148",
+          "youtube": "q9IRQItV4xY",
+          "minutes": 13.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-16",
+      "kind": "activity",
+      "title": "ตอน 149",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 149",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 149",
+          "youtube": "GJVTNSA3ve0",
+          "minutes": 13.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-17",
+      "kind": "activity",
+      "title": "ตอน 150",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 150",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 150",
+          "youtube": "ZN7kyRCj7BM",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-18",
+      "kind": "activity",
+      "title": "ตอน 151",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 151",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 151",
+          "youtube": "Anfx2tWUSjY",
+          "minutes": 10.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-19",
+      "kind": "activity",
+      "title": "ตอน 152",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 152",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 152",
+          "youtube": "OpOjnxefMI8",
+          "minutes": 12.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-20",
+      "kind": "activity",
+      "title": "ตอน 153",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 153",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 153",
+          "youtube": "UERJETLfSxo",
+          "minutes": 13.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-21",
+      "kind": "activity",
+      "title": "ตอน 154",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 154",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 154",
+          "youtube": "xPEOftWA-HU",
+          "minutes": 13.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-22",
+      "kind": "activity",
+      "title": "ตอน 155",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 155",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 155",
+          "youtube": "UsEoinrS_B0",
+          "minutes": 11.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-23",
+      "kind": "activity",
+      "title": "ตอน 156",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 156",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 156",
+          "youtube": "HezGGMFzc7A",
+          "minutes": 11.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-24",
+      "kind": "activity",
+      "title": "ตอน 157",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 157",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 157",
+          "youtube": "EJAPRnfOSuQ",
+          "minutes": 11.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-25",
+      "kind": "activity",
+      "title": "ตอน 158",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 158",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 158",
+          "youtube": "w2Lyx4kzu-k",
+          "minutes": 10.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-26",
+      "kind": "activity",
+      "title": "ตอน 159",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 159",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 159",
+          "youtube": "atxfI0XfL6Y",
+          "minutes": 9.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-27",
+      "kind": "activity",
+      "title": "ตอน 160",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 160",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 160",
+          "youtube": "zGuS7wzSIL4",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-28",
+      "kind": "activity",
+      "title": "ตอน 161",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 161",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 161",
+          "youtube": "t3YorpEHQDE",
+          "minutes": 10.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-29",
+      "kind": "activity",
+      "title": "ตอน 162",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 162",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 162",
+          "youtube": "_bRSrCjtYr8",
+          "minutes": 15.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-30",
+      "kind": "activity",
+      "title": "ตอน 163",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 163",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 163",
+          "youtube": "J4tOlOhtoj8",
+          "minutes": 12.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-05-31",
+      "kind": "activity",
+      "title": "ตอน 164",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 164",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 164",
+          "youtube": "A_XGD-DUnyY",
+          "minutes": 14.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-01",
+      "kind": "activity",
+      "title": "ตอน 165",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 165",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 165",
+          "youtube": "syUiZIkYO5I",
+          "minutes": 11.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-02",
+      "kind": "activity",
+      "title": "ตอน 166",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 166",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 166",
+          "youtube": "6kj2uyZ-PC4",
+          "minutes": 13.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-03",
+      "kind": "activity",
+      "title": "ตอน 167-1",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 167-1",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 167-1",
+          "youtube": "CMTNWR1RVRw",
+          "minutes": 9.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-04",
+      "kind": "activity",
+      "title": "ตอน 167-2",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 167-2",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 167-2",
+          "youtube": "gm4cEYkOoAo",
+          "minutes": 9.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-05",
+      "kind": "activity",
+      "title": "ตอน 168",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 168",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 168",
+          "youtube": "tdeWmkfrqA4",
+          "minutes": 9.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-06",
+      "kind": "activity",
+      "title": "ตอน 169",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 169",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 169",
+          "youtube": "XmtEdQd1LiQ",
+          "minutes": 14.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-07",
+      "kind": "activity",
+      "title": "ตอน 170",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 170",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 170",
+          "youtube": "IEmYemUpAhI",
+          "minutes": 13.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-08",
+      "kind": "activity",
+      "title": "ตอน 171",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 171",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 171",
+          "youtube": "kwxmIDR-dPg",
+          "minutes": 11.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-09",
+      "kind": "activity",
+      "title": "ตอน 172",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 172",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 172",
+          "youtube": "pV5yDaIyjXs",
+          "minutes": 12.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-10",
+      "kind": "activity",
+      "title": "ตอน 173",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 173",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 173",
+          "youtube": "cU1Y3hiB0u8",
+          "minutes": 13.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-11",
+      "kind": "activity",
+      "title": "ตอน 174",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 174",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 174",
+          "youtube": "A0ybLFAqLTk",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-12",
+      "kind": "activity",
+      "title": "ตอน 175",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 175",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 175",
+          "youtube": "3Mpn3MOtmlY",
+          "minutes": 11.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-13",
+      "kind": "activity",
+      "title": "ตอน 176",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 176",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 176",
+          "youtube": "rY72sjmKzsM",
+          "minutes": 12.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-14",
+      "kind": "activity",
+      "title": "ตอน 177",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 177",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 177",
+          "youtube": "xE8dODjkDpo",
+          "minutes": 13.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-15",
+      "kind": "activity",
+      "title": "ตอน 178",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 178",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 178",
+          "youtube": "BomBafLSQfk",
+          "minutes": 12.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-16",
+      "kind": "activity",
+      "title": "ตอน 179",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 179",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 179",
+          "youtube": "GAcDnzPYYz4",
+          "minutes": 10.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-17",
+      "kind": "activity",
+      "title": "ตอน 180",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 180",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 180",
+          "youtube": "ToeHJ7Dx55I",
+          "minutes": 9.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-18",
+      "kind": "activity",
+      "title": "ตอน 181",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 181",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 181",
+          "youtube": "h1pvxnpCXIE",
+          "minutes": 12.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-19",
+      "kind": "activity",
+      "title": "ตอน 182",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 182",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 182",
+          "youtube": "KiKG-PDFNcI",
+          "minutes": 13.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-20",
+      "kind": "activity",
+      "title": "ตอน 183",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 183",
+            "ความยาวประมาณ 17 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 183",
+          "youtube": "JjJzuQb1iSM",
+          "minutes": 16.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-21",
+      "kind": "activity",
+      "title": "ตอน 184 ทางสายกลาง",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 184 ทางสายกลาง",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 184 ทางสายกลาง",
+          "youtube": "grv670PFMLw",
+          "minutes": 13.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-22",
+      "kind": "activity",
+      "title": "ตอน 185 อรหันต์ 7 ขวบ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 185 อรหันต์ 7 ขวบ",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 185 อรหันต์ 7 ขวบ",
+          "youtube": "ZHDIsNi0EU0",
+          "minutes": 13.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-23",
+      "kind": "activity",
+      "title": "ตอน 186 ความสำคัญของวาจา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 186 ความสำคัญของวาจา",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 186 ความสำคัญของวาจา",
+          "youtube": "BsZdfiqJeh4",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-24",
+      "kind": "activity",
+      "title": "ตอน 187 จุดหมายและที่พึ่งพา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 187 จุดหมายและที่พึ่งพา",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 187 จุดหมายและที่พึ่งพา",
+          "youtube": "EEKx8ntAirY",
+          "minutes": 11.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-25",
+      "kind": "activity",
+      "title": "ตอน 188 ความพอดีของสมาธิ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 188 ความพอดีของสมาธิ",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 188 ความพอดีของสมาธิ",
+          "youtube": "jRB3jZNA210",
+          "minutes": 11.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-26",
+      "kind": "activity",
+      "title": "ตอน 189 เส้นทางสู่พระนิพพาน",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 189 เส้นทางสู่พระนิพพาน",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 189 เส้นทางสู่พระนิพพาน",
+          "youtube": "gN8F7_9dROE",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-27",
+      "kind": "activity",
+      "title": "ตอน 190 คุณธรรมนำชีวิต",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 190 คุณธรรมนำชีวิต",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 190 คุณธรรมนำชีวิต",
+          "youtube": "t5nwV9m2CsQ",
+          "minutes": 9.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-28",
+      "kind": "activity",
+      "title": "ตอน 191 ความสำคัญของสติ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 191 ความสำคัญของสติ",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 191 ความสำคัญของสติ",
+          "youtube": "Z2E5FzSGnJM",
+          "minutes": 14.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-29",
+      "kind": "activity",
+      "title": "ตอน 192 พระพุทธศาสนา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 192 พระพุทธศาสนา",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 192 พระพุทธศาสนา",
+          "youtube": "3ISPGTbsV0w",
+          "minutes": 11.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-06-30",
+      "kind": "activity",
+      "title": "ตอน 193 นกค้างคาว",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 193 นกค้างคาว",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 193 นกค้างคาว",
+          "youtube": "RGHTlV85KwY",
+          "minutes": 9.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-01",
+      "kind": "activity",
+      "title": "ตอน 194 พระจันทร์ในวันเพ็ญ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 194 พระจันทร์ในวันเพ็ญ",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 194 พระจันทร์ในวันเพ็ญ",
+          "youtube": "ntzaxWo8CNw",
+          "minutes": 13.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-02",
+      "kind": "activity",
+      "title": "ตอน 195 พุทธศาสนิกชน",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 195 พุทธศาสนิกชน",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 195 พุทธศาสนิกชน",
+          "youtube": "NYgV_6NFsgM",
+          "minutes": 13.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-03",
+      "kind": "activity",
+      "title": "ตอน 196 วิธีทำให้สำเร็จ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 196 วิธีทำให้สำเร็จ",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 196 วิธีทำให้สำเร็จ",
+          "youtube": "DSBCusOgeyU",
+          "minutes": 12.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-04",
+      "kind": "activity",
+      "title": "ตอน 197 ความเกินพอดี",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 197 ความเกินพอดี",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 197 ความเกินพอดี",
+          "youtube": "y-hPzVODKf8",
+          "minutes": 12.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-05",
+      "kind": "activity",
+      "title": "ตอน 198 คุณงามความดี",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 198 คุณงามความดี",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 198 คุณงามความดี",
+          "youtube": "r6KgIW8Llew",
+          "minutes": 11.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-06",
+      "kind": "activity",
+      "title": "ตอน 199 พระเวสสันดร",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 199 พระเวสสันดร",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 199 พระเวสสันดร",
+          "youtube": "ibiBah64fAk",
+          "minutes": 10.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-07",
+      "kind": "activity",
+      "title": "ตอน 200 คำว่า\"สมควร\"",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 200 คำว่า\"สมควร\"",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 200 คำว่า\"สมควร\"",
+          "youtube": "Q5OUzCsWFcQ",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-08",
+      "kind": "activity",
+      "title": "ตอน 201 ความอดทน",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 201 ความอดทน",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 201 ความอดทน",
+          "youtube": "aqp0djTCsf8",
+          "minutes": 14.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-09",
+      "kind": "activity",
+      "title": "ตอน 202 บุคคลที่ควรบูชา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 202 บุคคลที่ควรบูชา",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 202 บุคคลที่ควรบูชา",
+          "youtube": "B2wSzu_ZrdY",
+          "minutes": 10.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-10",
+      "kind": "activity",
+      "title": "ตอน 203 โยกไปโยกมา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 203 โยกไปโยกมา",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 203 โยกไปโยกมา",
+          "youtube": "uuGpZMdpNAg",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-11",
+      "kind": "activity",
+      "title": "ตอน 204 ถึงที่สุดคือ \"จบ\"",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 204 ถึงที่สุดคือ \"จบ\"",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 204 ถึงที่สุดคือ \"จบ\"",
+          "youtube": "I5vrSuCXuw0",
+          "minutes": 10.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-12",
+      "kind": "activity",
+      "title": "ตอน 205 พุทธสาวกกัปวิปัสสนา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 205 พุทธสาวกกัปวิปัสสนา",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 205 พุทธสาวกกัปวิปัสสนา",
+          "youtube": "nJWsx8K0oYo",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-13",
+      "kind": "activity",
+      "title": "ตอน 206 ชีวิตมีค่ามหาศาล",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 206 ชีวิตมีค่ามหาศาล",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 206 ชีวิตมีค่ามหาศาล",
+          "youtube": "tmrDEp_U7BQ",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-14",
+      "kind": "activity",
+      "title": "ตอน 207 หนทาง",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 207 หนทาง",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 207 หนทาง",
+          "youtube": "jLloetHSYX8",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-15",
+      "kind": "activity",
+      "title": "ตอน 208 น้ำผึ้งหยดเดียว",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 208 น้ำผึ้งหยดเดียว",
+            "ความยาวประมาณ 8 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 208 น้ำผึ้งหยดเดียว",
+          "youtube": "uIQZ4VQEZyY",
+          "minutes": 8.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-16",
+      "kind": "activity",
+      "title": "ตอน 209 ชีวิตมนุษย์",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 209 ชีวิตมนุษย์",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 209 ชีวิตมนุษย์",
+          "youtube": "iglaXZc1H2w",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-17",
+      "kind": "activity",
+      "title": "ตอน 210 Meditation",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 210 Meditation",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 210 Meditation",
+          "youtube": "16evu1lgrEg",
+          "minutes": 8.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-18",
+      "kind": "activity",
+      "title": "ตอน 211 ประโยชน์มีอยู่สาม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 211 ประโยชน์มีอยู่สาม",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 211 ประโยชน์มีอยู่สาม",
+          "youtube": "6vsJ0S7rVd8",
+          "minutes": 12.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-19",
+      "kind": "activity",
+      "title": "ตอน 212 คำสอนของพระพุทธเจ้า",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 212 คำสอนของพระพุทธเจ้า",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 212 คำสอนของพระพุทธเจ้า",
+          "youtube": "3tVCCzriNr4",
+          "minutes": 9.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-20",
+      "kind": "activity",
+      "title": "ตอน 213 ความสุขที่แท้จริง",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 213 ความสุขที่แท้จริง",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 213 ความสุขที่แท้จริง",
+          "youtube": "htTn48CMy5Y",
+          "minutes": 11.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-21",
+      "kind": "activity",
+      "title": "ตอน 214 สัจจะความจริง",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 214 สัจจะความจริง",
+            "ความยาวประมาณ 16 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 214 สัจจะความจริง",
+          "youtube": "drIDAMBSFbg",
+          "minutes": 15.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-22",
+      "kind": "activity",
+      "title": "ตอน 215 สมาธิที่สร้างขึ้น",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 215 สมาธิที่สร้างขึ้น",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 215 สมาธิที่สร้างขึ้น",
+          "youtube": "fsqUytKoisg",
+          "minutes": 10.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-23",
+      "kind": "activity",
+      "title": "ตอน 216 นิทานหงส์คาบเต่า",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 216 นิทานหงส์คาบเต่า",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 216 นิทานหงส์คาบเต่า",
+          "youtube": "eynbwWXs7TU",
+          "minutes": 9.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-24",
+      "kind": "activity",
+      "title": "ตอน 217 หนทาง (2)",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 217 หนทาง (2)",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 217 หนทาง (2)",
+          "youtube": "EAe3gGRw3rE",
+          "minutes": 9.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-25",
+      "kind": "activity",
+      "title": "ตอน 218 มูลเหตุของความไม่สงบ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 218 มูลเหตุของความไม่สงบ",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 218 มูลเหตุของความไม่สงบ",
+          "youtube": "KqeyyjYxhxA",
+          "minutes": 12.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-26",
+      "kind": "activity",
+      "title": "ตอน 219 หนทางแห่งการเห็นธรรม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 219 หนทางแห่งการเห็นธรรม",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 219 หนทางแห่งการเห็นธรรม",
+          "youtube": "Rm6Ld5OfFBo",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-27",
+      "kind": "activity",
+      "title": "ตอน 220 พุทธศาสนาในประเทศไทย",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 220 พุทธศาสนาในประเทศไทย",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 220 พุทธศาสนาในประเทศไทย",
+          "youtube": "E7XpPYgWtUw",
+          "minutes": 11.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-28",
+      "kind": "activity",
+      "title": "ตอน 221 บุญ วาสนา บารมี",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 221 บุญ วาสนา บารมี",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 221 บุญ วาสนา บารมี",
+          "youtube": "AZQpiikTHGs",
+          "minutes": 13.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-29",
+      "kind": "activity",
+      "title": "ตอน 222 ชีวิตมีค่ามหาศาล (2)",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 222 ชีวิตมีค่ามหาศาล (2)",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 222 ชีวิตมีค่ามหาศาล (2)",
+          "youtube": "gdydCOhA--4",
+          "minutes": 15.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-30",
+      "kind": "activity",
+      "title": "ตอน 223 เกิด แก่ เจ็บ ตาย",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 223 เกิด แก่ เจ็บ ตาย",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 223 เกิด แก่ เจ็บ ตาย",
+          "youtube": "vv2G8_yfQ9s",
+          "minutes": 10.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-07-31",
+      "kind": "activity",
+      "title": "ตอน 224 กรรมขาว กรรมดำ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 224 กรรมขาว กรรมดำ",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 224 กรรมขาว กรรมดำ",
+          "youtube": "TQHS1aaCPPY",
+          "minutes": 9.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-01",
+      "kind": "activity",
+      "title": "ตอน 225 พายเถิดพ่อพาย...",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 225 พายเถิดพ่อพาย...",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 225 พายเถิดพ่อพาย...",
+          "youtube": "zD7dniVMH_M",
+          "minutes": 11.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-02",
+      "kind": "activity",
+      "title": "ตอน 226 อาหารกาย อาหารใจ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 226 อาหารกาย อาหารใจ",
+            "ความยาวประมาณ 9 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 226 อาหารกาย อาหารใจ",
+          "youtube": "bqr6JlQhTd0",
+          "minutes": 9.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-03",
+      "kind": "activity",
+      "title": "ตอน 227 การสนทนาธรรม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 227 การสนทนาธรรม",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 227 การสนทนาธรรม",
+          "youtube": "y_4AB7i8YVE",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-04",
+      "kind": "activity",
+      "title": "ตอน 228 เวียนว่ายตายเกิด",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 228 เวียนว่ายตายเกิด",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 228 เวียนว่ายตายเกิด",
+          "youtube": "kVdncd-gvE4",
+          "minutes": 14.3
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-05",
+      "kind": "activity",
+      "title": "ตอน 229 เกิดมาทำไม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 229 เกิดมาทำไม",
+            "ความยาวประมาณ 10 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 229 เกิดมาทำไม",
+          "youtube": "ejXHCcYl5Yc",
+          "minutes": 9.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-06",
+      "kind": "activity",
+      "title": "ตอน 230 การอนุโมทนา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 230 การอนุโมทนา",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 230 การอนุโมทนา",
+          "youtube": "oriOZ4UpnVQ",
+          "minutes": 11.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-07",
+      "kind": "activity",
+      "title": "ตอน 231 อยากบรรลุธรรม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 231 อยากบรรลุธรรม",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 231 อยากบรรลุธรรม",
+          "youtube": "pxXarl6Insg",
+          "minutes": 14.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-08",
+      "kind": "activity",
+      "title": "ตอน 232 แนวทางพ้นทุกข์",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 232 แนวทางพ้นทุกข์",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 232 แนวทางพ้นทุกข์",
+          "youtube": "EzcEE0SbSvM",
+          "minutes": 14.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-09",
+      "kind": "activity",
+      "title": "ตอน 233 เส้นทางสู่ความเลิศ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 233 เส้นทางสู่ความเลิศ",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 233 เส้นทางสู่ความเลิศ",
+          "youtube": "lHvO1d47U_g",
+          "minutes": 13.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-10",
+      "kind": "activity",
+      "title": "ตอน 234 สำคัญที่สุดคือ \"ใจ\"",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 234 สำคัญที่สุดคือ \"ใจ\"",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 234 สำคัญที่สุดคือ \"ใจ\"",
+          "youtube": "OL3nm1e1sAs",
+          "minutes": 11.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-11",
+      "kind": "activity",
+      "title": "ตอน 235 บุญกิริยาวัตถุ (12-12-12)",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 235 บุญกิริยาวัตถุ (12-12-12)",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 235 บุญกิริยาวัตถุ (12-12-12)",
+          "youtube": "lJPuvRNmECM",
+          "minutes": 11.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-12",
+      "kind": "activity",
+      "title": "ตอน 236 สมาธิ พลังจิต นิพพาน",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 236 สมาธิ พลังจิต นิพพาน",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 236 สมาธิ พลังจิต นิพพาน",
+          "youtube": "6SSncZM8xP0",
+          "minutes": 13.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-13",
+      "kind": "activity",
+      "title": "ตอน 237 มงคลอันสูงสุด",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 237 มงคลอันสูงสุด",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 237 มงคลอันสูงสุด",
+          "youtube": "K_HrP_ldXqE",
+          "minutes": 12.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-14",
+      "kind": "activity",
+      "title": "ตอน 238 มหาสติปัฏฐาน",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 238 มหาสติปัฏฐาน",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 238 มหาสติปัฏฐาน",
+          "youtube": "2h0x405hTFw",
+          "minutes": 13.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-15",
+      "kind": "activity",
+      "title": "ตอน 239 ฟังด้วยดีย่อมมีปัญญา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 239 ฟังด้วยดีย่อมมีปัญญา",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 239 ฟังด้วยดีย่อมมีปัญญา",
+          "youtube": "bBz20d6IQaU",
+          "minutes": 13.1
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-16",
+      "kind": "activity",
+      "title": "ตอน 240 บุญกิริยาวัตถุ 3",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 240 บุญกิริยาวัตถุ 3",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 240 บุญกิริยาวัตถุ 3",
+          "youtube": "urkIrHfRsw4",
+          "minutes": 14.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-17",
+      "kind": "activity",
+      "title": "ตอน 241 สติกับสมาธิ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 241 สติกับสมาธิ",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 241 สติกับสมาธิ",
+          "youtube": "fogAkSqmPq4",
+          "minutes": 11.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-18",
+      "kind": "activity",
+      "title": "ตอน 242 จุดหมายของพุทธศาสนา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 242 จุดหมายของพุทธศาสนา",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 242 จุดหมายของพุทธศาสนา",
+          "youtube": "IpY7_KwpJ4c",
+          "minutes": 14.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-19",
+      "kind": "activity",
+      "title": "ตอน 243 วาจาดีเกิดประโยชน์",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 243 วาจาดีเกิดประโยชน์",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 243 วาจาดีเกิดประโยชน์",
+          "youtube": "G7MDW2OZ27U",
+          "minutes": 11.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-20",
+      "kind": "activity",
+      "title": "ตอน 244 อธิบายเรื่องจิต",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 244 อธิบายเรื่องจิต",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 244 อธิบายเรื่องจิต",
+          "youtube": "tagtaUk4LX0",
+          "minutes": 14.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-21",
+      "kind": "activity",
+      "title": "ตอน 245 ใคร่ครวญก่อนจึงทำ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 245 ใคร่ครวญก่อนจึงทำ",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 245 ใคร่ครวญก่อนจึงทำ",
+          "youtube": "c8q-ouD0vJ4",
+          "minutes": 11.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-22",
+      "kind": "activity",
+      "title": "ตอน 246 เรื่องพรหมวิหาร",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 246 เรื่องพรหมวิหาร",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 246 เรื่องพรหมวิหาร",
+          "youtube": "e0RbO6oLHCI",
+          "minutes": 12.8
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-23",
+      "kind": "activity",
+      "title": "ตอน 247 ธรรมของพระพุทธเจ้า",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 247 ธรรมของพระพุทธเจ้า",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 247 ธรรมของพระพุทธเจ้า",
+          "youtube": "opMsRxRCRDA",
+          "minutes": 13.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-24",
+      "kind": "activity",
+      "title": "ตอน 248 การเอาชนะกิเลส",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 248 การเอาชนะกิเลส",
+            "ความยาวประมาณ 16 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 248 การเอาชนะกิเลส",
+          "youtube": "9OvKzeSu0HU",
+          "minutes": 15.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-25",
+      "kind": "activity",
+      "title": "ตอน 249 ความลึกลับของจิต",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 249 ความลึกลับของจิต",
+            "ความยาวประมาณ 13 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 249 ความลึกลับของจิต",
+          "youtube": "KkSF5w55_jU",
+          "minutes": 13.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-26",
+      "kind": "activity",
+      "title": "ตอน 250 ฆราวาสกับพระภิกษุ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 250 ฆราวาสกับพระภิกษุ",
+            "ความยาวประมาณ 15 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 250 ฆราวาสกับพระภิกษุ",
+          "youtube": "0k7ue7cPMPs",
+          "minutes": 15.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-27",
+      "kind": "activity",
+      "title": "ตอน 251 เรื่องคำว่าจบ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 251 เรื่องคำว่าจบ",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 251 เรื่องคำว่าจบ",
+          "youtube": "HtGJASqOYiw",
+          "minutes": 13.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-28",
+      "kind": "activity",
+      "title": "ตอน 252 เรื่องการแสดงธรรม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 252 เรื่องการแสดงธรรม",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 252 เรื่องการแสดงธรรม",
+          "youtube": "Pju3CwM1Jmo",
+          "minutes": 12.0
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-29",
+      "kind": "activity",
+      "title": "ตอน 253 เรื่องเล่าในสมัยพุทธกาล",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 253 เรื่องเล่าในสมัยพุทธกาล",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 253 เรื่องเล่าในสมัยพุทธกาล",
+          "youtube": "cbccby4SfI8",
+          "minutes": 13.9
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-30",
+      "kind": "activity",
+      "title": "ตอน 254 แสดงพระธรรมเทศนา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 254 แสดงพระธรรมเทศนา",
+            "ความยาวประมาณ 16 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 254 แสดงพระธรรมเทศนา",
+          "youtube": "-vz7u9Ma_bY",
+          "minutes": 16.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-08-31",
+      "kind": "activity",
+      "title": "ตอน 255 เรื่องธรรมกถา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 255 เรื่องธรรมกถา",
+            "ความยาวประมาณ 14 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 255 เรื่องธรรมกถา",
+          "youtube": "J2uD3b3R_Fg",
+          "minutes": 13.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-09-01",
+      "kind": "activity",
+      "title": "ตอน 256 คุณงามความดี",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 256 คุณงามความดี",
+            "ความยาวประมาณ 17 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 256 คุณงามความดี",
+          "youtube": "rExtgWEcT3c",
+          "minutes": 16.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-09-02",
+      "kind": "activity",
+      "title": "ตอน 257 เรื่องโลกธรรม",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 257 เรื่องโลกธรรม",
+            "ความยาวประมาณ 16 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 257 เรื่องโลกธรรม",
+          "youtube": "kl3iChkxPqg",
+          "minutes": 15.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-09-03",
+      "kind": "activity",
+      "title": "ตอน 258 เรื่องบรรยากาศแคนาดา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 258 เรื่องบรรยากาศแคนาดา",
+            "ความยาวประมาณ 12 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 258 เรื่องบรรยากาศแคนาดา",
+          "youtube": "vPG2xjDjpZw",
+          "minutes": 12.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-09-04",
+      "kind": "activity",
+      "title": "ตอน 259 เรื่องการได้พบพุทธศาสนา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 259 เรื่องการได้พบพุทธศาสนา",
+            "ความยาวประมาณ 16 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 259 เรื่องการได้พบพุทธศาสนา",
+          "youtube": "OvJdhNi3Jfs",
+          "minutes": 16.5
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2027-09-05",
+      "kind": "activity",
+      "title": "ตอน 260 เรื่องพระไทยในแคนาดา",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะต่างแดน",
+          "text": [
+            "ธรรมะต่างแดน",
+            "ตอน 260 เรื่องพระไทยในแคนาดา",
+            "ความยาวประมาณ 11 นาที"
+          ],
+          "seconds": 5
+        },
+        {
+          "type": "video",
+          "title": "ตอน 260 เรื่องพระไทยในแคนาดา",
+          "youtube": "hgeMhCOR7jE",
+          "minutes": 10.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    }
+  ]
+}

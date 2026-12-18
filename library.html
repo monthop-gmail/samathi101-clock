@@ -57,6 +57,9 @@
     .tile .tm { color: #94a3b8; font-size: 0.82em; }
     .tile.soon { opacity: 0.55; cursor: default; }
     .tile[hidden], .cat[hidden] { display: none; }
+    .cat:not(.open):not(.searching) .tile[data-more] { display: none; }
+    .cat .more { margin-top: 12px; width: 100%; }
+    .cat.searching .more { display: none; }
     .tile mark { background: #f5c86a55; color: inherit; border-radius: 3px; }
     .empty { color: #94a3b8; line-height: 1.6; background: var(--card); padding: 16px; border-radius: 12px; }
 
@@ -346,15 +349,17 @@
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-ghost'));
 
     // คิวที่มีหลายวัน (เช่นห้องสมุดธรรม): รายการวันอื่นให้เลือกดู
-    const others = (klass.days || []).filter((d) => d.steps && d !== day);
+    // ชุดใหญ่ (เช่นธรรมะต่างแดน 261 ตอน) แสดงเฉพาะตอนใกล้เคียง 3 ก่อน 3 หลัง
+    const all = (klass.days || []).filter((d) => d.steps), at = all.indexOf(day);
+    const others = (all.length > 8 ? all.slice(Math.max(0, at - 3), at + 4) : all).filter((d) => d !== day);
     if (others.length) {
-      box.appendChild(el('p', 'meta', 'รายการอื่น'));
+      box.appendChild(el('p', 'meta', all.length > 8 ? 'ตอนใกล้เคียง' : 'รายการอื่น'));
       const list = el('ol', 'queue');
       others.forEach((d) => {
         const li = el('li'); const a = el('a', 't', d.title || thaiDate(d.date));
         const q = new URLSearchParams(location.search); q.set('date', d.date); a.href = '?' + q.toString();
         a.style.color = 'inherit';
-        li.appendChild(el('span', 'n', thaiDate(d.date))); li.appendChild(a); list.appendChild(li);
+        li.appendChild(el('span', 'n', all.length > 8 ? '' : thaiDate(d.date))); li.appendChild(a); list.appendChild(li);
       });
       box.appendChild(list);
     }
@@ -731,15 +736,23 @@
       h.appendChild(cnt); box.appendChild(h);
       box.appendChild(el('p', 'desc', c.desc || ''));
       const grid = el('div', 'tiles');
-      items.forEach((it) => {
+      const limit = c.show && items.length > c.show + 2 ? c.show : 0;
+      items.forEach((it, n) => {
         const t = it.href ? el('a', 'tile') : el('div', 'tile soon');
+        if (limit && n >= limit) t.dataset.more = '1';
         if (t.tagName === 'A') t.href = it.href;
         const tt = el('span', 'tt', it.title); t.appendChild(tt);
         t.appendChild(el('span', 'tm', it.href ? (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : it.read ? `🔊 ฟัง ${Math.max(1, Math.round(it.read))} นาที · รวม ${Math.round(it.minutes)} นาที` : `${Math.round(it.minutes)} นาที`) : 'รออนุญาตเผยแพร่'));
         t.dataset.q = norm(it.title + c.title); t.dataset.title = it.title;
         grid.appendChild(t);
       });
-      box.appendChild(grid); cats.appendChild(box);
+      box.appendChild(grid);
+      if (limit) {
+        const more = el('button', 'btn btn-ghost more', `ดูทั้งหมด ${items.length} เรื่อง`);
+        more.onclick = () => { box.classList.add('open'); more.remove(); };
+        box.appendChild(more);
+      }
+      cats.appendChild(box);
     }
     const esc = (x) => x.replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     $('search').addEventListener('input', () => {
@@ -751,7 +764,7 @@
           const tt = t.querySelector('.tt'); const raw = $('search').value.trim();
           tt.innerHTML = raw && hit ? esc(t.dataset.title).split(esc(raw)).join(`<mark>${esc(raw)}</mark>`) : esc(t.dataset.title);
         });
-        box.hidden = n === 0; if (n) any = true;
+        box.hidden = n === 0; if (n) any = true; box.classList.toggle('searching', !!q);
       });
       $('noResult').hidden = any;
     });
