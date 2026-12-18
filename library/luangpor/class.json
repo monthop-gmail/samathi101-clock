@@ -204,7 +204,7 @@
           "text": [
             "วิธีเดินจงกรม",
             "โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
-            "ความยาวประมาณ 4 นาที"
+            "ความยาวประมาณ 5 นาที"
           ],
           "seconds": 6,
           "intro": "วันนี้ขอเชิญฟัง วิธีเดินจงกรม โดยหลวงพ่อวิริยังค์ ความยาวประมาณ ห้านาทีครับ",
@@ -367,6 +367,157 @@
           "title": "๙ มหามงคล",
           "youtube": "C3UwZ0rtpVs",
           "minutes": 32.4
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "record"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "kind": "activity",
+      "title": "วิทิสาสมาธิ ฉบับภาษาอังกฤษ",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะหลวงพ่อวันนี้",
+          "text": [
+            "Vidisa-Samadhi",
+            "Easy Way to Meditate",
+            "ฉบับภาษาอังกฤษ · ความยาวประมาณ 6 นาที"
+          ],
+          "seconds": 6,
+          "intro": "วันนี้ขอเชิญฟัง วิทิสาสมาธิ ฉบับภาษาอังกฤษ ความยาวประมาณ หกนาทีครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/14_monthop.mp3"
+        },
+        {
+          "type": "video",
+          "title": "วิทิสาสมาธิ ฉบับภาษาอังกฤษ",
+          "youtube": "F3_Mu6zOqW8",
+          "minutes": 5.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "record"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "kind": "activity",
+      "title": "วิทิสาสมาธิ ฉบับภาษาจีน",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะหลวงพ่อวันนี้",
+          "text": [
+            "VIDISA SAMADHI",
+            "简便打坐",
+            "ฉบับภาษาจีน · ความยาวประมาณ 6 นาที"
+          ],
+          "seconds": 6,
+          "intro": "วันนี้ขอเชิญฟัง วิทิสาสมาธิ ฉบับภาษาจีน ความยาวประมาณ หกนาทีครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/15_monthop.mp3"
+        },
+        {
+          "type": "video",
+          "title": "วิทิสาสมาธิ ฉบับภาษาจีน",
+          "youtube": "SXmdxAGrElo",
+          "minutes": 5.6
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "record"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "activity",
+      "title": "ฝึกนั่งสมาธิ สร้างพลังจิต",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะหลวงพ่อวันนี้",
+          "text": [
+            "ฝึกนั่งสมาธิ สร้างพลังจิต",
+            "ความยาวประมาณ 44 นาที"
+          ],
+          "seconds": 6,
+          "intro": "วันนี้ขอเชิญฟัง ฝึกนั่งสมาธิ สร้างพลังจิต ความยาวประมาณ สี่สิบสี่นาทีครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/16_monthop.mp3"
+        },
+        {
+          "type": "video",
+          "title": "ฝึกนั่งสมาธิ สร้างพลังจิต",
+          "youtube": "n9vx7vqEemE",
+          "minutes": 44.2
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "record"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "kind": "activity",
+      "title": "สมาธิจะคุ้มครอง ไปจนถึงภพชาติหน้า",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "type": "card",
+          "title": "ธรรมะหลวงพ่อวันนี้",
+          "text": [
+            "สมาธิจะคุ้มครอง",
+            "ไปจนถึงภพชาติหน้า",
+            "ความยาวประมาณ 43 นาที"
+          ],
+          "seconds": 6,
+          "intro": "วันนี้ขอเชิญฟัง สมาธิจะคุ้มครอง ไปจนถึงภพชาติหน้า ความยาวประมาณ สี่สิบสามนาทีครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/17_monthop.mp3"
+        },
+        {
+          "type": "video",
+          "title": "สมาธิจะคุ้มครอง ไปจนถึงภพชาติหน้า",
+          "youtube": "lcaqbIbg7NY",
+          "minutes": 43.5
         },
         {
           "use": "vitisa"
