@@ -1,0 +1,152 @@
+{
+  "format": "samathi-class/1",
+  "repo": "monthop-gmail/samathi-library",
+  "status": "draft",
+  "timezone": "Asia/Bangkok",
+  "window": {
+    "open": "00:00",
+    "close": "23:59"
+  },
+  "id": "library-faq-demo",
+  "title": "ห้องสมุดธรรม · ธรรมะ FAQ",
+  "subtitle": "ต้นแบบ: ถาม-ตอบกับหลวงพ่อ เสียง AI อ่านตามต้นฉบับ แล้วต่อด้วยการปฏิบัติ",
+  "shared_steps": {
+    "opening": [
+      {
+        "type": "card",
+        "title": "ห้องสมุดธรรม",
+        "text": [
+          "ห้องสมุดธรรม",
+          "ธรรมะ FAQ"
+        ],
+        "seconds": 5,
+        "intro": "ขอต้อนรับสู่ห้องสมุดธรรม ช่วงธรรมะเอฟเอคิวครับ",
+        "intro_voice": "monthop",
+        "intro_audio": "mc/01_monthop.mp3"
+      }
+    ],
+    "vitisa": [
+      {
+        "type": "card",
+        "title": "ต่อด้วยวิทิสาสมาธิ",
+        "text": [
+          "ฟังจบแล้ว",
+          "ต่อด้วยวิทิสาสมาธิ ๕ นาที"
+        ],
+        "seconds": 5,
+        "intro": "ขอเชิญทำวิทิสาสมาธิ ห้านาที ต่อเลยค่ะ",
+        "intro_voice": "salee",
+        "intro_audio": "mc/04_salee.mp3"
+      },
+      {
+        "type": "practice",
+        "profile": "vitisa",
+        "minutes": 5
+      }
+    ],
+    "closing": [
+      {
+        "type": "card",
+        "title": "อนุโมทนา",
+        "text": [
+          "ขออนุโมทนาบุญ"
+        ],
+        "seconds": 6,
+        "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในห้องสมุดธรรมครับ",
+        "intro_voice": "monthop",
+        "intro_audio": "mc/05_monthop.mp3"
+      }
+    ],
+    "voice_note": [
+      {
+        "type": "card",
+        "title": "เสียงอ่านแทน",
+        "seconds": 7,
+        "text": [
+          "คำถามและคำตอบในตอนนี้",
+          "เป็นเสียง AI อ่านตามต้นฉบับ",
+          "ไม่ใช่เสียงหลวงพ่อ"
+        ],
+        "intro": "คำถามและคำตอบที่จะได้ฟัง เป็นเสียงอ่านตามต้นฉบับ ไม่ใช่เสียงของหลวงพ่อนะครับ",
+        "intro_voice": "monthop",
+        "intro_audio": "mc/02_monthop.mp3"
+      }
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-19",
+      "kind": "activity",
+      "title": "จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "use": "voice_note"
+        },
+        {
+          "type": "card",
+          "title": "คำถามวันนี้",
+          "text": [
+            "จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป"
+          ],
+          "seconds": 5,
+          "intro": "คำถามวันนี้คือ จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป ครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/03_monthop.mp3"
+        },
+        {
+          "type": "audio",
+          "title": "จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป",
+          "src": "read/faq-01.mp3",
+          "srt": "read/faq-01.srt",
+          "minutes": 0.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "kind": "activity",
+      "title": "อะไรคือการพักจิต",
+      "steps": [
+        {
+          "use": "opening"
+        },
+        {
+          "use": "voice_note"
+        },
+        {
+          "type": "card",
+          "title": "คำถามวันนี้",
+          "text": [
+            "อะไรคือการพักจิต"
+          ],
+          "seconds": 5,
+          "intro": "คำถามวันนี้คือ อะไรคือการพักจิต ครับ",
+          "intro_voice": "monthop",
+          "intro_audio": "mc/06_monthop.mp3"
+        },
+        {
+          "type": "audio",
+          "title": "อะไรคือการพักจิต",
+          "src": "read/faq-02.mp3",
+          "srt": "read/faq-02.srt",
+          "minutes": 0.7
+        },
+        {
+          "use": "vitisa"
+        },
+        {
+          "use": "closing"
+        }
+      ]
+    }
+  ]
+}
