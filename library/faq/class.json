@@ -1,5 +1,8 @@
 {
   "format": "samathi-class/1",
+  "id": "library-faq-demo",
+  "title": "ห้องสมุดธรรม · ธรรมะ FAQ",
+  "subtitle": "ต้นแบบ: ถาม-ตอบกับหลวงพ่อ เสียง AI อ่านตามต้นฉบับ แล้วต่อด้วยการปฏิบัติ",
   "repo": "monthop-gmail/samathi-library",
   "status": "draft",
   "timezone": "Asia/Bangkok",
@@ -7,9 +10,10 @@
     "open": "00:00",
     "close": "23:59"
   },
-  "id": "library-faq-demo",
-  "title": "ห้องสมุดธรรม · ธรรมะ FAQ",
-  "subtitle": "ต้นแบบ: ถาม-ตอบกับหลวงพ่อ เสียง AI อ่านตามต้นฉบับ แล้วต่อด้วยการปฏิบัติ",
+  "record_link": {
+    "label": "บันทึกกิจกรรม",
+    "url": "https://example.org/form"
+  },
   "shared_steps": {
     "opening": [
       {
@@ -54,7 +58,7 @@
         "seconds": 6,
         "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในห้องสมุดธรรมครับ",
         "intro_voice": "monthop",
-        "intro_audio": "mc/05_monthop.mp3"
+        "intro_audio": "mc/06_monthop.mp3"
       }
     ],
     "voice_note": [
@@ -70,6 +74,17 @@
         "intro": "คำถามและคำตอบที่จะได้ฟัง เป็นเสียงอ่านตามต้นฉบับ ไม่ใช่เสียงของหลวงพ่อนะครับ",
         "intro_voice": "monthop",
         "intro_audio": "mc/02_monthop.mp3"
+      }
+    ],
+    "record": [
+      {
+        "type": "link",
+        "title": "บันทึกกิจกรรม",
+        "label": "บันทึกกิจกรรม",
+        "url": "https://example.org/form",
+        "intro": "ขอเชิญบันทึกกิจกรรมของวันนี้ในแบบบันทึก เมื่อบันทึกแล้ว กดปุ่ม ไปต่อ ค่ะ",
+        "intro_voice": "salee",
+        "intro_audio": "mc/05_salee.mp3"
       }
     ]
   },
@@ -107,6 +122,9 @@
           "use": "vitisa"
         },
         {
+          "use": "record"
+        },
+        {
           "use": "closing"
         }
       ]
@@ -131,7 +149,7 @@
           "seconds": 5,
           "intro": "คำถามวันนี้คือ อะไรคือการพักจิต ครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/06_monthop.mp3"
+          "intro_audio": "mc/07_monthop.mp3"
         },
         {
           "type": "audio",
@@ -142,6 +160,9 @@
         },
         {
           "use": "vitisa"
+        },
+        {
+          "use": "record"
         },
         {
           "use": "closing"
