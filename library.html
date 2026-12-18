@@ -38,6 +38,26 @@
     .queue li.done .t { color: #64748b; }
     .queue li.now .t { color: var(--gold); font-weight: 600; }
     .back-link { color: #94a3b8; font-size: 0.9em; display: inline-block; margin-top: 18px; }
+    /* หน้าแรกห้องสมุด */
+    #index { padding: 24px 18px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
+    #index h1 { font-size: 1.5em; margin: 0 0 4px; }
+    #index .sub { color: #94a3b8; margin: 0 0 14px; font-size: 0.95em; }
+    #search { width: 100%; font: inherit; font-size: 1.05em; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06); color: #f1f5f9; margin-bottom: 18px; }
+    #search:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .cat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+    .cat h2 { margin: 0; font-size: 1.25em; color: var(--gold); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .cat h2 .count { color: #94a3b8; font-size: 0.65em; font-weight: 400; }
+    .cat .desc { color: #94a3b8; font-size: 0.9em; margin: 4px 0 12px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 92px; text-align: left; font: inherit; font-size: 0.92em;
+      color: #f1f5f9; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; text-decoration: none; cursor: pointer; }
+    a.tile:hover { border-color: var(--gold); }
+    .tile .tt { line-height: 1.45; }
+    .tile .tm { color: #94a3b8; font-size: 0.82em; }
+    .tile.soon { opacity: 0.55; cursor: default; }
+    .tile[hidden], .cat[hidden] { display: none; }
+    .tile mark { background: #f5c86a55; color: inherit; border-radius: 3px; }
     .empty { color: #94a3b8; line-height: 1.6; background: var(--card); padding: 16px; border-radius: 12px; }
 
     /* หน้าเรียน */
@@ -95,12 +115,22 @@
 </head>
 <body>
 
+  <!-- 0) หน้าแรกห้องสมุด: ค้นหา + กล่องหมวด 3 กล่อง + กล่องเล็กของแต่ละเรื่อง -->
+  <section class="screen active" id="index">
+    <h1>ห้องสมุดธรรม</h1>
+    <p class="sub" id="indexSub"></p>
+    <input id="search" type="search" placeholder="ค้นหาเรื่อง…" autocomplete="off" aria-label="ค้นหาเรื่อง">
+    <div id="cats"></div>
+    <p class="empty" id="noResult" hidden>ไม่พบเรื่องที่ค้นหา</p>
+    <a class="back-link" href="./">← กลับไปหน้าจับเวลา</a>
+  </section>
+
   <!-- 1) คิวของวัน -->
-  <section class="screen active" id="home">
+  <section class="screen" id="home">
     <h1 id="courseTitle">ห้องสมุดธรรม</h1>
     <p class="sub" id="courseSub">พิธีกร AI นำฟังธรรมะ แล้วต่อด้วยการปฏิบัติ กดเริ่มเมื่อพร้อม หยุดและกลับมาฟังต่อได้</p>
     <div id="homeBody"></div>
-    <a class="back-link" href="./">← กลับไปหน้าจับเวลา</a>
+    <a class="back-link" href="library">← ห้องสมุดธรรม</a>
   </section>
 
   <!-- 2) เรียนตามคิว -->
@@ -672,11 +702,67 @@
     show('done');
   }
 
-  loadClass().then((k) => {
-    klass = k;
-    if (k) { day = pickDay(k); if (day) steps = flatten(k, day); }
-    renderHome();
-  });
+  // ---------- หน้าแรกห้องสมุด (ไม่มี ?set และ ?date): library/index.json + คิวของหมวดที่พร้อม
+  const norm = (t) => (t || '').toLowerCase().replace(/\s+/g, '');
+  async function renderIndex() {
+    let idx = null;
+    try { const r = await fetch('library/index.json', { cache: 'no-store' }); if (r.ok) idx = await r.json(); } catch (e) { debug('index failed'); }
+    const cats = $('cats');
+    if (!idx) { cats.appendChild(el('div', 'empty', 'ยังโหลดรายการไม่ได้')); return; }
+    $('indexSub').textContent = idx.subtitle || '';
+    for (const c of idx.categories) {
+      let items = c.items || [];
+      if (c.set) {
+        try {
+          const r = await fetch(`library/${c.set}/class.json`, { cache: 'no-store' });
+          const k = r.ok ? await r.json() : null;
+          if (k) items = (k.days || []).filter((d) => d.steps).map((d) => {
+            const st = flatten(k, d), vid = st.find((x) => x.type === 'video');
+            return { title: d.title, href: `library?set=${c.set}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes };
+          });
+        } catch (e) { debug('set ' + c.set + ' failed'); }
+      }
+      const box = el('section', 'cat'); box.dataset.cat = c.id;
+      const h = el('h2', null, c.title); const cnt = el('span', 'count', c.status === 'soon' ? `${items.length} เรื่อง · เร็ว ๆ นี้` : `${items.length} เรื่อง`);
+      h.appendChild(cnt); box.appendChild(h);
+      box.appendChild(el('p', 'desc', c.desc || ''));
+      const grid = el('div', 'tiles');
+      items.forEach((it) => {
+        const t = it.href && c.status !== 'soon' ? el('a', 'tile') : el('div', 'tile soon');
+        if (t.tagName === 'A') t.href = it.href;
+        const tt = el('span', 'tt', it.title); t.appendChild(tt);
+        t.appendChild(el('span', 'tm', it.href ? (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : `${Math.round(it.minutes)} นาที`) : 'รออนุญาตเผยแพร่'));
+        t.dataset.q = norm(it.title + c.title); t.dataset.title = it.title;
+        grid.appendChild(t);
+      });
+      box.appendChild(grid); cats.appendChild(box);
+    }
+    const esc = (x) => x.replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+    $('search').addEventListener('input', () => {
+      const q = norm($('search').value); let any = false;
+      document.querySelectorAll('.cat').forEach((box) => {
+        let n = 0;
+        box.querySelectorAll('.tile').forEach((t) => {
+          const hit = !q || t.dataset.q.includes(q); t.hidden = !hit; if (hit) n++;
+          const tt = t.querySelector('.tt'); const raw = $('search').value.trim();
+          tt.innerHTML = raw && hit ? esc(t.dataset.title).split(esc(raw)).join(`<mark>${esc(raw)}</mark>`) : esc(t.dataset.title);
+        });
+        box.hidden = n === 0; if (n) any = true;
+      });
+      $('noResult').hidden = any;
+    });
+  }
+
+  if (!QS.has('set') && !QS.has('date')) {
+    renderIndex();
+  } else {
+    show('home');
+    loadClass().then((k) => {
+      klass = k;
+      if (k) { day = pickDay(k); if (day) steps = flatten(k, day); }
+      renderHome();
+    });
+  }
   </script>
 </body>
 </html>
