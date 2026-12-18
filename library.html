@@ -754,6 +754,9 @@
   // ---------- แชร์ลิงก์ของเรื่อง (ลิงก์คงที่ ?set=&id=) ไปห้อง LINE หรือที่อื่น
   function shareUrl() { return new URL(dayUrl(SET, day), location.href.replace(/[?#].*$/, '')).href; }
   function shareText() { return `${day.title} · ${klass.title}`; }
+  // ข้อความเดียวกันทั้งปุ่ม "แชร์" และ "ส่งทาง LINE" (ผู้ประสานงานขอให้ข้อความในห้อง LINE เหมือนกัน 18 ธ.ค. 2569)
+  // เมนูแชร์ของมือถือส่งเป็น "ข้อความ ลิงก์" ต่อกันบรรทัดเดียว ปุ่ม LINE จึงใช้รูปเดียวกัน
+  function shareMessage() { return `${shareText()} ${shareUrl()}`; }
   function toast(msg) {
     let t = $('toast'); if (!t) { t = el('div', 'toast'); t.id = 'toast'; document.body.appendChild(t); }
     t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
@@ -774,7 +777,7 @@
       box.appendChild(b);
     }
     const line = el('a', 'btn btn-ghost line', 'ส่งทาง LINE');
-    line.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareText() + '\n' + shareUrl());
+    line.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareMessage());
     line.target = '_blank'; line.rel = 'noopener';
     box.appendChild(line);
     const c = el('button', 'btn btn-ghost', 'คัดลอกลิงก์'); c.addEventListener('click', copyLink); box.appendChild(c);
