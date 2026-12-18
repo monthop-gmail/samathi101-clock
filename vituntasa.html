@@ -51,7 +51,7 @@
     .cardText { font-size: clamp(1.25em, 5.4vw, 1.8em); line-height: 1.8; font-weight: 600; }
     #pauseBtn.waitTap { animation: tapPulse 1.4s ease-in-out infinite; }
     @keyframes tapPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,106,0.7); transform: scale(1); } 50% { box-shadow: 0 0 0 10px rgba(245,200,106,0); transform: scale(1.06); } }
-    .homeLink { display: block; margin: 10px auto 0; }
+    .homeLink { display: block; margin: 0 auto 12px; }
     .cardText img { max-width: 100%; max-height: 52vh; border-radius: 12px; }
     .placeholder { border: 1px dashed rgba(255,255,255,0.3); border-radius: 16px; padding: 22px 18px; color: #cbd5e1; line-height: 1.7; max-width: 460px; }
     .placeholder b { color: #f1f5f9; display: block; font-size: 1.15em; margin-bottom: 4px; }
@@ -262,6 +262,18 @@
     const box = $('homeBody'); box.innerHTML = '';
     if (!klass || !day) { box.appendChild(el('div', 'empty', 'ยังไม่มีคิวของวันนี้')); return; }
     $('courseTitle').textContent = klass.title;
+    // home_links: ปุ่มนอกคิวรายวัน เช่น "ระเบียบปฏิบัติ (ดูก่อนเรียนครั้งแรก)" — youtube เล่นในหน้า, url เปิดลิงก์
+    (klass.home_links || []).forEach((h) => {
+      const label = h.label + (h.minutes ? ` · ${fmtMin(h.minutes)}` : '');
+      if (h.youtube) {
+        const b = el('button', 'btn btn-ghost homeLink', '▶ ' + label);
+        b.addEventListener('click', () => playHomeClip(h));
+        box.appendChild(b);
+      } else if (h.url) {
+        box.appendChild(linkButton({ label, url: h.url }, 'btn btn-ghost homeLink'));
+      }
+    });
+
     const card = el('div', 'day');
     card.appendChild(el('div', 'code', [thaiDate(day.date), KIND_LABEL[day.kind], day.term ? `เทอม ${day.term}` : ''].filter(Boolean).join(' · ')));
     card.appendChild(el('div', 'title', [day.topic ? `หัวข้อ ${day.topic}` : '', day.title].filter(Boolean).join(' ')));
@@ -275,18 +287,6 @@
     card.appendChild(tags);
     if (day.note) card.appendChild(el('div', 'meta', day.note));
     box.appendChild(card);
-
-    // home_links: ปุ่มนอกคิวรายวัน เช่น "ระเบียบปฏิบัติ (ดูก่อนเรียนครั้งแรก)" — youtube เล่นในหน้า, url เปิดลิงก์
-    (klass.home_links || []).forEach((h) => {
-      const label = h.label + (h.minutes ? ` · ${fmtMin(h.minutes)}` : '');
-      if (h.youtube) {
-        const b = el('button', 'btn btn-ghost homeLink', '▶ ' + label);
-        b.addEventListener('click', () => playHomeClip(h));
-        box.appendChild(b);
-      } else if (h.url) {
-        box.appendChild(linkButton({ label, url: h.url }, 'btn btn-ghost homeLink'));
-      }
-    });
 
     const pos = getPos();
     const acts = el('div');
