@@ -57,6 +57,11 @@
     .placeholder b { color: #f1f5f9; display: block; font-size: 1.15em; margin-bottom: 4px; }
     #ytBox { width: min(100%, 720px); aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
     #ytBox iframe { width: 100%; height: 100%; border: 0; }
+    #view { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    /* มือถือ: คลิปเต็มความกว้างจอ (ชดเชย padding 20px ของ #body) */
+    @media (max-width: 640px) {
+      #ytBox { width: calc(100% + 40px); margin: 0 -20px; border-radius: 0; }
+    }
     .caption { font-size: 1.15em; line-height: 1.7; min-height: 3.4em; max-width: 560px; }
     .ring { position: relative; width: min(60vw, 250px); aspect-ratio: 1; margin: 4px auto 10px; }
     .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
