@@ -711,27 +711,31 @@
     if (!idx) { cats.appendChild(el('div', 'empty', 'ยังโหลดรายการไม่ได้')); return; }
     $('indexSub').textContent = idx.subtitle || '';
     for (const c of idx.categories) {
-      let items = c.items || [];
+      let items = [];
       if (c.set) {
         try {
           const r = await fetch(`library/${c.set}/class.json`, { cache: 'no-store' });
           const k = r.ok ? await r.json() : null;
           if (k) items = (k.days || []).filter((d) => d.steps).map((d) => {
             const st = flatten(k, d), vid = st.find((x) => x.type === 'video');
-            return { title: d.title, href: `library?set=${c.set}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes };
+            const aud = st.find((x) => x.type === 'audio');
+            return { title: d.title, href: `library?set=${c.set}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes };
           });
         } catch (e) { debug('set ' + c.set + ' failed'); }
       }
+      // เรื่องที่ยังไม่พร้อม (แสดงแค่ชื่อ) ต่อท้าย ข้ามเรื่องที่มีในคิวแล้ว
+      const ready = items.length;
+      (c.items || []).forEach((it) => { if (!items.some((x) => x.title === it.title)) items.push({ title: it.title }); });
       const box = el('section', 'cat'); box.dataset.cat = c.id;
-      const h = el('h2', null, c.title); const cnt = el('span', 'count', c.status === 'soon' ? `${items.length} เรื่อง · เร็ว ๆ นี้` : `${items.length} เรื่อง`);
+      const h = el('h2', null, c.title); const cnt = el('span', 'count', ready ? `${ready} เรื่อง` + (items.length > ready ? ` · อีก ${items.length - ready} เรื่องเร็ว ๆ นี้` : '') : `${items.length} เรื่อง · เร็ว ๆ นี้`);
       h.appendChild(cnt); box.appendChild(h);
       box.appendChild(el('p', 'desc', c.desc || ''));
       const grid = el('div', 'tiles');
       items.forEach((it) => {
-        const t = it.href && c.status !== 'soon' ? el('a', 'tile') : el('div', 'tile soon');
+        const t = it.href ? el('a', 'tile') : el('div', 'tile soon');
         if (t.tagName === 'A') t.href = it.href;
         const tt = el('span', 'tt', it.title); t.appendChild(tt);
-        t.appendChild(el('span', 'tm', it.href ? (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : `${Math.round(it.minutes)} นาที`) : 'รออนุญาตเผยแพร่'));
+        t.appendChild(el('span', 'tm', it.href ? (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : it.read ? `🔊 ฟัง ${Math.max(1, Math.round(it.read))} นาที · รวม ${Math.round(it.minutes)} นาที` : `${Math.round(it.minutes)} นาที`) : 'รออนุญาตเผยแพร่'));
         t.dataset.q = norm(it.title + c.title); t.dataset.title = it.title;
         grid.appendChild(t);
       });

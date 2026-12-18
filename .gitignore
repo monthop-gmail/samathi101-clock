@@ -23,9 +23,14 @@ Thumbs.db
 !/vituntasa/mc/[0-9][0-9]_*.mp3
 
 # ต้นแบบห้องสมุดธรรม (repo samathi-library): คิวต่อชุด library/<ชุด>/class.json เล่นที่หน้า /library (library.html)
-# มีแค่รหัสคลิป YouTube ที่เผยแพร่บน samathi101.com และบทพิธีกร ห้ามใส่ข้อความบทความหรือ FAQ จนกว่าผู้ประสานงานอนุญาต
+# รหัสคลิป YouTube ที่เผยแพร่บน samathi101.com, บทพิธีกร และเสียงอ่าน/คำบรรยายของเรื่องที่ผู้ประสานงานสั่งทำ (ต้นแบบ รออนุญาตเผยแพร่)
 /library/*/*
 !/library/*/class.json
 !/library/*/mc/
 /library/*/mc/*
 !/library/*/mc/[0-9][0-9]_*.mp3
+# เสียง AI อ่านบทความ / FAQ ตามต้นฉบับ + คำบรรยาย (ผู้ประสานงานให้ทำหมวดละ 2 เรื่อง 18 ธ.ค. 2569)
+!/library/*/read/
+/library/*/read/*
+!/library/*/read/*.mp3
+!/library/*/read/*.srt
