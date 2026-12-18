@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0f172a">
+  <!-- ตัวอย่างลิงก์เวลาส่งใน LINE / Facebook (หน้าเดียวทุกเรื่อง ชื่อเรื่องจึงอยู่ในข้อความที่แชร์) -->
+  <meta property="og:title" content="ห้องสมุดธรรม">
+  <meta property="og:description" content="ฟังธรรมะหลวงพ่อวิริยังค์ สิรินฺธโร แล้วต่อด้วยการปฏิบัติ">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://samathi101-clock.pages.dev/apple-touch-icon.png">
   <title>ห้องสมุดธรรม · พิธีกร AI (ต้นแบบ)</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -60,6 +65,12 @@
     .cat.featured .tiles { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
     .cat.featured .tile { font-size: 1em; }
     .tile .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
+    .share { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .share .btn { margin: 0; padding: 10px 16px; font-size: 0.95em; text-decoration: none; display: inline-block; }
+    .share .line { color: #06c755; border-color: #06c75588; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #111827ee; color: #f1f5f9; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.95em; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50; }
+    .toast.show { opacity: 1; }
     .tile .tn { color: var(--gold); font-size: 0.75em; opacity: 0.85; }
     .tile .tm { color: #94a3b8; font-size: 0.82em; }
     .tile.soon { opacity: 0.55; cursor: default; }
@@ -171,6 +182,7 @@
       <p class="label">อนุโมทนาบุญ</p>
       <p class="big" id="doneText">จบรายการของวันนี้แล้ว</p>
       <div id="doneLink"></div>
+      <div id="doneShare"></div>
       <div><button class="btn btn-ghost" id="doneBack" data-tv-back>กลับไปหน้าคิวของวัน</button></div>
     </div>
   </section>
@@ -271,11 +283,23 @@
     const [y, m, d] = iso.split('-').map(Number);
     return `${d} ${TH_MONTHS[m - 1]} ${y + 543}`;
   }
+  // รหัสคงที่ของเรื่อง (ลิงก์ไม่เปลี่ยนแม้จัดลำดับใหม่): รหัสคลิป YouTube หรือชื่อไฟล์เสียงอ่าน เช่น faq-0603
+  // วันที่ในคิวเป็นลำดับสมมุติ อาจเปลี่ยนเมื่อเพิ่มเรื่อง ?date= ยังใช้ได้เพื่อไม่ให้ลิงก์เก่าเสีย
+  function dayId(d) {
+    for (const s of d.steps || []) {
+      if (s.type === 'video' && s.youtube) return s.youtube;
+      if (s.type === 'audio' && s.src) return s.src.replace(/^.*\//, '').replace(/\.[a-z0-9]+$/i, '');
+    }
+    return d.date;
+  }
   function pickDay(k) {
     const days = k.days || [];
+    const id = QS.get('id');
+    if (id) { const d = days.find((x) => x.steps && dayId(x) === id); if (d) return d; }
     const want = QS.get('date') || todayIso();
     return days.find((d) => d.date === want) || days.find((d) => d.steps) || null;
   }
+  const dayUrl = (setId, d) => `library?set=${setId}&id=${encodeURIComponent(dayId(d))}`;
   function flatten(k, d) {
     const out = [];
     (d.steps || []).forEach((s) => { if (s.use) (k.shared_steps[s.use] || []).forEach((x) => out.push(x)); else out.push(s); });
@@ -298,7 +322,7 @@
   const isPlaceholderUrl = (u) => !u || /^https:\/\/([a-z0-9-]+\.)*example\.(org|com)\//.test(u) || /^https:\/\/forms\.example\//.test(u);
 
   // ---------- จำตำแหน่งที่เรียนค้าง (ในเครื่องผู้เรียน)
-  const posKey = () => `samathi-library-pos:${klass.id}:${day.date}`;
+  const posKey = () => `samathi-library-pos:${klass.id}:${dayId(day)}`;
   const getPos = () => { const n = parseInt(localStorage.getItem(posKey()), 10); return n > 0 && n < steps.length ? n : 0; };
   const setPos = (n) => { try { localStorage.setItem(posKey(), String(n)); } catch (e) { /* ignore */ } };
 
@@ -324,7 +348,7 @@
     });
 
     const card = el('div', 'day');
-    card.appendChild(el('div', 'code', [thaiDate(day.date), KIND_LABEL[day.kind], day.term ? `เทอม ${day.term}` : ''].filter(Boolean).join(' · ')));
+    card.appendChild(el('div', 'code', [klass.title.replace(/^ห้องสมุดธรรม · /, ''), day.note].filter(Boolean).join(' · ')));
     card.appendChild(el('div', 'title', [day.topic ? `หัวข้อ ${day.topic}` : '', day.title].filter(Boolean).join(' ')));
     const w = klass.window || {};
     const total = steps.reduce((a, s) => a + stepMinutes(s), 0);
@@ -334,7 +358,6 @@
     const tags = el('div');
     tags.appendChild(el('span', 'tag', 'ต้นแบบ · รอสถาบันอนุญาตก่อนเผยแพร่' + (FAST ? ' · โหมดดูเร็ว' : '')));
     card.appendChild(tags);
-    if (day.note) card.appendChild(el('div', 'meta', day.note));
     box.appendChild(card);
 
     const pos = getPos();
@@ -342,6 +365,7 @@
     const start = el('button', 'btn btn-main', pos ? `ฟังต่อจากขั้นที่ ${pos + 1}` : 'เริ่ม');
     start.addEventListener('click', () => begin(pos));
     acts.appendChild(start);
+    acts.appendChild(shareBox());
     if (pos) { const again = el('button', 'btn btn-ghost', 'เริ่มใหม่ตั้งแต่ต้น'); again.addEventListener('click', () => begin(0)); acts.appendChild(again); }
     box.appendChild(acts);
 
@@ -365,9 +389,9 @@
       const list = el('ol', 'queue');
       others.forEach((d) => {
         const li = el('li'); const a = el('a', 't', d.title || thaiDate(d.date));
-        const q = new URLSearchParams(location.search); q.set('date', d.date); a.href = '?' + q.toString();
+        const q = new URLSearchParams(location.search); q.delete('date'); q.set('id', dayId(d)); a.href = '?' + q.toString();
         a.style.color = 'inherit';
-        li.appendChild(el('span', 'n', all.length > 8 ? '' : thaiDate(d.date))); li.appendChild(a); list.appendChild(li);
+        li.appendChild(el('span', 'n', '')); li.appendChild(a); list.appendChild(li);
       });
       box.appendChild(list);
     }
@@ -720,10 +744,41 @@
     cancelCurrent(); disableWakeLock();
     setPos(0);
     $('barFill').style.width = '100%';
-    $('doneText').textContent = `จบรายการของวันที่ ${thaiDate(day.date)} แล้ว`;
+    $('doneText').textContent = `จบรายการ ${day.title} แล้ว`;
+    $('doneShare').innerHTML = ''; $('doneShare').appendChild(shareBox());
     const box = $('doneLink'); box.innerHTML = '';
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-main'));
     show('done');
+  }
+
+  // ---------- แชร์ลิงก์ของเรื่อง (ลิงก์คงที่ ?set=&id=) ไปห้อง LINE หรือที่อื่น
+  function shareUrl() { return new URL(dayUrl(SET, day), location.href.replace(/[?#].*$/, '')).href; }
+  function shareText() { return `${day.title} · ${klass.title}`; }
+  function toast(msg) {
+    let t = $('toast'); if (!t) { t = el('div', 'toast'); t.id = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  async function copyLink() {
+    const url = shareUrl();
+    try { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); return; } catch (e) { /* ใช้วิธีสำรอง */ }
+    const ta = el('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* ignore */ }
+    ta.remove();
+    if (ok) toast('คัดลอกลิงก์แล้ว'); else window.prompt('คัดลอกลิงก์นี้', url);
+  }
+  function shareBox() {
+    const box = el('div', 'share');
+    if (navigator.share) {
+      const b = el('button', 'btn btn-ghost', 'แชร์');
+      b.addEventListener('click', () => navigator.share({ title: shareText(), text: shareText(), url: shareUrl() }).catch(() => {}));
+      box.appendChild(b);
+    }
+    const line = el('a', 'btn btn-ghost line', 'ส่งทาง LINE');
+    line.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareText() + '\n' + shareUrl());
+    line.target = '_blank'; line.rel = 'noopener';
+    box.appendChild(line);
+    const c = el('button', 'btn btn-ghost', 'คัดลอกลิงก์'); c.addEventListener('click', copyLink); box.appendChild(c);
+    return box;
   }
 
   // ---------- หน้าแรกห้องสมุด (ไม่มี ?set และ ?date): library/index.json + คิวของหมวดที่พร้อม
@@ -747,16 +802,17 @@
     const toItem = (k, id, d) => {
       const st = flatten(k, d), vid = st.find((x) => x.type === 'video');
       const aud = st.find((x) => x.type === 'audio');
-      return { title: d.title, note: d.note, href: `library?set=${id}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes, yt: vid && vid.youtube };
+      return { title: d.title, note: d.note, href: dayUrl(id, d), minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes, yt: vid && vid.youtube };
     };
     for (const c of idx.categories) {
       let items = [];
       if (c.set) {
         const k = await loadSet(c.set), hide = new Set(c.hide || []);
-        if (k) items = (k.days || []).filter((d) => d.steps && !hide.has(d.date)).map((d) => toItem(k, c.set, d));
+        const hidden = (d) => hide.has(d.date) || hide.has(dayId(d));
+        if (k) items = (k.days || []).filter((d) => d.steps && !hidden(d)).map((d) => toItem(k, c.set, d));
       }
       for (const pk of c.picks || []) {
-        const k = await loadSet(pk.set), d = k && (k.days || []).find((x) => x.date === pk.date && x.steps);
+        const k = await loadSet(pk.set), d = k && (k.days || []).find((x) => x.steps && (pk.id ? dayId(x) === pk.id : x.date === pk.date));
         if (d) items.push({ ...toItem(k, pk.set, d), note: pk.note || d.note });
       }
       // เรื่องที่ยังไม่พร้อม (แสดงแค่ชื่อ) ต่อท้าย ข้ามเรื่องที่มีในคิวแล้ว
@@ -803,7 +859,7 @@
     });
   }
 
-  if (!QS.has('set') && !QS.has('date')) {
+  if (!QS.has('set') && !QS.has('date') && !QS.has('id')) {
     renderIndex();
   } else {
     show('home');
