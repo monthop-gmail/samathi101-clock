@@ -56,6 +56,7 @@
       color: #f1f5f9; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; text-decoration: none; cursor: pointer; }
     a.tile:hover { border-color: var(--gold); }
     .tile .tt { line-height: 1.45; }
+    .tile .tn { color: var(--gold); font-size: 0.75em; opacity: 0.85; }
     .tile .tm { color: #94a3b8; font-size: 0.82em; }
     .tile.soon { opacity: 0.55; cursor: default; }
     .tile[hidden], .cat[hidden] { display: none; }
@@ -740,13 +741,13 @@
           if (k) items = (k.days || []).filter((d) => d.steps).map((d) => {
             const st = flatten(k, d), vid = st.find((x) => x.type === 'video');
             const aud = st.find((x) => x.type === 'audio');
-            return { title: d.title, href: `library?set=${c.set}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes };
+            return { title: d.title, note: d.note, href: `library?set=${c.set}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes };
           });
         } catch (e) { debug('set ' + c.set + ' failed'); }
       }
       // เรื่องที่ยังไม่พร้อม (แสดงแค่ชื่อ) ต่อท้าย ข้ามเรื่องที่มีในคิวแล้ว
       const ready = items.length;
-      (c.items || []).forEach((it) => { if (!items.some((x) => x.title === it.title)) items.push({ title: it.title }); });
+      (c.items || []).forEach((it) => { if (!items.some((x) => x.title === it.title)) items.push({ title: it.title, note: it.note }); });
       const box = el('section', 'cat'); box.dataset.cat = c.id;
       const h = el('h2', null, c.title); const cnt = el('span', 'count', ready ? `${ready} เรื่อง` + (items.length > ready ? ` · อีก ${items.length - ready} เรื่องเร็ว ๆ นี้` : '') : `${items.length} เรื่อง · เร็ว ๆ นี้`);
       h.appendChild(cnt); box.appendChild(h);
@@ -757,9 +758,10 @@
         const t = it.href ? el('a', 'tile') : el('div', 'tile soon');
         if (limit && n >= limit) t.dataset.more = '1';
         if (t.tagName === 'A') t.href = it.href;
+        if (it.note) t.appendChild(el('span', 'tn', it.note));
         const tt = el('span', 'tt', it.title); t.appendChild(tt);
-        t.appendChild(el('span', 'tm', it.href ? (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : it.read ? `🔊 ฟัง ${Math.max(1, Math.round(it.read))} นาที · รวม ${Math.round(it.minutes)} นาที` : `${Math.round(it.minutes)} นาที`) : 'รออนุญาตเผยแพร่'));
-        t.dataset.q = norm(it.title + c.title); t.dataset.title = it.title;
+        t.appendChild(el('span', 'tm', it.href ? (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : it.read ? `🔊 ฟัง ${Math.max(1, Math.round(it.read))} นาที · รวม ${Math.round(it.minutes)} นาที` : `${Math.round(it.minutes)} นาที`) : (c.soon_label || 'รออนุญาตเผยแพร่')));
+        t.dataset.q = norm(it.title + c.title + (it.note || '')); t.dataset.title = it.title;
         grid.appendChild(t);
       });
       box.appendChild(grid);
