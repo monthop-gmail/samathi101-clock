@@ -8,6 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script src="js/NoSleep.min.js"></script>
+  <script src="js/tv.js" defer></script>
   <style>
     :root { --gold: #f5c86a; --ink: #0f172a; --card: rgba(255,255,255,0.06); --line: rgba(255,255,255,0.1); }
     * { box-sizing: border-box; }
@@ -105,7 +106,7 @@
   <!-- 2) เรียนตามคิว -->
   <section class="screen" id="stage">
     <div class="top-bar">
-      <button class="pill" id="exitBtn">← ออก</button>
+      <button class="pill" id="exitBtn" data-tv-back>← ออก</button>
       <span id="stepCount"></span>
     </div>
     <div class="bar"><i id="barFill"></i></div>
@@ -118,7 +119,7 @@
     <div id="pausedNote"></div>
     <div class="controls">
       <button class="btn btn-ghost" id="prevBtn">← ย้อน</button>
-      <button class="btn btn-main" id="pauseBtn">หยุดชั่วคราว</button>
+      <button class="btn btn-main" id="pauseBtn" data-tv-primary data-tv-playpause data-tv-ok>หยุดชั่วคราว</button>
       <button class="btn btn-ghost" id="nextBtn">ข้าม →</button>
     </div>
   </section>
@@ -129,7 +130,7 @@
       <p class="label">อนุโมทนาบุญ</p>
       <p class="big" id="doneText">เรียนครบคิวของวันนี้แล้ว</p>
       <div id="doneLink"></div>
-      <div><button class="btn btn-ghost" id="doneBack">กลับไปหน้าคิวของวัน</button></div>
+      <div><button class="btn btn-ghost" id="doneBack" data-tv-back>กลับไปหน้าคิวของวัน</button></div>
     </div>
   </section>
 
