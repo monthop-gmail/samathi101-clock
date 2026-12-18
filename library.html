@@ -42,6 +42,8 @@
     #index { padding: 24px 18px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
     #index h1 { font-size: 1.5em; margin: 0 0 4px; }
     #index .sub { color: #94a3b8; margin: 0 0 14px; font-size: 0.95em; }
+    #recordTop .btn { margin: 0 0 12px; width: 100%; }
+    #recordTop .countdown { margin: -6px 0 12px; color: #94a3b8; font-size: 0.85em; }
     #search { width: 100%; font: inherit; font-size: 1.05em; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.06); color: #f1f5f9; margin-bottom: 18px; }
     #search:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
@@ -122,6 +124,7 @@
   <section class="screen active" id="index">
     <h1>ห้องสมุดธรรม</h1>
     <p class="sub" id="indexSub"></p>
+    <div id="recordTop"></div>
     <input id="search" type="search" placeholder="ค้นหาเรื่อง…" autocomplete="off" aria-label="ค้นหาเรื่อง">
     <div id="cats"></div>
     <p class="empty" id="noResult" hidden>ไม่พบเรื่องที่ค้นหา</p>
@@ -386,12 +389,23 @@
     });
   }
 
+  // แบบบันทึกกิจกรรม: ลิงก์จริงอยู่ที่ library/index.json record_link ที่เดียว ใช้แทนลิงก์ตัวอย่างในไฟล์คิว
+  // ใส่ {title} {date} {set} ในลิงก์ได้ (ลิงก์กรอกล่วงหน้าของ Google Form) จะแทนด้วยเรื่องที่กำลังฟัง
+  let RECORD = null;
+  function resolveLink(link) {
+    let url = link.url;
+    if (isPlaceholderUrl(url) && RECORD && !isPlaceholderUrl(RECORD.url)) url = RECORD.url;
+    const v = { title: (day && day.title) || '', date: (day && day.date) || '', set: SET };
+    url = url.replace(/\{(title|date|set)\}/g, (m, k) => encodeURIComponent(v[k]));
+    return { ...link, url };
+  }
   function linkButton(link, cls) {
+    link = resolveLink(link);
     const wrap = el('div');
     if (isPlaceholderUrl(link.url)) {
       const b = el('button', cls, link.label); b.disabled = true;
       wrap.appendChild(b);
-      wrap.appendChild(el('div', 'countdown', 'ต้นแบบ: ยังไม่ใส่ลิงก์แบบบันทึกจริงของสาขา'));
+      wrap.appendChild(el('div', 'countdown', 'ต้นแบบ: ยังไม่ใส่ลิงก์แบบบันทึกจริง'));
     } else {
       const a = el('a', cls, link.label + ' ↗'); a.href = link.url; a.target = '_blank'; a.rel = 'noopener';
       a.style.display = 'inline-block'; a.style.textDecoration = 'none';
@@ -715,6 +729,8 @@
     const cats = $('cats');
     if (!idx) { cats.appendChild(el('div', 'empty', 'ยังโหลดรายการไม่ได้')); return; }
     $('indexSub').textContent = idx.subtitle || '';
+    RECORD = idx.record_link || null;
+    if (RECORD) $('recordTop').appendChild(linkButton(RECORD, 'btn btn-ghost'));
     for (const c of idx.categories) {
       let items = [];
       if (c.set) {
@@ -774,7 +790,8 @@
     renderIndex();
   } else {
     show('home');
-    loadClass().then((k) => {
+    Promise.all([loadClass(), fetch('library/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([k, idx]) => {
+      RECORD = (idx && idx.record_link) || null;
       klass = k;
       if (k) { day = pickDay(k); if (day) steps = flatten(k, day); }
       renderHome();

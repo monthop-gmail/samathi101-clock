@@ -10,6 +10,10 @@
     "open": "00:00",
     "close": "23:59"
   },
+  "record_link": {
+    "label": "บันทึกกิจกรรม",
+    "url": "https://example.org/form"
+  },
   "shared_steps": {
     "opening": [
       {
@@ -56,7 +60,7 @@
         "advance": "tap",
         "intro": "ต่อไปเป็นการปฏิบัตินั่งสมาธิ สิบห้านาที ขอเชิญเตรียมที่นั่งให้พร้อม เมื่อพร้อมแล้ว กดปุ่ม ไปต่อ ค่ะ",
         "intro_voice": "salee",
-        "intro_audio": "mc/06_salee.mp3"
+        "intro_audio": "mc/07_salee.mp3"
       },
       {
         "type": "practice",
@@ -76,7 +80,7 @@
         "advance": "tap",
         "intro": "ต่อไปเป็นการปฏิบัติเดินจงกรม สิบห้านาที ขอเชิญเตรียมสถานที่ให้พร้อม เมื่อพร้อมแล้ว กดปุ่ม ไปต่อ ค่ะ",
         "intro_voice": "salee",
-        "intro_audio": "mc/08_salee.mp3"
+        "intro_audio": "mc/09_salee.mp3"
       },
       {
         "type": "practice",
@@ -94,7 +98,18 @@
         "seconds": 6,
         "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในห้องสมุดธรรมครับ",
         "intro_voice": "monthop",
-        "intro_audio": "mc/04_monthop.mp3"
+        "intro_audio": "mc/05_monthop.mp3"
+      }
+    ],
+    "record": [
+      {
+        "type": "link",
+        "title": "บันทึกกิจกรรม",
+        "label": "บันทึกกิจกรรม",
+        "url": "https://example.org/form",
+        "intro": "ขอเชิญบันทึกกิจกรรมของวันนี้ในแบบบันทึก เมื่อบันทึกแล้ว กดปุ่ม ไปต่อ ค่ะ",
+        "intro_voice": "salee",
+        "intro_audio": "mc/04_salee.mp3"
       }
     ]
   },
@@ -130,6 +145,9 @@
           "use": "vitisa"
         },
         {
+          "use": "record"
+        },
+        {
           "use": "closing"
         }
       ]
@@ -153,7 +171,7 @@
           "seconds": 6,
           "intro": "วันนี้ขอเชิญฟัง วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ ความยาวประมาณ สี่นาทีครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/05_monthop.mp3"
+          "intro_audio": "mc/06_monthop.mp3"
         },
         {
           "type": "video",
@@ -163,6 +181,9 @@
         },
         {
           "use": "sit"
+        },
+        {
+          "use": "record"
         },
         {
           "use": "closing"
@@ -188,7 +209,7 @@
           "seconds": 6,
           "intro": "วันนี้ขอเชิญฟัง วิธีเดินจงกรม โดยหลวงพ่อวิริยังค์ ความยาวประมาณ ห้านาทีครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/07_monthop.mp3"
+          "intro_audio": "mc/08_monthop.mp3"
         },
         {
           "type": "video",
@@ -198,6 +219,9 @@
         },
         {
           "use": "walk"
+        },
+        {
+          "use": "record"
         },
         {
           "use": "closing"
@@ -223,7 +247,7 @@
           "seconds": 6,
           "intro": "วันนี้ขอเชิญฟัง ธรรมะรุ่งอรุณ เรื่อง การทำสมาธิทำให้เกิดตาทิพย์ ความยาวประมาณ สิบเจ็ดนาทีครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/09_monthop.mp3"
+          "intro_audio": "mc/10_monthop.mp3"
         },
         {
           "type": "video",
@@ -233,6 +257,9 @@
         },
         {
           "use": "vitisa"
+        },
+        {
+          "use": "record"
         },
         {
           "use": "closing"
@@ -258,7 +285,7 @@
           "seconds": 6,
           "intro": "วันนี้ขอเชิญฟัง ธรรมะรุ่งอรุณ เรื่อง กุศโลบายในการรักษาสุขภาพกายใจ ความยาวประมาณ ยี่สิบสองนาทีครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/10_monthop.mp3"
+          "intro_audio": "mc/11_monthop.mp3"
         },
         {
           "type": "video",
@@ -268,6 +295,9 @@
         },
         {
           "use": "vitisa"
+        },
+        {
+          "use": "record"
         },
         {
           "use": "closing"
@@ -293,7 +323,7 @@
           "seconds": 6,
           "intro": "วันนี้ขอเชิญฟัง ธรรมะรุ่งอรุณ เรื่อง การรักษาโรคทางใจ ความยาวประมาณ ยี่สิบเก้านาทีครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/11_monthop.mp3"
+          "intro_audio": "mc/12_monthop.mp3"
         },
         {
           "type": "video",
@@ -303,6 +333,9 @@
         },
         {
           "use": "vitisa"
+        },
+        {
+          "use": "record"
         },
         {
           "use": "closing"
@@ -327,7 +360,7 @@
           "seconds": 6,
           "intro": "วันนี้ขอเชิญฟัง เก้ามหามงคล ความยาวประมาณ สามสิบสองนาทีครับ",
           "intro_voice": "monthop",
-          "intro_audio": "mc/12_monthop.mp3"
+          "intro_audio": "mc/13_monthop.mp3"
         },
         {
           "type": "video",
@@ -337,6 +370,9 @@
         },
         {
           "use": "vitisa"
+        },
+        {
+          "use": "record"
         },
         {
           "use": "closing"

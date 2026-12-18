@@ -2,6 +2,11 @@
   "title": "ห้องสมุดธรรม",
   "subtitle": "ฟังธรรมะจากห้องสมุดธรรมของสถาบันพลังจิตตานุภาพ แล้วต่อด้วยการปฏิบัติ",
   "source": "https://samathi101.com/articles",
+  "record_link": {
+    "label": "บันทึกกิจกรรม",
+    "url": "https://example.org/form",
+    "note": "ลิงก์แบบบันทึก Google Form จริงใส่ที่นี่ที่เดียว ใช้กับทุกหมวด ใส่ {title} {date} {set} ในลิงก์ได้ (กรอกล่วงหน้า)"
+  },
   "categories": [
     {
       "id": "luangpor",
