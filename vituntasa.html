@@ -51,6 +51,7 @@
     .cardText { font-size: clamp(1.25em, 5.4vw, 1.8em); line-height: 1.8; font-weight: 600; }
     #pauseBtn.waitTap { animation: tapPulse 1.4s ease-in-out infinite; }
     @keyframes tapPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,106,0.7); transform: scale(1); } 50% { box-shadow: 0 0 0 10px rgba(245,200,106,0); transform: scale(1.06); } }
+    .homeLink { display: block; margin: 10px auto 0; }
     .cardText img { max-width: 100%; max-height: 52vh; border-radius: 12px; }
     .placeholder { border: 1px dashed rgba(255,255,255,0.3); border-radius: 16px; padding: 22px 18px; color: #cbd5e1; line-height: 1.7; max-width: 460px; }
     .placeholder b { color: #f1f5f9; display: block; font-size: 1.15em; margin-bottom: 4px; }
@@ -275,6 +276,18 @@
     if (day.note) card.appendChild(el('div', 'meta', day.note));
     box.appendChild(card);
 
+    // home_links: ปุ่มนอกคิวรายวัน เช่น "ระเบียบปฏิบัติ (ดูก่อนเรียนครั้งแรก)" — youtube เล่นในหน้า, url เปิดลิงก์
+    (klass.home_links || []).forEach((h) => {
+      const label = h.label + (h.minutes ? ` · ${fmtMin(h.minutes)}` : '');
+      if (h.youtube) {
+        const b = el('button', 'btn btn-ghost homeLink', '▶ ' + label);
+        b.addEventListener('click', () => playHomeClip(h));
+        box.appendChild(b);
+      } else if (h.url) {
+        box.appendChild(linkButton({ label, url: h.url }, 'btn btn-ghost homeLink'));
+      }
+    });
+
     const pos = getPos();
     const acts = el('div');
     const start = el('button', 'btn btn-main', pos ? `เรียนต่อจากขั้นที่ ${pos + 1}` : 'เริ่มเรียน');
@@ -294,6 +307,26 @@
     box.appendChild(ul);
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-ghost'));
     if (!FAST) { const a = el('a', 'back-link', 'ดูลำดับทั้งคิวแบบเร็ว (สำหรับทีม) →'); a.href = '?fast=1'; a.style.display = 'block'; box.appendChild(a); }
+  }
+
+  // เล่นคลิปของ home_links บนจอเรียน (ไม่อยู่ในคิว ไม่จำตำแหน่ง) จบแล้วกลับหน้าแรกของห้องเรียน
+  let homeClip = false;
+  function playHomeClip(h) {
+    cancelCurrent();
+    homeClip = true;
+    show('stage');
+    $('stepCount').textContent = 'ก่อนเรียน';
+    $('barFill').style.width = '0%';
+    $('stepTitle').textContent = h.label;
+    $('countdown').textContent = '';
+    $('prevBtn').style.visibility = 'hidden'; $('nextBtn').style.visibility = 'hidden';
+    paused = false; setControls();
+    const my = token;
+    current = playYouTube({ type: 'video', youtube: h.youtube, title: h.label, minutes: h.minutes });
+    current.promise.then((why) => {
+      if (my !== token || why === 'cancelled') return;
+      cancelCurrent(); renderHome(); show('home');
+    });
   }
 
   function linkButton(link, cls) {
@@ -408,6 +441,8 @@
     if (!keepAudio) bank.stopAll(); // ตอนกด "เริ่มเรียน" ปล่อย silence เล่นจนจบ เพื่อให้ iOS ให้สิทธิ์ <audio> ครบ
     if ('speechSynthesis' in window) speechSynthesis.cancel();
     $('mc').classList.remove('on');
+    homeClip = false;
+    $('prevBtn').style.visibility = ''; $('nextBtn').style.visibility = '';
   }
 
   async function runStep(i, keepAudio) {
