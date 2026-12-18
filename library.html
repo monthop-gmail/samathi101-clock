@@ -56,6 +56,10 @@
       color: #f1f5f9; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; text-decoration: none; cursor: pointer; }
     a.tile:hover { border-color: var(--gold); }
     .tile .tt { line-height: 1.45; }
+    .cat.featured { border-color: #f5c86a66; background: linear-gradient(160deg, rgba(245,200,106,0.10), var(--card)); }
+    .cat.featured .tiles { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .cat.featured .tile { font-size: 1em; }
+    .tile .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
     .tile .tn { color: var(--gold); font-size: 0.75em; opacity: 0.85; }
     .tile .tm { color: #94a3b8; font-size: 0.82em; }
     .tile.soon { opacity: 0.55; cursor: default; }
@@ -732,23 +736,33 @@
     $('indexSub').textContent = idx.subtitle || '';
     RECORD = idx.record_link || null;
     if (RECORD) $('recordTop').appendChild(linkButton(RECORD, 'btn btn-ghost'));
+    // โหลดคิวของแต่ละชุดครั้งเดียว (กล่อง "แนะนำ" หยิบเรื่องจากชุดอื่นด้วย picks)
+    const sets = {};
+    const loadSet = async (id) => {
+      if (!(id in sets)) {
+        try { const r = await fetch(`library/${id}/class.json`, { cache: 'no-store' }); sets[id] = r.ok ? await r.json() : null; } catch (e) { sets[id] = null; debug('set ' + id + ' failed'); }
+      }
+      return sets[id];
+    };
+    const toItem = (k, id, d) => {
+      const st = flatten(k, d), vid = st.find((x) => x.type === 'video');
+      const aud = st.find((x) => x.type === 'audio');
+      return { title: d.title, note: d.note, href: `library?set=${id}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes, yt: vid && vid.youtube };
+    };
     for (const c of idx.categories) {
       let items = [];
       if (c.set) {
-        try {
-          const r = await fetch(`library/${c.set}/class.json`, { cache: 'no-store' });
-          const k = r.ok ? await r.json() : null;
-          if (k) items = (k.days || []).filter((d) => d.steps).map((d) => {
-            const st = flatten(k, d), vid = st.find((x) => x.type === 'video');
-            const aud = st.find((x) => x.type === 'audio');
-            return { title: d.title, note: d.note, href: `library?set=${c.set}&date=${d.date}`, minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes };
-          });
-        } catch (e) { debug('set ' + c.set + ' failed'); }
+        const k = await loadSet(c.set), hide = new Set(c.hide || []);
+        if (k) items = (k.days || []).filter((d) => d.steps && !hide.has(d.date)).map((d) => toItem(k, c.set, d));
+      }
+      for (const pk of c.picks || []) {
+        const k = await loadSet(pk.set), d = k && (k.days || []).find((x) => x.date === pk.date && x.steps);
+        if (d) items.push({ ...toItem(k, pk.set, d), note: pk.note || d.note });
       }
       // เรื่องที่ยังไม่พร้อม (แสดงแค่ชื่อ) ต่อท้าย ข้ามเรื่องที่มีในคิวแล้ว
       const ready = items.length;
       (c.items || []).forEach((it) => { if (!items.some((x) => x.title === it.title)) items.push({ title: it.title, note: it.note }); });
-      const box = el('section', 'cat'); box.dataset.cat = c.id;
+      const box = el('section', 'cat' + (c.picks ? ' featured' : '')); box.dataset.cat = c.id;
       const h = el('h2', null, c.title); const cnt = el('span', 'count', ready ? `${ready} เรื่อง` + (items.length > ready ? ` · อีก ${items.length - ready} เรื่องเร็ว ๆ นี้` : '') : `${items.length} เรื่อง · เร็ว ๆ นี้`);
       h.appendChild(cnt); box.appendChild(h);
       box.appendChild(el('p', 'desc', c.desc || ''));
@@ -758,6 +772,7 @@
         const t = it.href ? el('a', 'tile') : el('div', 'tile soon');
         if (limit && n >= limit) t.dataset.more = '1';
         if (t.tagName === 'A') t.href = it.href;
+        if (c.picks && it.yt) { const im = el('img', 'thumb'); im.src = `https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg`; im.alt = ''; im.loading = 'lazy'; t.appendChild(im); }
         if (it.note) t.appendChild(el('span', 'tn', it.note));
         const tt = el('span', 'tt', it.title); t.appendChild(tt);
         t.appendChild(el('span', 'tm', it.href ? (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : it.read ? `🔊 ฟัง ${Math.max(1, Math.round(it.read))} นาที · รวม ${Math.round(it.minutes)} นาที` : `${Math.round(it.minutes)} นาที`) : (c.soon_label || 'รออนุญาตเผยแพร่')));
