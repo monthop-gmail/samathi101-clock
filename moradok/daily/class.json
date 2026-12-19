@@ -1,0 +1,376 @@
+{
+ "format": "samathi-class/1",
+ "id": "moradok-daily-demo",
+ "title": "มรดกสมาธิ · หัวข้อรายวัน",
+ "subtitle": "ต้นแบบ: หัวข้อรายวันคัดจากห้องสมุดธรรมของสถาบัน แล้วต่อด้วยวิทิสาสมาธิ",
+ "repo": "monthop-gmail/samathi101-clock",
+ "status": "draft",
+ "timezone": "Asia/Bangkok",
+ "window": {
+  "open": "00:00",
+  "close": "23:59"
+ },
+ "record_link": {
+  "label": "บันทึกกิจกรรม",
+  "url": "https://example.org/form"
+ },
+ "shared_steps": {
+  "opening": [
+   {
+    "type": "card",
+    "title": "มรดกสมาธิ",
+    "text": [
+     "มรดกสมาธิ",
+     "หัวข้อรายวัน"
+    ],
+    "intro": "สวัสดีครับ ขอต้อนรับสู่โครงการมรดกสมาธิครับ",
+    "intro_voice": "monthop"
+   }
+  ],
+  "voice_note": [
+   {
+    "type": "card",
+    "title": "เสียงอ่านแทน",
+    "text": [
+     "คำถามและคำตอบในตอนนี้",
+     "เป็นเสียง AI อ่านตามต้นฉบับ",
+     "ไม่ใช่เสียงหลวงพ่อ"
+    ],
+    "intro": "คำถามและคำตอบที่จะได้ฟัง เป็นเสียงอ่านตามต้นฉบับ ไม่ใช่เสียงของหลวงพ่อนะครับ",
+    "intro_voice": "monthop",
+    "intro_audio": "../../library/faq/mc/02_monthop.mp3"
+   }
+  ],
+  "vitisa": [
+   {
+    "type": "card",
+    "title": "ต่อด้วยวิทิสาสมาธิ",
+    "text": [
+     "จบหัวข้อของวันนี้แล้ว",
+     "ต่อด้วยวิทิสาสมาธิ ๕ นาที"
+    ],
+    "intro": "ขอเชิญทำวิทิสาสมาธิ ห้านาที ต่อเลยค่ะ",
+    "intro_voice": "salee",
+    "intro_audio": "../../library/luangpor/mc/03_salee.mp3"
+   },
+   {
+    "type": "practice",
+    "profile": "vitisa",
+    "minutes": 5
+   }
+  ],
+  "record": [
+   {
+    "type": "link",
+    "title": "บันทึกกิจกรรม",
+    "label": "บันทึกกิจกรรม",
+    "url": "https://example.org/form",
+    "intro": "ขอเชิญบันทึกกิจกรรมของวันนี้ในแบบบันทึก เมื่อบันทึกแล้ว กดปุ่ม ไปต่อ ค่ะ",
+    "intro_voice": "salee",
+    "intro_audio": "../../library/luangpor/mc/04_salee.mp3"
+   }
+  ],
+  "closing": [
+   {
+    "type": "card",
+    "title": "อนุโมทนา",
+    "text": [
+     "ขออนุโมทนาบุญ",
+     "พบกันใหม่ในหัวข้อของวันพรุ่งนี้"
+    ],
+    "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในหัวข้อของวันพรุ่งนี้ ในโครงการมรดกสมาธิครับ",
+    "intro_voice": "monthop"
+   }
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-22",
+   "kind": "activity",
+   "title": "วิทิสาสมาธิ สมาธิอย่างง่าย",
+   "note": "22 ธ.ค. 2569 · ธรรมะหลวงพ่อ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "ธรรมะหลวงพ่อวันนี้",
+     "text": [
+      "วิทิสาสมาธิ",
+      "สมาธิอย่างง่าย",
+      "ความยาวประมาณ 6 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง วิทิสาสมาธิ สมาธิอย่างง่าย ความยาวประมาณ หกนาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "../../library/luangpor/mc/02_monthop.mp3"
+    },
+    {
+     "type": "video",
+     "title": "วิทิสาสมาธิ สมาธิอย่างง่าย",
+     "youtube": "gqECRlEFM2A",
+     "minutes": 5.6
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "activity",
+   "title": "ตอน กำเนิดเด็กชายวิริยังค์ บุญฑีย์กุล",
+   "note": "23 ธ.ค. 2569 · ชีวประวัติหลวงพ่อ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "บทความวันนี้",
+     "text": [
+      "ชีวประวัติหลวงพ่อ \"วิริยังค์ สิรินฺธโร\"",
+      "ตอน กำเนิดเด็กชายวิริยังค์ บุญฑีย์กุล",
+      "ความยาวประมาณ 5 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง ชีวประวัติหลวงพ่อวิริยังค์ สิรินธโร ตอน กำเนิดเด็กชายวิริยังค์ บุญฑีย์กุล ความยาวประมาณ ห้านาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "../../library/articles/mc/02_monthop.mp3"
+    },
+    {
+     "type": "audio",
+     "title": "ตอน กำเนิดเด็กชายวิริยังค์ บุญฑีย์กุล",
+     "src": "../../library/articles/read/article-01.mp3",
+     "srt": "../../library/articles/read/article-01.srt",
+     "minutes": 5.4
+    },
+    {
+     "type": "card",
+     "title": "ที่มา",
+     "text": [
+      "เครดิต : หนังสือชีวิตคือการต่อสู้"
+     ],
+     "seconds": 3
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "activity",
+   "title": "วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+   "note": "24 ธ.ค. 2569 · ธรรมะหลวงพ่อ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "ธรรมะหลวงพ่อวันนี้",
+     "text": [
+      "วิธีนั่งสมาธิ",
+      "โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+      "ความยาวประมาณ 4 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ ความยาวประมาณ สี่นาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "../../library/luangpor/mc/06_monthop.mp3"
+    },
+    {
+     "type": "video",
+     "title": "วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+     "youtube": "Ctmuu4dePKg",
+     "minutes": 3.9
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "activity",
+   "title": "จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป",
+   "note": "25 ธ.ค. 2569 · ธรรมะ FAQ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "use": "voice_note"
+    },
+    {
+     "type": "card",
+     "title": "คำถามวันนี้",
+     "text": [
+      "จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป"
+     ],
+     "intro": "คำถามวันนี้คือ จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป ครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "../../library/faq/mc/03_monthop.mp3"
+    },
+    {
+     "type": "audio",
+     "title": "จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป",
+     "src": "../../library/faq/read/faq-01.mp3",
+     "srt": "../../library/faq/read/faq-01.srt",
+     "minutes": 0.7
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "activity",
+   "title": "วิธีเดินจงกรม โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+   "note": "26 ธ.ค. 2569 · ธรรมะหลวงพ่อ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "ธรรมะหลวงพ่อวันนี้",
+     "text": [
+      "วิธีเดินจงกรม",
+      "โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+      "ความยาวประมาณ 5 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง วิธีเดินจงกรม โดยหลวงพ่อวิริยังค์ ความยาวประมาณ ห้านาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "../../library/luangpor/mc/08_monthop.mp3"
+    },
+    {
+     "type": "video",
+     "title": "วิธีเดินจงกรม โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+     "youtube": "MyCMAypXQKk",
+     "minutes": 4.5
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "activity",
+   "title": "อะไรคือการพักจิต",
+   "note": "27 ธ.ค. 2569 · ธรรมะ FAQ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "use": "voice_note"
+    },
+    {
+     "type": "card",
+     "title": "คำถามวันนี้",
+     "text": [
+      "อะไรคือการพักจิต"
+     ],
+     "intro": "คำถามวันนี้คือ อะไรคือการพักจิต ครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "../../library/faq/mc/08_monthop.mp3"
+    },
+    {
+     "type": "audio",
+     "title": "อะไรคือการพักจิต",
+     "src": "../../library/faq/read/faq-02.mp3",
+     "srt": "../../library/faq/read/faq-02.srt",
+     "minutes": 0.7
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "activity",
+   "title": "ตอน จิตออกจากร่างครั้งที่ 1",
+   "note": "28 ธ.ค. 2569 · ชีวประวัติหลวงพ่อ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "บทความวันนี้",
+     "text": [
+      "ชีวประวัติหลวงพ่อ \"วิริยังค์ สิรินฺธโร\"",
+      "ตอน จิตออกจากร่างครั้งที่ 1",
+      "ความยาวประมาณ 7 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง ชีวประวัติหลวงพ่อวิริยังค์ สิรินธโร ตอน จิตออกจากร่างครั้งที่หนึ่ง ความยาวประมาณ เจ็ดนาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "../../library/articles/mc/06_monthop.mp3"
+    },
+    {
+     "type": "audio",
+     "title": "ตอน จิตออกจากร่างครั้งที่ 1",
+     "src": "../../library/articles/read/article-02.mp3",
+     "srt": "../../library/articles/read/article-02.srt",
+     "minutes": 7.3
+    },
+    {
+     "type": "card",
+     "title": "ที่มา",
+     "text": [
+      "ที่มา : หนังสือชีวิตคือการต่อสู้"
+     ],
+     "seconds": 3
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  }
+ ]
+}

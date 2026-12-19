@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <!-- ตัวอย่างลิงก์เวลาส่งใน LINE / Facebook (หน้าเดียวทุกเรื่อง ชื่อเรื่องจึงอยู่ในข้อความที่แชร์) -->
+  <meta property="og:title" content="มรดกสมาธิ">
+  <meta property="og:description" content="มรดกสมาธิ วาระครบรอบ ๗ ปี มรณกาล พระอาจารย์หลวงพ่อวิริยังค์ สิรินฺธโร หัวข้อรายวัน แล้วต่อด้วยวิทิสาสมาธิ">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://samathi101-clock.pages.dev/apple-touch-icon.png">
+  <title>มรดกสมาธิ (ต้นแบบ)</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="js/NoSleep.min.js"></script>
+  <script src="js/tv.js" defer></script>
+  <style>
+    :root { --gold: #f5c86a; --ink: #0f172a; --card: rgba(255,255,255,0.06); --line: rgba(255,255,255,0.1); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--ink); color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif; }
+    .screen { display: none; min-height: 100%; }
+    .screen.active { display: flex; flex-direction: column; }
+    .btn { font: inherit; font-size: 1.05em; border: none; border-radius: 14px; padding: 14px 24px; margin: 6px 4px; cursor: pointer; }
+    .btn-main { background: linear-gradient(135deg, #f5c86a, #e09b3d); color: #1f1300; font-weight: 700; }
+    .btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.25); }
+    .btn[disabled] { opacity: 0.45; cursor: default; }
+    .tag { display: inline-block; font-size: 0.75em; color: #fbbf24; border: 1px solid #fbbf2466; border-radius: 6px; padding: 1px 6px; }
+
+    /* หน้าแรก: คิวของวัน */
+    #home { padding: 24px 18px 40px; max-width: 640px; margin: 0 auto; width: 100%; }
+    #home h1 { font-size: 1.4em; margin: 0 0 4px; }
+    #home .sub { color: #94a3b8; margin: 0 0 16px; font-size: 0.95em; }
+    .day { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+    .day .code { color: var(--gold); font-size: 0.85em; letter-spacing: 0.04em; }
+    .day .title { font-size: 1.25em; font-weight: 600; margin: 2px 0 6px; }
+    .day .meta { color: #94a3b8; font-size: 0.88em; line-height: 1.6; }
+    .queue { list-style: none; margin: 0 0 16px; padding: 0; }
+    .queue li { display: flex; gap: 12px; align-items: baseline; padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 0.95em; }
+    .queue .n { color: #64748b; width: 1.6em; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+    .queue .t { flex: 1; }
+    .queue .d { color: #94a3b8; font-size: 0.85em; flex: none; }
+    .queue li.done .t { color: #64748b; }
+    .queue li.now .t { color: var(--gold); font-weight: 600; }
+    .back-link { color: #94a3b8; font-size: 0.9em; display: inline-block; margin-top: 18px; }
+    /* มรดกสมาธิ: วรรคทองและปุ่มบนหน้าแรก */
+    #quote { margin: 18px auto; max-width: 560px; padding: 18px 20px; border: 1px solid #c9a44a; border-radius: 16px; background: rgba(201,164,74,0.10); font-size: 1.08em; line-height: 1.8; text-align: center; }
+    #quote .by { display: block; margin-top: 10px; font-size: 0.85em; opacity: 0.75; }
+    #heroActs { display: flex; flex-direction: column; gap: 10px; align-items: center; margin: 14px 0; }
+    #heroActs a { text-decoration: none; display: inline-block; }
+    .tile.today { border-color: #c9a44a; box-shadow: 0 0 0 2px rgba(201,164,74,0.35); }
+    /* หน้าแรกห้องสมุด */
+    #index { padding: 24px 18px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
+    #index h1 { font-size: 1.5em; margin: 0 0 4px; }
+    #index .sub { color: #94a3b8; margin: 0 0 14px; font-size: 0.95em; }
+    #recordTop .btn { margin: 0 0 12px; width: 100%; }
+    #recordTop .countdown { margin: -6px 0 12px; color: #94a3b8; font-size: 0.85em; }
+    #search { width: 100%; font: inherit; font-size: 1.05em; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06); color: #f1f5f9; margin-bottom: 18px; }
+    #search:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    .cat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+    .cat h2 { margin: 0; font-size: 1.25em; color: var(--gold); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .cat h2 .count { color: #94a3b8; font-size: 0.65em; font-weight: 400; }
+    .cat .desc { color: #94a3b8; font-size: 0.9em; margin: 4px 0 12px; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-height: 92px; text-align: left; font: inherit; font-size: 0.92em;
+      color: #f1f5f9; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; text-decoration: none; cursor: pointer; }
+    a.tile:hover { border-color: var(--gold); }
+    .tile .tt { line-height: 1.45; }
+    .cat.featured { border-color: #f5c86a66; background: linear-gradient(160deg, rgba(245,200,106,0.10), var(--card)); }
+    .cat.featured .tiles { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .cat.featured .tile { font-size: 1em; }
+    .tile .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
+    .share { margin: 0 0 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .share .btn { margin: 0; padding: 10px 16px; font-size: 0.95em; text-decoration: none; display: inline-block; }
+    .share .line { color: #06c755; border-color: #06c75588; }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #111827ee; color: #f1f5f9; padding: 10px 18px;
+      border-radius: 999px; font-size: 0.95em; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 50; }
+    .toast.show { opacity: 1; }
+    .tile .tn { color: var(--gold); font-size: 0.75em; opacity: 0.85; }
+    .tile .tm { color: #94a3b8; font-size: 0.82em; }
+    .tile.soon { opacity: 0.55; cursor: default; }
+    .tile[hidden], .cat[hidden] { display: none; }
+    .cat:not(.open):not(.searching) .tile[data-more] { display: none; }
+    .cat .more { margin-top: 12px; width: 100%; }
+    .cat.searching .more { display: none; }
+    .tile mark { background: #f5c86a55; color: inherit; border-radius: 3px; }
+    .empty { color: #94a3b8; line-height: 1.6; background: var(--card); padding: 16px; border-radius: 12px; }
+
+    /* หน้าเรียน */
+    #stage { position: fixed; inset: 0; background: radial-gradient(circle at 50% 30%, #1e3a5f 0%, #0f172a 60%, #020617 100%); }
+    .top-bar { padding: max(12px, env(safe-area-inset-top)) 14px 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
+    #stepCount { color: #94a3b8; font-size: 0.9em; }
+    .bar { height: 4px; background: rgba(255,255,255,0.08); margin: 0 14px; border-radius: 2px; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width 0.4s ease; }
+    #body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 14px 20px; min-height: 0; overflow: auto; }
+    #stepTitle { color: var(--gold); letter-spacing: 0.06em; margin: 0 0 14px; font-size: 1em; }
+    .cardText { font-size: clamp(1.25em, 5.4vw, 1.8em); line-height: 1.8; font-weight: 600; }
+    #pauseBtn.waitTap { animation: tapPulse 1.4s ease-in-out infinite; }
+    @keyframes tapPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245,200,106,0.7); transform: scale(1); } 50% { box-shadow: 0 0 0 10px rgba(245,200,106,0); transform: scale(1.06); } }
+    .homeLink { display: block; margin: 0 auto 12px; }
+    .cardText img { max-width: 100%; max-height: 52vh; border-radius: 12px; }
+    .placeholder { border: 1px dashed rgba(255,255,255,0.3); border-radius: 16px; padding: 22px 18px; color: #cbd5e1; line-height: 1.7; max-width: 460px; }
+    .placeholder b { color: #f1f5f9; display: block; font-size: 1.15em; margin-bottom: 4px; }
+    #ytBox { width: min(100%, 720px); aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+    #ytBox iframe { width: 100%; height: 100%; border: 0; }
+    #view { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    /* มือถือ: คลิปเต็มความกว้างจอ (ชดเชย padding 20px ของ #body) */
+    @media (max-width: 640px) {
+      #ytBox { width: calc(100% + 40px); margin: 0 -20px; border-radius: 0; }
+    }
+    .caption { font-size: 1.15em; line-height: 1.7; min-height: 3.4em; max-width: 560px; }
+    .ring { position: relative; width: min(60vw, 250px); aspect-ratio: 1; margin: 4px auto 10px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 10; }
+    .ring .bg { stroke: rgba(255,255,255,0.08); }
+    .ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 0.4s linear; filter: drop-shadow(0 0 8px #f5c86a88); }
+    .ring .time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.8em; font-variant-numeric: tabular-nums; font-weight: 300; }
+    .status { min-height: 1.6em; color: #cbd5e1; margin: 4px 0; font-size: 0.95em; }
+    .status.warn { color: #fbbf24; }
+    .countdown { color: #94a3b8; font-size: 0.9em; margin-top: 14px; min-height: 1.4em; }
+
+    /* พิธีกร */
+    #mc { margin: 0 14px; padding: 10px 14px; border-radius: 14px; background: rgba(245,200,106,0.1); border: 1px solid rgba(245,200,106,0.35);
+      display: none; gap: 10px; align-items: flex-start; text-align: left; }
+    #mc.on { display: flex; }
+    #mc .who { flex: none; color: var(--gold); font-weight: 700; font-size: 0.85em; padding-top: 2px; white-space: nowrap; }
+    #mc .who small { display: block; font-weight: 400; color: #cbd5e1; }
+    #mcText { line-height: 1.6; font-size: 0.98em; }
+    .controls { padding: 8px 6px max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 6px; }
+    .controls .btn { margin: 0; padding: 13px 16px; white-space: nowrap; }
+    #pausedNote { color: #fbbf24; font-size: 0.9em; min-height: 1.4em; text-align: center; }
+
+    /* จบ */
+    #done { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px;
+      background: radial-gradient(circle at 50% 35%, #1e3a5f 0%, #0f172a 60%, #020617 100%); }
+    #done .label { color: var(--gold); letter-spacing: 0.08em; margin: 0 0 8px; }
+    #done .big { font-size: 1.35em; line-height: 1.7; margin: 0 0 20px; }
+    #debugLog { position: fixed; bottom: 0; left: 0; right: 0; max-height: 26vh; overflow: auto; margin: 0; padding: 8px; background: #111827ee; color: #a7f3d0; font-size: 11px; white-space: pre-wrap; z-index: 9; }
+  </style>
+</head>
+<body>
+
+  <!-- 0) หน้าแรกห้องสมุด: ค้นหา + กล่องหมวด 3 กล่อง + กล่องเล็กของแต่ละเรื่อง -->
+  <section class="screen active" id="index">
+    <h1>มรดกสมาธิ</h1>
+    <p class="sub" id="indexSub"></p>
+    <blockquote id="quote" hidden></blockquote>
+    <div id="heroActs"></div>
+    <div id="recordTop"></div>
+    <input id="search" hidden type="search" placeholder="ค้นหาเรื่อง…" autocomplete="off" aria-label="ค้นหาเรื่อง">
+    <div id="cats"></div>
+    <p class="empty" id="noResult" hidden>ไม่พบเรื่องที่ค้นหา</p>
+    <a class="back-link" href="./">← กลับไปหน้าจับเวลา</a>
+  </section>
+
+  <!-- 1) คิวของวัน -->
+  <section class="screen" id="home">
+    <h1 id="courseTitle">มรดกสมาธิ</h1>
+    <p class="sub" id="courseSub">พิธีกร AI นำหัวข้อของวัน แล้วต่อด้วยวิทิสาสมาธิ กดเริ่มเมื่อพร้อม หยุดและกลับมาฟังต่อได้</p>
+    <div id="homeBody"></div>
+    <a class="back-link" href="moradok">← มรดกสมาธิ</a>
+  </section>
+
+  <!-- 2) เรียนตามคิว -->
+  <section class="screen" id="stage">
+    <div class="top-bar">
+      <button class="pill" id="exitBtn" data-tv-back>← ออก</button>
+      <span id="stepCount"></span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+    <div id="body">
+      <p id="stepTitle"></p>
+      <div id="view"></div>
+      <div class="countdown" id="countdown"></div>
+    </div>
+    <div id="mc"><span class="who" id="mcWho">พิธีกร AI</span><span id="mcText"></span></div>
+    <div id="pausedNote"></div>
+    <div class="controls">
+      <button class="btn btn-ghost" id="prevBtn">← ย้อน</button>
+      <button class="btn btn-main" id="pauseBtn" data-tv-primary data-tv-playpause data-tv-ok>หยุดชั่วคราว</button>
+      <button class="btn btn-ghost" id="nextBtn">ข้าม →</button>
+    </div>
+  </section>
+
+  <!-- 3) จบ -->
+  <section class="screen" id="done">
+    <div>
+      <p class="label">อนุโมทนาบุญ</p>
+      <p class="big" id="doneText">จบรายการของวันนี้แล้ว</p>
+      <div id="doneLink"></div>
+      <div id="doneShare"></div>
+      <div><button class="btn btn-ghost" id="doneBack" data-tv-back>กลับไปหน้าคิวของวัน</button></div>
+    </div>
+  </section>
+
+  <script src="js/profiles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script>
+  'use strict';
+  // ต้นแบบ "มรดกสมาธิ" (/moradok) — คัดลอกจาก library.html 19 ธ.ค. 2569 ต่างกันที่: โฟลเดอร์ moradok/, วรรคทองและปุ่มบนหน้าแรก,
+  // กล่องของวันนี้มีกรอบทอง, รายการที่มี url เป็นลิงก์ออก (โครงการอื่น) แก้บั๊กของตัวเล่นต้องดู vituntasa.html และ library.html ด้วย
+  // (คำอธิบายเดิมของ library.html) ต้นแบบ "ห้องสมุดธรรม" (repo samathi-library): พิธีกร AI นำเข้าเนื้อหาจาก samathi101.com/articles แล้วต่อด้วยการปฏิบัติ
+  // ตัวเล่นคัดลอกจาก vituntasa.html (ผู้ประสานงานให้แยกหน้า ไม่แตะ /vituntasa 18 ธ.ค. 2569) อ่านคิว samathi-class/1 หนึ่งวันต่อหนึ่งรายการ
+  // แล้วเดินคิวของวันทีละขั้น — พิธีกรพูดนำ (intro) → เนื้อหาของขั้น → ไปขั้นถัดไปเอง ผู้เรียนหยุดและกลับมาต่อได้
+  // เดินจงกรม/นั่งสมาธิใช้ js/engine.js js/audio.js js/profiles.js ตัวเดียวกับหน้าจับเวลา ไม่ได้แก้สามไฟล์นั้น
+  //
+  // เสียงพิธีกร: ถ้าขั้นมี intro_audio เล่นไฟล์นั้นผ่าน audio bank; ถ้าไม่มี ใช้เสียงอ่านของเครื่อง (speechSynthesis ภาษาไทย)
+  // เป็นเสียงชั่วคราว; ถ้าเครื่องไม่มีเสียงไทย แสดงเป็นข้อความอย่างเดียว
+  //
+  // iOS: ปุ่ม "เริ่มเรียน" คือ gesture เดียวของทั้งคิว — เล่น silence ผ่าน bank แบบ synchronous ในจังหวะกด
+  // เพื่อให้สิทธิ์ <audio> ตัวเดียวไว้ล่วงหน้า (ระฆังของ engine ในขั้นปฏิบัติไม่มี gesture รองรับ) ห้ามมี await ก่อนบรรทัดนั้น
+  const CONFIG = window.SAMATHI_PROFILES;
+  const PHASE = SamathiEngine.PHASE;
+  const $ = (id) => document.getElementById(id);
+  const QS = new URLSearchParams(location.search);
+  const FAST = QS.get('fast') === '1';           // โหมดดูเร็ว: ย่อเวลาทุกขั้นให้ทีมดูลำดับทั้งคิวได้ในไม่กี่นาที
+  const CARD_SEC = 3, PLACEHOLDER_SEC = 6;      // การ์ดที่ไม่มีเสียงพิธีกร
+  const AFTER_VOICE_SEC = 1.5;                   // การ์ดที่พิธีกรพูดแล้วและไม่ได้กำหนด seconds: เว้นเท่านี้แล้วไปต่อ
+  const READ_SEC = 8;                            // เสียงพิธีกรเล่นไม่ได้: เหลือเวลาให้อ่านการ์ดแทน
+  const TH_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+  const KIND_LABEL = { lesson: 'บทเรียน', extra: 'เรียนเสริม', activity: 'กิจกรรม', exam: 'สอบ', off: 'วันหยุด' };
+
+  // ---------- debug (?debug=1) เหมือนหน้าหลัก
+  let debugLog = null;
+  if (QS.get('debug') === '1') { debugLog = document.createElement('pre'); debugLog.id = 'debugLog'; document.body.appendChild(debugLog); }
+  const t0 = Date.now();
+  function debug(text) {
+    console.log('[moradok]', text);
+    if (debugLog) { debugLog.textContent += `${((Date.now() - t0) / 1000).toFixed(1)}s ${text}\n`; debugLog.scrollTop = 1e9; }
+  }
+
+  // ---------- wake lock (ย่อจาก index.html)
+  let wakeLock = null, wakeWanted = false;
+  const noSleep = new NoSleep();
+  function enableWakeLock() {
+    wakeWanted = true;
+    if ('wakeLock' in navigator && !(wakeLock && !wakeLock.released)) {
+      navigator.wakeLock.request('screen').then((lock) => {
+        if (!wakeWanted) { lock.release().catch(() => {}); return; }
+        wakeLock = lock;
+      }).catch((e) => debug('wakeLock failed: ' + e));
+    }
+    try { noSleep.enable(); } catch (e) { /* ต้องอยู่ใน gesture ครั้งแรก */ }
+  }
+  function disableWakeLock() {
+    wakeWanted = false;
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    noSleep.disable();
+  }
+
+  // ---------- audio bank + engine
+  const sounds = Object.assign({}, CONFIG.sounds, { silence: './silence.mp3' });
+  const bank = SamathiAudio.createAudioBank(sounds, { log: debug });
+  const audioEl = () => document.getElementById('sound-main');
+  let onPracticeDone = null;
+  const engine = SamathiEngine.createEngine({
+    audio: bank,
+    // จอติดตลอดทั้งคิว ไม่ปล่อยเมื่อขั้นปฏิบัติจบ — หน้านี้คุม wake lock เอง
+    wakeLock: { enable: enableWakeLock, disable: function () {} },
+    messages: CONFIG.messages,
+    sleepAlertEverySec: CONFIG.sleepAlertEverySec,
+    onChange: renderPractice,
+    onStatus: (text, warn) => { const s = $('practiceStatus'); if (s) { s.textContent = text || ''; s.classList.toggle('warn', !!warn); } },
+    onFinish: () => {}
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (wakeWanted) enableWakeLock();
+    engine.sync();
+  });
+
+  // ---------- ข้อมูลห้องเรียน
+  // ?set=<ชุด> เลือกชุดใน moradok/<ชุด>/class.json (ตอนนี้มี luangpor = ธรรมะหลวงพ่อ)
+  const SET = /^[a-z0-9-]+$/.test(QS.get('set') || '') ? QS.get('set') : 'daily';
+  let klass = null, day = null, steps = [], dataDir = `moradok/${SET}/`;
+
+  async function loadClass() {
+    for (const url of [dataDir + 'class.json']) {
+      try {
+        const r = await fetch(url, { cache: 'no-store' });
+        if (r.ok) { const d = await r.json(); if (d && d.format === 'samathi-class/1') { debug('loaded ' + url); return d; } }
+      } catch (e) { debug('load ' + url + ' failed'); }
+    }
+    return null;
+  }
+
+  function todayIso() {
+    const d = new Date(), p = (n) => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  }
+  function thaiDate(iso) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return `${d} ${TH_MONTHS[m - 1]} ${y + 543}`;
+  }
+  // รหัสคงที่ของเรื่อง (ลิงก์ไม่เปลี่ยนแม้จัดลำดับใหม่): รหัสคลิป YouTube หรือชื่อไฟล์เสียงอ่าน เช่น faq-0603
+  // วันที่ในคิวเป็นลำดับสมมุติ อาจเปลี่ยนเมื่อเพิ่มเรื่อง ?date= ยังใช้ได้เพื่อไม่ให้ลิงก์เก่าเสีย
+  function dayId(d) {
+    for (const s of d.steps || []) {
+      if (s.type === 'video' && s.youtube) return s.youtube;
+      if (s.type === 'audio' && s.src) return s.src.replace(/^.*\//, '').replace(/\.[a-z0-9]+$/i, '');
+    }
+    return d.date;
+  }
+  function pickDay(k) {
+    const days = k.days || [];
+    const id = QS.get('id');
+    if (id) { const d = days.find((x) => x.steps && dayId(x) === id); if (d) return d; }
+    const want = QS.get('date') || todayIso();
+    return days.find((d) => d.date === want) || days.find((d) => d.steps) || null;
+  }
+  const dayUrl = (setId, d) => `moradok?set=${setId}&id=${encodeURIComponent(dayId(d))}`;
+  function flatten(k, d) {
+    const out = [];
+    (d.steps || []).forEach((s) => { if (s.use) (k.shared_steps[s.use] || []).forEach((x) => out.push(x)); else out.push(s); });
+    return out;
+  }
+  function profileOf(id) { return CONFIG.profiles.find((p) => p.id === id); }
+  function stepTitle(s) {
+    if (s.title) return s.title;
+    if (s.type === 'practice') { const p = profileOf(s.profile); return `${p ? p.label : s.profile} ${s.minutes} นาที`; }
+    if (s.type === 'link') return s.label;
+    if (s.type === 'card' && s.text) return s.text[0];
+    return { card: 'ประกาศ', video: 'คลิป', audio: 'เสียงบรรยาย' }[s.type] || s.type;
+  }
+  function stepMinutes(s) {
+    if (s.type === 'card') return (s.seconds || CARD_SEC) / 60;
+    return s.minutes || 0;
+  }
+  const fmtMin = (m) => (m >= 1 ? `${Math.round(m)} นาที` : '');
+  const isPlaceholderId = (id) => !id || /^X+$/.test(id);
+  const isPlaceholderUrl = (u) => !u || /^https:\/\/([a-z0-9-]+\.)*example\.(org|com)\//.test(u) || /^https:\/\/forms\.example\//.test(u);
+
+  // ---------- จำตำแหน่งที่เรียนค้าง (ในเครื่องผู้เรียน)
+  const posKey = () => `samathi-moradok-pos:${klass.id}:${dayId(day)}`;
+  const getPos = () => { const n = parseInt(localStorage.getItem(posKey()), 10); return n > 0 && n < steps.length ? n : 0; };
+  const setPos = (n) => { try { localStorage.setItem(posKey(), String(n)); } catch (e) { /* ignore */ } };
+
+  // ---------- หน้าจอ
+  function show(id) { document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id)); }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function renderHome() {
+    const box = $('homeBody'); box.innerHTML = '';
+    if (!klass || !day) { box.appendChild(el('div', 'empty', 'ยังไม่มีคิวของวันนี้')); return; }
+    $('courseTitle').textContent = klass.title;
+    document.title = klass.title + ' (ต้นแบบ)';
+    // home_links: ปุ่มนอกคิวรายวัน เช่น "ระเบียบปฏิบัติ (ดูก่อนเรียนครั้งแรก)" — youtube เล่นในหน้า, url เปิดลิงก์
+    (klass.home_links || []).forEach((h) => {
+      const label = h.label + (h.minutes ? ` · ${fmtMin(h.minutes)}` : '');
+      if (h.youtube) {
+        const b = el('button', 'btn btn-ghost homeLink', '▶ ' + label);
+        b.addEventListener('click', () => playHomeClip(h));
+        box.appendChild(b);
+      } else if (h.url) {
+        box.appendChild(linkButton({ label, url: h.url }, 'btn btn-ghost homeLink'));
+      }
+    });
+
+    const card = el('div', 'day');
+    card.appendChild(el('div', 'code', [klass.title.replace(/^มรดกสมาธิ · /, ''), day.note].filter(Boolean).join(' · ')));
+    card.appendChild(el('div', 'title', [day.topic ? `หัวข้อ ${day.topic}` : '', day.title].filter(Boolean).join(' ')));
+    const w = klass.window || {};
+    const total = steps.reduce((a, s) => a + stepMinutes(s), 0);
+    const meta = el('div', 'meta');
+    meta.textContent = `${steps.length} ขั้น รวมราว ${Math.round(total)} นาที` + (w.open && w.open !== '00:00' ? ` · เปิด ${w.open}–${w.close} น.${w.close_next_day ? ' วันถัดไป' : ''}` : '');
+    card.appendChild(meta);
+    const tags = el('div');
+    tags.appendChild(el('span', 'tag', 'ต้นแบบ · รอสถาบันอนุญาตก่อนเผยแพร่' + (FAST ? ' · โหมดดูเร็ว' : '')));
+    card.appendChild(tags);
+    box.appendChild(card);
+
+    const pos = getPos();
+    const acts = el('div');
+    const start = el('button', 'btn btn-main', pos ? `ฟังต่อจากขั้นที่ ${pos + 1}` : 'เริ่ม');
+    start.addEventListener('click', () => begin(pos));
+    acts.appendChild(shareBox()); // แชร์อยู่ก่อนปุ่มเริ่ม (ผู้ประสานงานขอ 18 ธ.ค. 2569)
+    acts.appendChild(start);
+    if (pos) { const again = el('button', 'btn btn-ghost', 'เริ่มใหม่ตั้งแต่ต้น'); again.addEventListener('click', () => begin(0)); acts.appendChild(again); }
+    box.appendChild(acts);
+
+    const ul = el('ol', 'queue');
+    steps.forEach((s, i) => {
+      const li = el('li', i < pos ? 'done' : '');
+      li.appendChild(el('span', 'n', String(i + 1)));
+      li.appendChild(el('span', 't', stepTitle(s)));
+      li.appendChild(el('span', 'd', fmtMin(stepMinutes(s))));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-ghost'));
+
+    // คิวที่มีหลายวัน (เช่นห้องสมุดธรรม): รายการวันอื่นให้เลือกดู
+    // ชุดใหญ่ (เช่นธรรมะต่างแดน 261 ตอน) แสดงเฉพาะตอนใกล้เคียง 3 ก่อน 3 หลัง
+    const all = (klass.days || []).filter((d) => d.steps), at = all.indexOf(day);
+    const others = (all.length > 8 ? all.slice(Math.max(0, at - 3), at + 4) : all).filter((d) => d !== day);
+    if (others.length) {
+      box.appendChild(el('p', 'meta', all.length > 8 ? 'ตอนใกล้เคียง' : 'รายการอื่น'));
+      const list = el('ol', 'queue');
+      others.forEach((d) => {
+        const li = el('li'); const a = el('a', 't', d.title || thaiDate(d.date));
+        const q = new URLSearchParams(location.search); q.delete('date'); q.set('id', dayId(d)); a.href = '?' + q.toString();
+        a.style.color = 'inherit';
+        li.appendChild(el('span', 'n', '')); li.appendChild(a); list.appendChild(li);
+      });
+      box.appendChild(list);
+    }
+    if (!FAST) { const a = el('a', 'back-link', 'ดูลำดับทั้งคิวแบบเร็ว (สำหรับทีม) →'); const fq = new URLSearchParams(location.search); fq.set('fast', '1'); a.href = '?' + fq.toString(); a.style.display = 'block'; box.appendChild(a); }
+  }
+
+  // เล่นคลิปของ home_links บนจอเรียน (ไม่อยู่ในคิว ไม่จำตำแหน่ง) จบแล้วกลับหน้าแรกของห้องเรียน
+  let homeClip = false;
+  function playHomeClip(h) {
+    cancelCurrent();
+    homeClip = true;
+    show('stage');
+    $('stepCount').textContent = 'ก่อนเรียน';
+    $('barFill').style.width = '0%';
+    $('stepTitle').textContent = h.label;
+    $('countdown').textContent = '';
+    $('prevBtn').style.visibility = 'hidden'; $('nextBtn').style.visibility = 'hidden';
+    paused = false; setControls();
+    const my = token;
+    current = playYouTube({ type: 'video', youtube: h.youtube, title: h.label, minutes: h.minutes });
+    current.promise.then((why) => {
+      if (my !== token || why === 'cancelled') return;
+      cancelCurrent(); renderHome(); show('home');
+    });
+  }
+
+  // แบบบันทึกกิจกรรม: ลิงก์จริงอยู่ที่ moradok/index.json record_link ที่เดียว ใช้แทนลิงก์ตัวอย่างในไฟล์คิว
+  // ใส่ {title} {date} {set} ในลิงก์ได้ (ลิงก์กรอกล่วงหน้าของ Google Form) จะแทนด้วยเรื่องที่กำลังฟัง
+  let RECORD = null;
+  function resolveLink(link) {
+    let url = link.url;
+    if (isPlaceholderUrl(url) && RECORD && !isPlaceholderUrl(RECORD.url)) url = RECORD.url;
+    const v = { title: (day && day.title) || '', date: (day && day.date) || '', set: SET };
+    url = url.replace(/\{(title|date|set)\}/g, (m, k) => encodeURIComponent(v[k]));
+    return { ...link, url };
+  }
+  function linkButton(link, cls) {
+    link = resolveLink(link);
+    const wrap = el('div');
+    if (isPlaceholderUrl(link.url)) {
+      const b = el('button', cls, link.label); b.disabled = true;
+      wrap.appendChild(b);
+      wrap.appendChild(el('div', 'countdown', 'ต้นแบบ: ยังไม่ใส่ลิงก์แบบบันทึกจริง'));
+    } else {
+      const a = el('a', cls, link.label + ' ↗'); a.href = link.url; a.target = '_blank'; a.rel = 'noopener';
+      a.style.display = 'inline-block'; a.style.textDecoration = 'none';
+      wrap.appendChild(a);
+    }
+    return wrap;
+  }
+
+  // ---------- ตัวจับเวลาที่หยุดและไปต่อได้
+  function pausableTimer(ms, onTick) {
+    let left = ms, startedAt = 0, id = null, tickId = null, resolve;
+    const promise = new Promise((r) => { resolve = r; });
+    const tick = () => { if (onTick) onTick(Math.max(0, left - (startedAt ? Date.now() - startedAt : 0))); };
+    const run = () => {
+      startedAt = Date.now();
+      id = setTimeout(() => { stop(); left = 0; tick(); resolve('ended'); }, left);
+      tickId = setInterval(tick, 250); tick();
+    };
+    const stop = () => { clearTimeout(id); clearInterval(tickId); id = tickId = null; };
+    run();
+    return {
+      promise,
+      pause() { if (id == null) return; left -= Date.now() - startedAt; startedAt = 0; stop(); },
+      resume() { if (id == null && left > 0) run(); },
+      cancel() { stop(); resolve('cancelled'); }
+    };
+  }
+
+  // ---------- พิธีกร
+  // intro_voice บอกว่าบทนี้เป็นของเสียงไหน (มณฑปเปิดและปิด สาลีพาช่วงกลาง) ไฟล์เสียงจริงอยู่ใน intro_audio
+  // เสียงอ่านชั่วคราวของเครื่องมีเสียงเดียว จึงปรับระดับเสียงสูงต่ำให้พอแยกสองเสียงออก
+  const VOICE_LABEL = { monthop: 'เสียงมณฑป', salee: 'เสียงสาลี' };
+  const VOICE_PITCH = { monthop: 0.75, salee: 1.15 };
+  function thaiVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    return speechSynthesis.getVoices().find((v) => /^th(-|_|$)/i.test(v.lang)) || null;
+  }
+  if ('speechSynthesis' in window) speechSynthesis.getVoices(); // กระตุ้นให้โหลดรายการเสียง
+
+  // คืน { promise, pause, resume, cancel } — pause ของเสียงพูด = หยุดแล้วพูดประโยคนี้ใหม่ตอนไปต่อ
+  function mcSpeak(step, index) {
+    const text = step.intro;
+    const vname = VOICE_LABEL[step.intro_voice] || '';
+    $('mcWho').innerHTML = 'พิธีกร AI' + (vname ? `<small>${vname}</small>` : '');
+    $('mcText').textContent = text; $('mc').classList.add('on');
+    const readMs = Math.max(3000, text.length * 90);
+    if (step.intro_audio) {
+      const key = 'mc:' + index; sounds[key] = preloaded[step.intro_audio] || dataDir + step.intro_audio;
+      let cancelled = false, resolve;
+      const promise = new Promise((r) => { resolve = r; });
+      const play = () => bank.play(key).then((reason) => { if (!cancelled && reason !== 'cancelled') resolve(reason); });
+      play();
+      return { promise, pause() { bank.stopAll(); }, resume() { play(); }, cancel() { cancelled = true; bank.stopAll(); resolve('cancelled'); } };
+    }
+    const voice = thaiVoice();
+    if (!voice) { debug('mc: ไม่มีเสียงไทยในเครื่อง แสดงข้อความแทน'); return pausableTimer(FAST ? 1500 : readMs); }
+    let done = false, resolve, guard = null;
+    const promise = new Promise((r) => { resolve = r; });
+    const finish = (why) => { if (done) return; done = true; clearTimeout(guard); resolve(why); };
+    const say = () => {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice; u.lang = voice.lang; u.rate = 0.95; u.pitch = VOICE_PITCH[step.intro_voice] || 1;
+      u.onend = () => finish('ended');
+      u.onerror = (e) => { debug('mc speech error: ' + e.error); if (e.error !== 'canceled' && e.error !== 'interrupted') finish('error'); };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+      clearTimeout(guard); guard = setTimeout(() => finish('timeout'), text.length * 250 + 6000); // บางเครื่องไม่ยิง onend
+    };
+    say();
+    return {
+      promise,
+      pause() { clearTimeout(guard); speechSynthesis.cancel(); },
+      resume() { if (!done) say(); },
+      cancel() { done = true; clearTimeout(guard); speechSynthesis.cancel(); resolve('cancelled'); }
+    };
+  }
+
+  // ---------- โหลดล่วงหน้า: เสียงพิธีกรของขั้นถัดไป และสคริปต์ตัวเล่น YouTube จะได้ไม่เงียบรอเน็ต
+  // โหลดไม่ทันหรือไม่สำเร็จ = เล่นจาก URL ตามปกติ
+  const preloaded = {}, preloading = {};
+  function preloadStep(i) {
+    const s = steps[i]; if (!s) return;
+    const f = s.intro_audio;
+    if (f && !preloading[f]) {
+      preloading[f] = true;
+      fetch(dataDir + f).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('http ' + r.status))))
+        .then((b) => { preloaded[f] = URL.createObjectURL(b); })
+        .catch((e) => { preloading[f] = false; debug('preload: ' + e); });
+    }
+    if (steps.slice(i).some((x) => x.type === 'video' && !isPlaceholderId(x.youtube))) loadYtApi().catch(() => {});
+  }
+
+  // ---------- ตัวเดินคิว
+  let idx = 0, token = 0, paused = false, current = null; // current = งานที่กำลังทำ (มี pause/resume/cancel)
+  let tapResolve = null;
+
+  function begin(from) {
+    bank.play('silence');   // ห้ามย้ายไปหลัง await ใด ๆ — ให้สิทธิ์ <audio> ตัวเดียวสำหรับทั้งคิว
+    enableWakeLock();
+    paused = false;
+    show('stage');
+    runStep(from, true);
+  }
+
+  function setControls() {
+    $('pauseBtn').textContent = paused ? 'ไปต่อ' : (tapResolve ? 'ไปต่อ →' : 'หยุดชั่วคราว');
+    $('pauseBtn').classList.toggle('waitTap', !paused && !!tapResolve); // รอให้กด: ปุ่มล่างตัวเดิมเปลี่ยนเป็นสีเด่น
+    $('pausedNote').textContent = paused ? 'หยุดชั่วคราวอยู่ กด "ไปต่อ" เมื่อพร้อม' : '';
+    $('prevBtn').disabled = idx === 0;
+  }
+
+  function cancelCurrent(keepAudio) {
+    token++;
+    if (current) { current.cancel(); current = null; }
+    if (tapResolve) { tapResolve = null; }
+    engine.reset(); onPracticeDone = null;
+    destroyYt();
+    const a = audioEl(); if (a) { a.onended = null; a.ontimeupdate = null; }
+    if (!keepAudio) bank.stopAll(); // ตอนกด "เริ่มเรียน" ปล่อย silence เล่นจนจบ เพื่อให้ iOS ให้สิทธิ์ <audio> ครบ
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    $('mc').classList.remove('on');
+    homeClip = false;
+    $('prevBtn').style.visibility = ''; $('nextBtn').style.visibility = '';
+  }
+
+  async function runStep(i, keepAudio) {
+    cancelCurrent(keepAudio);
+    const my = token;
+    idx = i;
+    if (i >= steps.length) { finishDay(); return; }
+    setPos(i);
+    const s = steps[i];
+    $('stepCount').textContent = `ขั้นที่ ${i + 1} จาก ${steps.length}`;
+    $('barFill').style.width = `${(i / steps.length) * 100}%`;
+    $('stepTitle').textContent = stepTitle(s);
+    $('countdown').textContent = '';
+    renderStepView(s);
+    setControls();
+    debug(`step ${i + 1}: ${s.type} ${stepTitle(s)}`);
+    preloadStep(i + 1);
+
+    let spoke = null;
+    if (s.intro) {
+      current = mcSpeak(s, i);
+      if (paused) current.pause();
+      spoke = await current.promise;
+      if (my !== token) return;
+      current = null;
+      if (s.type !== 'card' && s.type !== 'link') $('mc').classList.remove('on');
+    }
+
+    current = startBody(s, i, spoke);
+    if (paused) current.pause();
+    await current.promise;
+    if (my !== token) return;
+    current = null;
+
+    if (s.advance === 'tap' || s.type === 'link') {
+      $('countdown').textContent = 'พร้อมแล้วกดปุ่ม ไปต่อ ด้านล่าง';
+      await new Promise((r) => { tapResolve = r; setControls(); });
+      if (my !== token) return;
+      tapResolve = null;
+    }
+    runStep(i + 1);
+  }
+
+  function renderStepView(s) {
+    const v = $('view'); v.innerHTML = '';
+    if (s.type === 'card') {
+      const c = el('div', 'cardText');
+      if (s.image) { const im = document.createElement('img'); im.src = dataDir + s.image; im.alt = stepTitle(s); c.appendChild(im); }
+      (s.text || []).forEach((line) => c.appendChild(el('div', '', line)));
+      v.appendChild(c);
+    } else if (s.type === 'practice') {
+      v.innerHTML = '<div class="ring"><svg viewBox="0 0 320 320"><circle class="bg" cx="160" cy="160" r="140"/><circle class="fg" id="ringFg" cx="160" cy="160" r="140"/></svg><div class="time" id="timeText"></div></div><p class="status" id="practiceStatus"></p>';
+      $('ringFg').style.strokeDasharray = CIRC;
+    } else if (s.type === 'link') {
+      v.appendChild(linkButton(s, 'btn btn-main'));
+    }
+  }
+
+  function placeholder(s, what) {
+    const v = $('view'); v.innerHTML = '';
+    const p = el('div', 'placeholder');
+    p.appendChild(el('b', '', stepTitle(s)));
+    p.appendChild(document.createTextNode(`ต้นแบบ: ขั้นนี้คือ${what}` + (s.minutes ? ` ยาวราว ${Math.round(s.minutes)} นาที` : '') + ' ในระบบจริงจะเล่นตรงนี้'));
+    v.appendChild(p);
+    const t = pausableTimer((FAST ? 3 : PLACEHOLDER_SEC) * 1000, (left) => { $('countdown').textContent = `ไปขั้นถัดไปใน ${Math.ceil(left / 1000)} วินาที`; });
+    return t;
+  }
+
+  function startBody(s, i, spoke) {
+    if (s.type === 'card') {
+      if (s.advance === 'tap') return { promise: Promise.resolve('tap'), pause() {}, resume() {}, cancel() {} };
+      // seconds ของการ์ดที่มีเสียง = เวลาหลังพูดจบ ใส่เฉพาะการ์ดที่ให้กล่าวตาม
+      const rest = !spoke ? CARD_SEC : (spoke === 'ended' ? AFTER_VOICE_SEC : READ_SEC);
+      const sec = FAST ? Math.min(3, s.seconds || rest) : (s.seconds || rest);
+      return pausableTimer(sec * 1000, (left) => { $('countdown').textContent = `ไปขั้นถัดไปใน ${Math.ceil(left / 1000)} วินาที`; });
+    }
+    if (s.type === 'link') return { promise: Promise.resolve('tap'), pause() {}, resume() {}, cancel() {} };
+    if (s.type === 'video') return isPlaceholderId(s.youtube) ? placeholder(s, 'คลิป') : playYouTube(s);
+    if (s.type === 'audio') return playAudio(s, i);
+    if (s.type === 'practice') return runPractice(s);
+    return placeholder(s, 'ขั้นที่ต้นแบบยังไม่รองรับ');
+  }
+
+  // ---------- ขั้นปฏิบัติ: engine เดิม
+  const CIRC = 2 * Math.PI * 140;
+  function renderPractice(state) {
+    const tt = $('timeText'); if (!tt) return;
+    const m = Math.floor(state.remainingSec / 60), sec = state.remainingSec % 60;
+    tt.textContent = `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    $('ringFg').style.strokeDashoffset = CIRC * (1 - (state.totalSec ? state.remainingSec / state.totalSec : 1));
+    if (state.phase === PHASE.DONE && onPracticeDone) { const f = onPracticeDone; onPracticeDone = null; f(); }
+  }
+  function runPractice(s) {
+    const profile = profileOf(s.profile);
+    let resolve;
+    const promise = new Promise((r) => { resolve = r; });
+    engine.select(profile, FAST ? 0.2 : s.minutes);
+    if (s.guide === false || FAST) engine.setGuideEnabled(false);
+    engine.setSleepAlert(false);
+    onPracticeDone = () => resolve('ended');
+    engine.start(); // ไม่มี gesture: อาศัยสิทธิ์ที่ได้ตอนกด "เริ่มเรียน"
+    return {
+      promise,
+      pause() { engine.pause(); },
+      resume() { engine.start(); },
+      cancel() { onPracticeDone = null; engine.reset(); resolve('cancelled'); }
+    };
+  }
+
+  // ---------- ขั้นเสียงบรรยาย (mp3 + SRT): เล่นผ่าน <audio> ตัวเดียวของ bank แล้วฟัง ended เอง
+  // (ไม่ใช้ promise ของ bank เพราะ watchdog ของ bank นับตามความยาวคลิป ถ้าผู้เรียนหยุดนานจะถือว่า timeout)
+  function parseSrt(text) {
+    const toSec = (t) => { const m = t.trim().match(/(\d+):(\d+):(\d+)[,.](\d+)/); return m ? (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + (+m[4]) / 1000 : 0; };
+    return text.replace(/\r/g, '').split(/\n\n+/).map((b) => {
+      const lines = b.split('\n'); const ti = lines.findIndex((l) => l.includes('-->'));
+      if (ti < 0) return null;
+      const [a, z] = lines[ti].split('-->');
+      return { from: toSec(a), to: toSec(z), text: lines.slice(ti + 1).join(' ').trim() };
+    }).filter(Boolean);
+  }
+  function playAudio(s, i) {
+    let resolve, inner = null, cancelled = false;
+    const promise = new Promise((r) => { resolve = r; });
+    const fallback = (why) => { debug('audio ไม่พร้อม: ' + why); if (cancelled) return; inner = placeholder(s, 'เสียงบรรยายพร้อมคำบรรยาย'); if (paused) inner.pause(); inner.promise.then(resolve); };
+    const v = $('view'); v.innerHTML = '';
+    const cap = el('div', 'caption', ''); v.appendChild(cap);
+    let cues = [];
+    if (s.srt) fetch(dataDir + s.srt, { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => { cues = parseSrt(t); }).catch(() => {});
+    const key = 'lec:' + i; sounds[key] = dataDir + s.src;
+    const a = audioEl();
+    let started = false;
+    bank.play(key).then((reason) => { if (!started && !cancelled && (reason === 'error' || reason === 'blocked')) fallback(reason); });
+    a.onended = () => { if (!cancelled) resolve('ended'); };
+    a.ontimeupdate = () => {
+      started = started || a.currentTime > 0;
+      const c = cues.find((q) => a.currentTime >= q.from && a.currentTime < q.to);
+      cap.textContent = c ? c.text : '';
+      if (isFinite(a.duration)) $('countdown').textContent = `เหลือ ${Math.ceil((a.duration - a.currentTime) / 60)} นาที`;
+    };
+    return {
+      promise,
+      pause() { if (inner) inner.pause(); else a.pause(); },
+      resume() { if (inner) inner.resume(); else a.play().catch(() => {}); },
+      cancel() { cancelled = true; a.onended = null; a.ontimeupdate = null; if (inner) inner.cancel(); bank.stopAll(); resolve('cancelled'); }
+    };
+  }
+
+  // ---------- ขั้นคลิป YouTube (IFrame Player API) แบบเดียวกับ shorts.html
+  let yt = null, ytPoll = null;
+  let ytApi = null; // promise เดียวใช้ร่วมกันทั้งตอนโหลดล่วงหน้าและตอนเล่น; โหลดพลาดแล้วล้างเพื่อให้ลองใหม่ได้
+  function loadYtApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (!ytApi) ytApi = new Promise((res, rej) => {
+      window.onYouTubeIframeAPIReady = () => res();
+      const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api';
+      sc.onerror = () => { sc.remove(); ytApi = null; rej(new Error('yt api load failed')); };
+      document.head.appendChild(sc);
+    });
+    return ytApi;
+  }
+  function destroyYt() { clearInterval(ytPoll); ytPoll = null; if (yt) { try { yt.destroy(); } catch (e) { /* ignore */ } yt = null; } }
+  function playYouTube(s) {
+    let resolve, cancelled = false, inner = null, wantPause = false;
+    const promise = new Promise((r) => { resolve = r; });
+    const v = $('view'); v.innerHTML = '<div id="ytBox"><div id="ytPlayer"></div></div>';
+    const end = () => { if (cancelled) return; destroyYt(); resolve('ended'); };
+    loadYtApi().then(() => {
+      if (cancelled) return;
+      yt = new YT.Player('ytPlayer', {
+        width: '100%', height: '100%', videoId: s.youtube,
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1, origin: location.origin },
+        events: {
+          onReady: () => { debug('yt ready'); if (wantPause) yt.pauseVideo(); else yt.playVideo(); },
+          onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) end(); },
+          onError: (e) => { debug('yt error ' + e.data); if (!cancelled) { destroyYt(); inner = placeholder(s, 'คลิป (เล่นไม่ได้ในเครื่องนี้)'); if (paused) inner.pause(); inner.promise.then(resolve); } }
+        }
+      });
+      // สำรอง: บางเครื่องไม่ยิง ENDED — เช็กท้ายคลิปทุก 0.5 วินาที
+      ytPoll = setInterval(() => {
+        try { const d = yt.getDuration(), c = yt.getCurrentTime(); if (d > 0 && c >= d - 0.6) end(); } catch (e) { /* ยังไม่พร้อม */ }
+      }, 500);
+    }).catch((e) => { debug(String(e)); if (!cancelled) { inner = placeholder(s, 'คลิป (โหลดตัวเล่นไม่ได้)'); if (paused) inner.pause(); inner.promise.then(resolve); } });
+    return {
+      promise,
+      pause() { wantPause = true; if (inner) inner.pause(); else if (yt && yt.pauseVideo) { try { yt.pauseVideo(); } catch (e) { /* ignore */ } } },
+      resume() { wantPause = false; if (inner) inner.resume(); else if (yt && yt.playVideo) { try { yt.playVideo(); } catch (e) { /* ignore */ } } },
+      cancel() { cancelled = true; if (inner) inner.cancel(); destroyYt(); resolve('cancelled'); }
+    };
+  }
+
+  // ---------- ปุ่มควบคุม
+  $('pauseBtn').addEventListener('click', () => {
+    if (paused) { paused = false; if (current) current.resume(); else if (tapResolve) { const r = tapResolve; tapResolve = null; r(); return; } setControls(); return; }
+    if (tapResolve) { const r = tapResolve; tapResolve = null; r(); return; }
+    paused = true; if (current) current.pause(); setControls();
+  });
+  $('nextBtn').addEventListener('click', () => { paused = false; runStep(idx + 1); });
+  $('prevBtn').addEventListener('click', () => { if (idx > 0) { paused = false; runStep(idx - 1); } });
+  $('exitBtn').addEventListener('click', () => { cancelCurrent(); disableWakeLock(); renderHome(); show('home'); });
+  $('doneBack').addEventListener('click', () => { renderHome(); show('home'); });
+
+  function finishDay() {
+    cancelCurrent(); disableWakeLock();
+    setPos(0);
+    $('barFill').style.width = '100%';
+    $('doneText').textContent = `จบรายการ ${day.title} แล้ว`;
+    $('doneShare').innerHTML = ''; $('doneShare').appendChild(shareBox());
+    const box = $('doneLink'); box.innerHTML = '';
+    if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-main'));
+    show('done');
+  }
+
+  // ---------- แชร์ลิงก์ของเรื่อง (ลิงก์คงที่ ?set=&id=) ไปห้อง LINE หรือที่อื่น
+  function shareUrl() { return new URL(dayUrl(SET, day), location.href.replace(/[?#].*$/, '')).href; }
+  function shareText() { return `${day.title} · ${klass.title}`; }
+  function toast(msg) {
+    let t = $('toast'); if (!t) { t = el('div', 'toast'); t.id = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  async function copyLink() {
+    const url = shareUrl();
+    try { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); return; } catch (e) { /* ใช้วิธีสำรอง */ }
+    const ta = el('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* ignore */ }
+    ta.remove();
+    if (ok) toast('คัดลอกลิงก์แล้ว'); else window.prompt('คัดลอกลิงก์นี้', url);
+  }
+  function shareBox() {
+    const box = el('div', 'share');
+    if (navigator.share) {
+      const b = el('button', 'btn btn-ghost', 'แชร์');
+      b.addEventListener('click', () => navigator.share({ title: shareText(), text: shareText(), url: shareUrl() }).catch(() => {}));
+      box.appendChild(b);
+    }
+    const line = el('a', 'btn btn-ghost line', 'ส่งทาง LINE');
+    line.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareText() + '\n' + shareUrl());
+    line.target = '_blank'; line.rel = 'noopener';
+    box.appendChild(line);
+    const c = el('button', 'btn btn-ghost', 'คัดลอกลิงก์'); c.addEventListener('click', copyLink); box.appendChild(c);
+    return box;
+  }
+
+  // ---------- หน้าแรกห้องสมุด (ไม่มี ?set และ ?date): moradok/index.json + คิวของหมวดที่พร้อม
+  const norm = (t) => (t || '').toLowerCase().replace(/\s+/g, '');
+  async function renderIndex() {
+    let idx = null;
+    try { const r = await fetch('moradok/index.json', { cache: 'no-store' }); if (r.ok) idx = await r.json(); } catch (e) { debug('index failed'); }
+    const cats = $('cats');
+    if (!idx) { cats.appendChild(el('div', 'empty', 'ยังโหลดรายการไม่ได้')); return; }
+    $('indexSub').textContent = idx.subtitle || '';
+    if (idx.quote && idx.quote.lines) {
+      const q = $('quote'); q.hidden = false;
+      idx.quote.lines.forEach((ln) => q.appendChild(el('div', null, ln)));
+      if (idx.quote.by) q.appendChild(el('span', 'by', idx.quote.by));
+    }
+    [['today', 'btn btn-main'], ['about', 'btn btn-ghost']].forEach(([key, cls]) => {
+      const h = idx[key]; if (!h || !h.set) return;
+      const a = el('a', cls, h.label); a.href = `moradok?set=${h.set}`; $('heroActs').appendChild(a);
+    });
+    RECORD = idx.record_link || null;
+    if (RECORD) $('recordTop').appendChild(linkButton(RECORD, 'btn btn-ghost'));
+    // โหลดคิวของแต่ละชุดครั้งเดียว (กล่อง "แนะนำ" หยิบเรื่องจากชุดอื่นด้วย picks)
+    const sets = {};
+    const loadSet = async (id) => {
+      if (!(id in sets)) {
+        try { const r = await fetch(`moradok/${id}/class.json`, { cache: 'no-store' }); sets[id] = r.ok ? await r.json() : null; } catch (e) { sets[id] = null; debug('set ' + id + ' failed'); }
+      }
+      return sets[id];
+    };
+    const toItem = (k, id, d) => {
+      const st = flatten(k, d), vid = st.find((x) => x.type === 'video');
+      const aud = st.find((x) => x.type === 'audio');
+      return { title: d.title, note: d.note, date: d.date, href: dayUrl(id, d), minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes, yt: vid && vid.youtube };
+    };
+    for (const c of idx.categories) {
+      let items = [];
+      if (c.set) {
+        const k = await loadSet(c.set), hide = new Set(c.hide || []);
+        const hidden = (d) => hide.has(d.date) || hide.has(dayId(d));
+        if (k) items = (k.days || []).filter((d) => d.steps && !hidden(d)).map((d) => toItem(k, c.set, d));
+      }
+      for (const pk of c.picks || []) {
+        const k = await loadSet(pk.set), d = k && (k.days || []).find((x) => x.steps && (pk.id ? dayId(x) === pk.id : x.date === pk.date));
+        if (d) items.push({ ...toItem(k, pk.set, d), note: pk.note || d.note });
+      }
+      // เรื่องที่ยังไม่พร้อม (แสดงแค่ชื่อ) ต่อท้าย ข้ามเรื่องที่มีในคิวแล้ว
+      const ready = items.length + (c.items || []).filter((it) => it.url).length;
+      (c.items || []).forEach((it) => { if (!items.some((x) => x.title === it.title)) items.push({ title: it.title, note: it.note, href: it.url, ext: !!it.url }); });
+      const box = el('section', 'cat' + (c.picks ? ' featured' : '')); box.dataset.cat = c.id;
+      const h = el('h2', null, c.title); const cnt = el('span', 'count', ready ? `${ready} เรื่อง` + (items.length > ready ? ` · อีก ${items.length - ready} เรื่องเร็ว ๆ นี้` : '') : `${items.length} เรื่อง · เร็ว ๆ นี้`);
+      h.appendChild(cnt); box.appendChild(h);
+      box.appendChild(el('p', 'desc', c.desc || ''));
+      const grid = el('div', 'tiles');
+      const limit = c.show && items.length > c.show + 2 ? c.show : 0;
+      items.forEach((it, n) => {
+        const t = it.href ? el('a', 'tile') : el('div', 'tile soon');
+        if (limit && n >= limit) t.dataset.more = '1';
+        if (t.tagName === 'A') t.href = it.href;
+        if (it.ext && /^https:/.test(it.href)) { t.target = '_blank'; t.rel = 'noopener'; }
+        if (it.date && it.date === todayIso()) t.classList.add('today');
+        if (c.picks && it.yt) { const im = el('img', 'thumb'); im.src = `https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg`; im.alt = ''; im.loading = 'lazy'; t.appendChild(im); }
+        if (it.note) t.appendChild(el('span', 'tn', it.note));
+        const tt = el('span', 'tt', it.title); t.appendChild(tt);
+        t.appendChild(el('span', 'tm', it.ext ? 'เปิดดู →' : it.href ? ((it.date === todayIso() ? 'วันนี้ · ' : '') + (it.clip ? `▶ คลิป ${Math.round(it.clip)} นาที · รวม ${Math.round(it.minutes)} นาที` : it.read ? `🔊 ฟัง ${Math.max(1, Math.round(it.read))} นาที · รวม ${Math.round(it.minutes)} นาที`   : `${Math.round(it.minutes)} นาที`)) : (c.soon_label || 'รออนุญาตเผยแพร่')));
+        t.dataset.q = norm(it.title + c.title + (it.note || '')); t.dataset.title = it.title;
+        grid.appendChild(t);
+      });
+      box.appendChild(grid);
+      if (limit) {
+        const more = el('button', 'btn btn-ghost more', `ดูทั้งหมด ${items.length} เรื่อง`);
+        more.onclick = () => { box.classList.add('open'); more.remove(); };
+        box.appendChild(more);
+      }
+      cats.appendChild(box);
+    }
+    const esc = (x) => x.replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+    $('search').addEventListener('input', () => {
+      const q = norm($('search').value); let any = false;
+      document.querySelectorAll('.cat').forEach((box) => {
+        let n = 0;
+        box.querySelectorAll('.tile').forEach((t) => {
+          const hit = !q || t.dataset.q.includes(q); t.hidden = !hit; if (hit) n++;
+          const tt = t.querySelector('.tt'); const raw = $('search').value.trim();
+          tt.innerHTML = raw && hit ? esc(t.dataset.title).split(esc(raw)).join(`<mark>${esc(raw)}</mark>`) : esc(t.dataset.title);
+        });
+        box.hidden = n === 0; if (n) any = true; box.classList.toggle('searching', !!q);
+      });
+      $('noResult').hidden = any;
+    });
+  }
+
+  if (!QS.has('set') && !QS.has('date') && !QS.has('id')) {
+    renderIndex();
+  } else {
+    show('home');
+    Promise.all([loadClass(), fetch('moradok/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([k, idx]) => {
+      RECORD = (idx && idx.record_link) || null;
+      klass = k;
+      if (k) { day = pickDay(k); if (day) steps = flatten(k, day); }
+      renderHome();
+    });
+  }
+  </script>
+</body>
+</html>
