@@ -207,7 +207,9 @@
   const $ = (id) => document.getElementById(id);
   const QS = new URLSearchParams(location.search);
   const FAST = QS.get('fast') === '1';           // โหมดดูเร็ว: ย่อเวลาทุกขั้นให้ทีมดูลำดับทั้งคิวได้ในไม่กี่นาที
-  const CARD_SEC = 8, PLACEHOLDER_SEC = 6;
+  const CARD_SEC = 3, PLACEHOLDER_SEC = 6;      // การ์ดที่ไม่มีเสียงพิธีกร
+  const AFTER_VOICE_SEC = 1.5;                   // การ์ดที่พิธีกรพูดแล้วและไม่ได้กำหนด seconds: เว้นเท่านี้แล้วไปต่อ
+  const READ_SEC = 8;                            // เสียงพิธีกรเล่นไม่ได้: เหลือเวลาให้อ่านการ์ดแทน
   const TH_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
   const KIND_LABEL = { lesson: 'บทเรียน', extra: 'เรียนเสริม', activity: 'กิจกรรม', exam: 'สอบ', off: 'วันหยุด' };
 
@@ -482,7 +484,7 @@
     $('mcText').textContent = text; $('mc').classList.add('on');
     const readMs = Math.max(3000, text.length * 90);
     if (step.intro_audio) {
-      const key = 'mc:' + index; sounds[key] = dataDir + step.intro_audio;
+      const key = 'mc:' + index; sounds[key] = preloaded[step.intro_audio] || dataDir + step.intro_audio;
       let cancelled = false, resolve;
       const promise = new Promise((r) => { resolve = r; });
       const play = () => bank.play(key).then((reason) => { if (!cancelled && reason !== 'cancelled') resolve(reason); });
@@ -510,6 +512,21 @@
       resume() { if (!done) say(); },
       cancel() { done = true; clearTimeout(guard); speechSynthesis.cancel(); resolve('cancelled'); }
     };
+  }
+
+  // ---------- โหลดล่วงหน้า: เสียงพิธีกรของขั้นถัดไป และสคริปต์ตัวเล่น YouTube จะได้ไม่เงียบรอเน็ต
+  // โหลดไม่ทันหรือไม่สำเร็จ = เล่นจาก URL ตามปกติ
+  const preloaded = {}, preloading = {};
+  function preloadStep(i) {
+    const s = steps[i]; if (!s) return;
+    const f = s.intro_audio;
+    if (f && !preloading[f]) {
+      preloading[f] = true;
+      fetch(dataDir + f).then((r) => (r.ok ? r.blob() : Promise.reject(new Error('http ' + r.status))))
+        .then((b) => { preloaded[f] = URL.createObjectURL(b); })
+        .catch((e) => { preloading[f] = false; debug('preload: ' + e); });
+    }
+    if (steps.slice(i).some((x) => x.type === 'video' && !isPlaceholderId(x.youtube))) loadYtApi().catch(() => {});
   }
 
   // ---------- ตัวเดินคิว
@@ -559,17 +576,19 @@
     renderStepView(s);
     setControls();
     debug(`step ${i + 1}: ${s.type} ${stepTitle(s)}`);
+    preloadStep(i + 1);
 
+    let spoke = null;
     if (s.intro) {
       current = mcSpeak(s, i);
       if (paused) current.pause();
-      await current.promise;
+      spoke = await current.promise;
       if (my !== token) return;
       current = null;
       if (s.type !== 'card' && s.type !== 'link') $('mc').classList.remove('on');
     }
 
-    current = startBody(s, i);
+    current = startBody(s, i, spoke);
     if (paused) current.pause();
     await current.promise;
     if (my !== token) return;
@@ -609,10 +628,12 @@
     return t;
   }
 
-  function startBody(s, i) {
+  function startBody(s, i, spoke) {
     if (s.type === 'card') {
       if (s.advance === 'tap') return { promise: Promise.resolve('tap'), pause() {}, resume() {}, cancel() {} };
-      const sec = FAST ? Math.min(3, s.seconds || CARD_SEC) : (s.seconds || CARD_SEC);
+      // seconds ของการ์ดที่มีเสียง = เวลาหลังพูดจบ ใส่เฉพาะการ์ดที่ให้กล่าวตาม
+      const rest = !spoke ? CARD_SEC : (spoke === 'ended' ? AFTER_VOICE_SEC : READ_SEC);
+      const sec = FAST ? Math.min(3, s.seconds || rest) : (s.seconds || rest);
       return pausableTimer(sec * 1000, (left) => { $('countdown').textContent = `ไปขั้นถัดไปใน ${Math.ceil(left / 1000)} วินาที`; });
     }
     if (s.type === 'link') return { promise: Promise.resolve('tap'), pause() {}, resume() {}, cancel() {} };
@@ -688,16 +709,16 @@
 
   // ---------- ขั้นคลิป YouTube (IFrame Player API) แบบเดียวกับ shorts.html
   let yt = null, ytPoll = null;
+  let ytApi = null; // promise เดียวใช้ร่วมกันทั้งตอนโหลดล่วงหน้าและตอนเล่น; โหลดพลาดแล้วล้างเพื่อให้ลองใหม่ได้
   function loadYtApi() {
-    return new Promise((res, rej) => {
-      if (window.YT && window.YT.Player) return res();
-      const prev = window.onYouTubeIframeAPIReady;
-      window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
-      if (!document.getElementById('ytApi')) {
-        const sc = document.createElement('script'); sc.id = 'ytApi'; sc.src = 'https://www.youtube.com/iframe_api';
-        sc.onerror = () => rej(new Error('yt api load failed')); document.head.appendChild(sc);
-      }
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (!ytApi) ytApi = new Promise((res, rej) => {
+      window.onYouTubeIframeAPIReady = () => res();
+      const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api';
+      sc.onerror = () => { sc.remove(); ytApi = null; rej(new Error('yt api load failed')); };
+      document.head.appendChild(sc);
     });
+    return ytApi;
   }
   function destroyYt() { clearInterval(ytPoll); ytPoll = null; if (yt) { try { yt.destroy(); } catch (e) { /* ignore */ } yt = null; } }
   function playYouTube(s) {
