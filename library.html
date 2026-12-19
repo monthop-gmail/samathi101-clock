@@ -294,9 +294,16 @@
     }
     return d.date;
   }
+  // เรื่องที่เปลี่ยนไปใช้คลิปอื่น: library/<ชุด>/moved.json {รหัสเดิม: รหัสใหม่} ลิงก์ที่แชร์ไปแล้วจึงยังเปิดเรื่องเดิมได้ (โหลดเฉพาะเมื่อหารหัสไม่พบ)
+  let moved = {};
+  async function loadMoved(k) {
+    const id = QS.get('id');
+    if (!id || !k || (k.days || []).some((x) => x.steps && dayId(x) === id)) return;
+    try { const r = await fetch(dataDir + 'moved.json', { cache: 'no-store' }); if (r.ok) moved = await r.json(); } catch (e) { debug('moved.json failed'); }
+  }
   function pickDay(k) {
     const days = k.days || [];
-    const id = QS.get('id');
+    const id = moved[QS.get('id')] || QS.get('id');
     if (id) { const d = days.find((x) => x.steps && dayId(x) === id); if (d) return d; }
     const want = QS.get('date') || todayIso();
     return days.find((d) => d.date === want) || days.find((d) => d.steps) || null;
@@ -884,7 +891,8 @@
     renderIndex();
   } else {
     show('home');
-    Promise.all([loadClass(), fetch('library/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([k, idx]) => {
+    Promise.all([loadClass(), fetch('library/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(async ([k, idx]) => {
+      await loadMoved(k);
       RECORD = (idx && idx.record_link) || null;
       klass = k;
       if (k) { day = pickDay(k); if (day) steps = flatten(k, day); }
