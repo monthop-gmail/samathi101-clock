@@ -818,6 +818,24 @@
 
   // ---------- หน้าแรกห้องสมุด (ไม่มี ?set และ ?date): moradok/index.json + คิวของหมวดที่พร้อม
   const norm = (t) => (t || '').toLowerCase().replace(/\s+/g, '');
+  // per_box ใน index.json: แบ่งหัวข้อรายวันเป็นกล่องละ N วัน ตามลำดับในคิว เพิ่มวันแล้วกล่องใหม่ขึ้นเอง
+  const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+  function dateRange(a, b) {
+    const [y1, m1, d1] = a.split('-').map(Number), [y2, m2, d2] = b.split('-').map(Number);
+    const end = `${d2} ${TH_MON[m2 - 1]} ${y2 + 543}`;
+    if (a === b) return end;
+    if (y1 !== y2) return `${d1} ${TH_MON[m1 - 1]} ${y1 + 543} – ${end}`;
+    return m1 !== m2 ? `${d1} ${TH_MON[m1 - 1]} – ${end}` : `${d1}–${end}`;
+  }
+  function splitBoxes(c, k) {
+    const dates = ((k && k.days) || []).filter((d) => d.steps).map((d) => d.date), out = [];
+    for (let i = 0; i < dates.length; i += c.per_box) {
+      const part = dates.slice(i, i + c.per_box), n = out.length + 1;
+      out.push({ ...c, id: `${c.id}-${n}`, title: `${c.title} รอบที่ ${n}`, desc: dateRange(part[0], part[part.length - 1]) + (n === 1 && c.desc ? ` · ${c.desc}` : ''), only: new Set(part) });
+    }
+    return out.length ? out : [c];
+  }
+
   async function renderIndex() {
     let idx = null;
     try { const r = await fetch('moradok/index.json', { cache: 'no-store' }); if (r.ok) idx = await r.json(); } catch (e) { debug('index failed'); }
@@ -849,11 +867,13 @@
       const aud = st.find((x) => x.type === 'audio');
       return { title: d.title, note: d.note, date: d.date, href: dayUrl(id, d), minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes, yt: vid && vid.youtube };
     };
-    for (const c of idx.categories) {
+    const boxes = [];
+    for (const c of idx.categories) boxes.push(...(c.per_box && c.set ? splitBoxes(c, await loadSet(c.set)) : [c]));
+    for (const c of boxes) {
       let items = [];
       if (c.set) {
         const k = await loadSet(c.set), hide = new Set(c.hide || []);
-        const hidden = (d) => hide.has(d.date) || hide.has(dayId(d));
+        const hidden = (d) => hide.has(d.date) || hide.has(dayId(d)) || (c.only && !c.only.has(d.date));
         if (k) items = (k.days || []).filter((d) => d.steps && !hidden(d)).map((d) => toItem(k, c.set, d));
       }
       for (const pk of c.picks || []) {
