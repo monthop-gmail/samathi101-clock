@@ -54,6 +54,13 @@
     .doneCount { margin: -4px 0 12px; font-size: 0.92em; }
     .tile.did { border-color: #86efac66; }
     .tile .ck { font-size: 0.78em; }
+    #nextRound { margin-top: 22px; }
+    .roundHead, #pastRounds > summary { margin: 0 0 10px; font-size: 1.05em; font-weight: 600; color: #cbd5e1; }
+    #pastRounds { margin-top: 10px; }
+    #pastRounds summary { cursor: pointer; padding: 10px 0; }
+    .round { border-top: 1px solid var(--line); }
+    .round > summary { color: var(--gold); }
+    .round .tiles { margin: 4px 0 16px; }
     /* หน้าแรกห้องสมุด */
     #index { padding: 24px 18px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
     #index h1 { font-size: 1.5em; margin: 0 0 4px; }
@@ -160,6 +167,8 @@
     <div id="cats"></div>
     <p class="empty" id="noResult" hidden>ไม่พบเรื่องที่ค้นหา</p>
     <a class="back-link" href="./">← กลับไปหน้าจับเวลา</a>
+    <div id="nextRound"></div>
+    <details id="pastRounds" hidden><summary></summary></details>
   </section>
 
   <!-- 1) คิวของวัน -->
@@ -866,9 +875,13 @@
     const dates = ((k && k.days) || []).filter((d) => d.steps).map((d) => d.date), out = [];
     for (let i = 0; i < dates.length; i += c.per_box) {
       const part = dates.slice(i, i + c.per_box), n = out.length + 1;
-      out.push({ ...c, id: `${c.id}-${n}`, title: `${c.title} รอบที่ ${n}`, desc: dateRange(part[0], part[part.length - 1]) + (n === 1 && c.desc ? ` · ${c.desc}` : ''), only: new Set(part) });
+      out.push({ ...c, id: `${c.id}-${n}`, title: `${c.title} รอบที่ ${n}`, range: dateRange(part[0], part[part.length - 1]), desc: dateRange(part[0], part[part.length - 1]) + (n === 1 && c.desc ? ` · ${c.desc}` : ''), only: new Set(part), from: part[0] });
     }
-    return out.length ? out : [c];
+    if (!out.length) return [c];
+    // โครงการยาวทั้งปี (52 รอบ): รอบปัจจุบันอยู่บน รอบถัดไปและรอบที่ผ่านมาอยู่ล่างสุด รอบที่ไกลกว่านั้นยังไม่แสดง
+    const now = Math.max(0, out.filter((b) => b.from <= todayIso()).length - 1);
+    out.forEach((b, n) => { b.slot = n === now ? 'now' : n === now + 1 ? 'next' : n < now ? 'past' : 'later'; });
+    return out.filter((b) => b.slot !== 'later');
   }
 
   async function renderIndex() {
@@ -922,8 +935,9 @@
       const h = el('h2', null, c.title); const cnt = el('span', 'count', ready ? `${ready} เรื่อง` + (items.length > ready ? ` · อีก ${items.length - ready} เรื่องเร็ว ๆ นี้` : '') : `${items.length} เรื่อง · เร็ว ๆ นี้`);
       h.appendChild(cnt); box.appendChild(h);
       box.appendChild(el('p', 'desc', c.desc || ''));
+      let n = 0;
       if (c.only) {
-        const n = items.filter((it) => done.has(it.date)).length;
+        n = items.filter((it) => done.has(it.date)).length;
         if (n) box.appendChild(el('p', 'doneCount', `✓ รอบนี้ปฏิบัติแล้ว ${n} จาก ${items.length} วัน`));
       }
       const grid = el('div', 'tiles');
@@ -948,7 +962,13 @@
         more.onclick = () => { box.classList.add('open'); more.remove(); };
         box.appendChild(more);
       }
-      cats.appendChild(box);
+      if (c.slot === 'next') { $('nextRound').appendChild(el('h3', 'roundHead', 'รอบถัดไป')); $('nextRound').appendChild(box); }
+      else if (c.slot === 'past') { // รอบล่าสุดขึ้นก่อน แตะเพื่อเปิดดูทีละรอบ
+        const past = $('pastRounds'), r = el('details', 'round');
+        r.appendChild(el('summary', null, `รอบที่ ${c.id.split('-').pop()} · ${c.range}${n ? ` · ✓ ${n}/${items.length}` : ''}`)); r.appendChild(grid);
+        past.hidden = false; past.insertBefore(r, past.children[1] || null);
+        past.children[0].textContent = `รอบที่ผ่านมา (${past.children.length - 1} รอบ)`;
+      } else cats.appendChild(box);
     }
     const esc = (x) => x.replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     $('search').addEventListener('input', () => {
