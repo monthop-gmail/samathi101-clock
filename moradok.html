@@ -403,6 +403,9 @@
     const acts = el('div');
     const start = el('button', 'btn btn-main', pos ? `ฟังต่อจากขั้นที่ ${pos + 1}` : 'เริ่ม');
     start.addEventListener('click', () => begin(pos));
+    if (SET !== 'about') { // ทุกวันมีทางไปรู้จักโครงการ สำหรับคนที่เปิดจากลิงก์รายวัน (ผู้ประสานงานขอ 20 ธ.ค. 2569)
+      const ab = el('a', 'btn btn-ghost', 'รู้จักโครงการ มรดกสมาธิ'); ab.href = 'moradok?set=about'; acts.appendChild(ab);
+    }
     acts.appendChild(shareBox()); // แชร์อยู่ก่อนปุ่มเริ่ม (ผู้ประสานงานขอ 18 ธ.ค. 2569)
     acts.appendChild(start);
     if (pos) { const again = el('button', 'btn btn-ghost', 'เริ่มใหม่ตั้งแต่ต้น'); again.addEventListener('click', () => begin(0)); acts.appendChild(again); }
