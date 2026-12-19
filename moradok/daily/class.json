@@ -24,7 +24,8 @@
      "หัวข้อรายวัน"
     ],
     "intro": "สวัสดีครับ ขอต้อนรับสู่โครงการมรดกสมาธิครับ",
-    "intro_voice": "monthop"
+    "intro_voice": "monthop",
+    "intro_audio": "mc/01_monthop.mp3"
    }
   ],
   "voice_note": [
@@ -38,7 +39,7 @@
     ],
     "intro": "คำถามและคำตอบที่จะได้ฟัง เป็นเสียงอ่านตามต้นฉบับ ไม่ใช่เสียงของหลวงพ่อนะครับ",
     "intro_voice": "monthop",
-    "intro_audio": "../../library/faq/mc/02_monthop.mp3"
+    "intro_audio": "mc/08_monthop.mp3"
    }
   ],
   "vitisa": [
@@ -51,7 +52,7 @@
     ],
     "intro": "ขอเชิญทำวิทิสาสมาธิ ห้านาที ต่อเลยค่ะ",
     "intro_voice": "salee",
-    "intro_audio": "../../library/luangpor/mc/03_salee.mp3"
+    "intro_audio": "mc/03_salee.mp3"
    },
    {
     "type": "practice",
@@ -67,7 +68,7 @@
     "url": "https://example.org/form",
     "intro": "ขอเชิญบันทึกกิจกรรมของวันนี้ในแบบบันทึก เมื่อบันทึกแล้ว กดปุ่ม ไปต่อ ค่ะ",
     "intro_voice": "salee",
-    "intro_audio": "../../library/luangpor/mc/04_salee.mp3"
+    "intro_audio": "mc/04_salee.mp3"
    }
   ],
   "closing": [
@@ -78,8 +79,9 @@
      "ขออนุโมทนาบุญ",
      "พบกันใหม่ในหัวข้อของวันพรุ่งนี้"
     ],
-    "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในหัวข้อของวันพรุ่งนี้ ในโครงการมรดกสมาธิครับ",
-    "intro_voice": "monthop"
+    "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ ในโครงการมรดกสมาธิครับ",
+    "intro_voice": "monthop",
+    "intro_audio": "mc/05_monthop.mp3"
    }
   ]
  },
@@ -103,7 +105,7 @@
      ],
      "intro": "วันนี้ขอเชิญฟัง วิทิสาสมาธิ สมาธิอย่างง่าย ความยาวประมาณ หกนาทีครับ",
      "intro_voice": "monthop",
-     "intro_audio": "../../library/luangpor/mc/02_monthop.mp3"
+     "intro_audio": "mc/02_monthop.mp3"
     },
     {
      "type": "video",
@@ -141,7 +143,7 @@
      ],
      "intro": "วันนี้ขอเชิญฟัง ชีวประวัติหลวงพ่อวิริยังค์ สิรินธโร ตอน กำเนิดเด็กชายวิริยังค์ บุญฑีย์กุล ความยาวประมาณ ห้านาทีครับ",
      "intro_voice": "monthop",
-     "intro_audio": "../../library/articles/mc/02_monthop.mp3"
+     "intro_audio": "mc/06_monthop.mp3"
     },
     {
      "type": "audio",
@@ -188,7 +190,7 @@
      ],
      "intro": "วันนี้ขอเชิญฟัง วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ ความยาวประมาณ สี่นาทีครับ",
      "intro_voice": "monthop",
-     "intro_audio": "../../library/luangpor/mc/06_monthop.mp3"
+     "intro_audio": "mc/07_monthop.mp3"
     },
     {
      "type": "video",
@@ -227,7 +229,7 @@
      ],
      "intro": "คำถามวันนี้คือ จิตนิ่ง พุทโธหายจะทำอย่างไรต่อไป ครับ",
      "intro_voice": "monthop",
-     "intro_audio": "../../library/faq/mc/03_monthop.mp3"
+     "intro_audio": "mc/09_monthop.mp3"
     },
     {
      "type": "audio",
@@ -266,7 +268,7 @@
      ],
      "intro": "วันนี้ขอเชิญฟัง วิธีเดินจงกรม โดยหลวงพ่อวิริยังค์ ความยาวประมาณ ห้านาทีครับ",
      "intro_voice": "monthop",
-     "intro_audio": "../../library/luangpor/mc/08_monthop.mp3"
+     "intro_audio": "mc/10_monthop.mp3"
     },
     {
      "type": "video",
@@ -305,7 +307,7 @@
      ],
      "intro": "คำถามวันนี้คือ อะไรคือการพักจิต ครับ",
      "intro_voice": "monthop",
-     "intro_audio": "../../library/faq/mc/08_monthop.mp3"
+     "intro_audio": "mc/11_monthop.mp3"
     },
     {
      "type": "audio",
@@ -344,7 +346,7 @@
      ],
      "intro": "วันนี้ขอเชิญฟัง ชีวประวัติหลวงพ่อวิริยังค์ สิรินธโร ตอน จิตออกจากร่างครั้งที่หนึ่ง ความยาวประมาณ เจ็ดนาทีครับ",
      "intro_voice": "monthop",
-     "intro_audio": "../../library/articles/mc/06_monthop.mp3"
+     "intro_audio": "mc/12_monthop.mp3"
     },
     {
      "type": "audio",
