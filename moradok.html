@@ -206,7 +206,6 @@
       <p class="label">อนุโมทนาบุญ</p>
       <p class="big" id="doneText">จบรายการของวันนี้แล้ว</p>
       <div id="doneLink"></div>
-      <div id="doneShare"></div>
       <div><button class="btn btn-ghost" id="doneBack" data-tv-back>กลับไปหน้าคิวของวัน</button></div>
     </div>
   </section>
@@ -387,7 +386,7 @@
     });
 
     if (SET !== 'about') { // ทุกวันมีทางไปรู้จักโครงการ อยู่เหนือกล่องหัวข้อรายวัน สำหรับคนที่เปิดจากลิงก์รายวัน (ผู้ประสานงานขอ 20 ธ.ค. 2569)
-      const ab = el('a', 'btn btn-ghost', 'รู้จักโครงการ มรดกสมาธิ'); ab.href = 'moradok?set=about'; ab.style.cssText = 'display:block;margin:0 0 12px;text-align:center;text-decoration:none'; box.appendChild(ab);
+      const ab = el('a', 'btn btn-ghost', 'รู้จักโครงการ มรดกสมาธิ'); ab.href = `moradok?set=about&from=${day.date}`; ab.style.cssText = 'display:block;margin:0 0 12px;text-align:center;text-decoration:none'; box.appendChild(ab);
     }
     const card = el('div', 'day');
     card.appendChild(el('div', 'code', [klass.title.replace(/^มรดกสมาธิ · /, ''), day.note].filter(Boolean).join(' · ')));
@@ -800,14 +799,19 @@
   $('nextBtn').addEventListener('click', () => { paused = false; runStep(idx + 1); });
   $('prevBtn').addEventListener('click', () => { if (idx > 0) { paused = false; runStep(idx - 1); } });
   $('exitBtn').addEventListener('click', () => { cancelCurrent(); disableWakeLock(); renderHome(); show('home'); });
-  $('doneBack').addEventListener('click', () => { renderHome(); show('home'); });
+  // หน้ารู้จักโครงการ: จบแล้วกลับไปวันที่กดมา (from) ถ้าเปิดจากหน้าแรกหรือลิงก์ตรง กลับไปหน้าแรกของโครงการ
+  const FROM = /^\d{4}-\d{2}-\d{2}$/.test(QS.get('from') || '') ? QS.get('from') : '';
+  if (SET === 'about' && !FROM) $('doneBack').textContent = 'ไปหน้ามรดกสมาธิ';
+  $('doneBack').addEventListener('click', () => {
+    if (SET === 'about') { location.href = FROM ? `moradok?set=daily&date=${FROM}` : 'moradok'; return; }
+    renderHome(); show('home');
+  });
 
   function finishDay() {
     cancelCurrent(); disableWakeLock();
     setPos(0);
     $('barFill').style.width = '100%';
     $('doneText').textContent = `จบรายการ ${day.title} แล้ว`;
-    $('doneShare').innerHTML = ''; $('doneShare').appendChild(shareBox());
     const box = $('doneLink'); box.innerHTML = '';
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-main'));
     show('done');
