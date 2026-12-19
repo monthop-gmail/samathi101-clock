@@ -386,6 +386,9 @@
       }
     });
 
+    if (SET !== 'about') { // ทุกวันมีทางไปรู้จักโครงการ อยู่เหนือกล่องหัวข้อรายวัน สำหรับคนที่เปิดจากลิงก์รายวัน (ผู้ประสานงานขอ 20 ธ.ค. 2569)
+      const ab = el('a', 'btn btn-ghost', 'รู้จักโครงการ มรดกสมาธิ'); ab.href = 'moradok?set=about'; ab.style.cssText = 'display:block;margin:0 0 12px;text-align:center;text-decoration:none'; box.appendChild(ab);
+    }
     const card = el('div', 'day');
     card.appendChild(el('div', 'code', [klass.title.replace(/^มรดกสมาธิ · /, ''), day.note].filter(Boolean).join(' · ')));
     card.appendChild(el('div', 'title', [day.topic ? `หัวข้อ ${day.topic}` : '', day.title].filter(Boolean).join(' ')));
