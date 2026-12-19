@@ -49,6 +49,11 @@
     #heroActs, #todayAct { display: flex; flex-direction: column; gap: 10px; align-items: center; margin: 14px 0; }
     #heroActs a, #todayAct a { text-decoration: none; display: inline-block; }
     .tile.today { border-color: #c9a44a; box-shadow: 0 0 0 2px rgba(201,164,74,0.35); }
+    #todayAct .todayInfo, #todayAct .todayDone { margin: 0; text-align: center; line-height: 1.6; font-size: 0.95em; color: #cbd5e1; }
+    #todayAct .todayDone, .doneCount, .tile .ck { color: #86efac; }
+    .doneCount { margin: -4px 0 12px; font-size: 0.92em; }
+    .tile.did { border-color: #86efac66; }
+    .tile .ck { font-size: 0.78em; }
     /* หน้าแรกห้องสมุด */
     #index { padding: 24px 18px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
     #index h1 { font-size: 1.5em; margin: 0 0 4px; }
@@ -150,6 +155,7 @@
     <div id="heroActs"></div>
     <div id="recordTop"></div>
     <div id="todayAct"></div>
+    <div id="shareTop"></div>
     <input id="search" hidden type="search" placeholder="ค้นหาเรื่อง…" autocomplete="off" aria-label="ค้นหาเรื่อง">
     <div id="cats"></div>
     <p class="empty" id="noResult" hidden>ไม่พบเรื่องที่ค้นหา</p>
@@ -341,6 +347,14 @@
   const posKey = () => `samathi-moradok-pos:${klass.id}:${dayId(day)}:${day.date}`;
   const getPos = () => { const n = parseInt(localStorage.getItem(posKey()), 10); return n > 0 && n < steps.length ? n : 0; };
   const setPos = (n) => { try { localStorage.setItem(posKey(), String(n)); } catch (e) { /* ignore */ } };
+
+  // ---------- วันที่ปฏิบัติจบแล้ว (จำในเครื่องของแต่ละคน ไม่ส่งออกไปไหน) นับเมื่อนาฬิกาปฏิบัติเดินจนจบ ไม่นับที่กดข้าม
+  const DONE_KEY = 'samathi-moradok-done';
+  function doneDates() { try { const a = JSON.parse(localStorage.getItem(DONE_KEY)); return new Set(Array.isArray(a) ? a : []); } catch (e) { return new Set(); } }
+  function markDone() {
+    if (SET !== 'daily' || FAST || !day) return;
+    try { localStorage.setItem(DONE_KEY, JSON.stringify([...doneDates().add(day.date)].sort())); } catch (e) { /* ignore */ }
+  }
 
   // ---------- หน้าจอ
   function show(id) { document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id)); }
@@ -604,9 +618,10 @@
 
     current = startBody(s, i, spoke);
     if (paused) current.pause();
-    await current.promise;
+    const why = await current.promise;
     if (my !== token) return;
     current = null;
+    if (s.type === 'practice' && why === 'ended') markDone();
 
     if (s.advance === 'tap' || s.type === 'link') {
       $('countdown').textContent = 'พร้อมแล้วกดปุ่ม ไปต่อ ด้านล่าง';
@@ -787,8 +802,9 @@
   }
 
   // ---------- แชร์ลิงก์ของเรื่อง (ลิงก์คงที่ ?set=&id=) ไปห้อง LINE หรือที่อื่น
-  function shareUrl() { return new URL(dayUrl(SET, day), location.href.replace(/[?#].*$/, '')).href; }
-  function shareText() { return `${day.title} · ${klass.title}`; }
+  // หน้าแรกไม่มีเรื่องที่เลือก (day ว่าง) = แชร์ตัวโครงการ
+  function shareUrl() { if (!day) return new URL('moradok', location.href.replace(/[?#].*$/, '')).href; return new URL(dayUrl(SET, day), location.href.replace(/[?#].*$/, '')).href; }
+  function shareText() { if (!day) return 'มรดกสมาธิ · มุ่งสู่วาระครบ ๗ ปี มรณกาล'; return `${day.title} · ${klass.title}`; }
   function toast(msg) {
     let t = $('toast'); if (!t) { t = el('div', 'toast'); t.id = 'toast'; document.body.appendChild(t); }
     t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
@@ -827,6 +843,25 @@
     if (y1 !== y2) return `${d1} ${TH_MON[m1 - 1]} ${y1 + 543} – ${end}`;
     return m1 !== m2 ? `${d1} ${TH_MON[m1 - 1]} – ${end}` : `${d1}–${end}`;
   }
+  // หัวข้อที่ปุ่มหลักควรเปิด: ก่อนเริ่มโครงการ = ยังกดไม่ได้ · มีของวันนี้ = วันนี้ · ไม่มีของวันนี้ = หัวข้อล่าสุด
+  function todayPick(days, today) {
+    const list = days.filter((d) => d.steps); if (!list.length) return null;
+    if (today < list[0].date) return { state: 'before', d: list[0] };
+    const d = list.filter((x) => x.date <= today).pop();
+    return { state: d.date === today ? 'today' : 'latest', d };
+  }
+  function renderToday(h, k) {
+    const p = todayPick((k && k.days) || [], todayIso()), box = $('todayAct'); if (!p) return;
+    const st = flatten(k, p.d), media = st.find((x) => x.type === 'video' || x.type === 'audio');
+    const mins = media && media.minutes ? ` · ${media.type === 'video' ? 'คลิป' : 'ฟัง'} ${Math.max(1, Math.round(media.minutes))} นาที แล้วต่อด้วยวิทิสาสมาธิ` : '';
+    if (p.state === 'before') {
+      const b = el('button', 'btn btn-main', `เริ่ม ${thaiDate(p.d.date)}`); b.disabled = true; box.appendChild(b);
+    } else {
+      const a = el('a', 'btn btn-main', p.state === 'today' ? h.label : 'เปิดหัวข้อล่าสุด'); a.href = dayUrl(h.set, p.d); box.appendChild(a);
+    }
+    box.appendChild(el('p', 'todayInfo', (p.state === 'before' ? 'หัวข้อแรก: ' : '') + p.d.title + mins));
+    if (doneDates().has(p.d.date)) box.appendChild(el('p', 'todayDone', '✓ ปฏิบัติหัวข้อนี้แล้ว อนุโมทนาบุญ'));
+  }
   function splitBoxes(c, k) {
     const dates = ((k && k.days) || []).filter((d) => d.steps).map((d) => d.date), out = [];
     for (let i = 0; i < dates.length; i += c.per_box) {
@@ -848,10 +883,7 @@
       if (idx.quote.by) q.appendChild(el('span', 'by', idx.quote.by));
     }
     // ลำดับบนหน้าแรก (ผู้ประสานงานขอ 19 ธ.ค. 2569): รู้จักโครงการ → บันทึกกิจกรรม → เริ่มหัวข้อของวันนี้
-    [['about', 'btn btn-ghost', 'heroActs'], ['today', 'btn btn-main', 'todayAct']].forEach(([key, cls, where]) => {
-      const h = idx[key]; if (!h || !h.set) return;
-      const a = el('a', cls, h.label); a.href = `moradok?set=${h.set}`; $(where).appendChild(a);
-    });
+    if (idx.about && idx.about.set) { const a = el('a', 'btn btn-ghost', idx.about.label); a.href = `moradok?set=${idx.about.set}`; $('heroActs').appendChild(a); }
     RECORD = idx.record_link || null;
     if (RECORD) $('recordTop').appendChild(linkButton(RECORD, 'btn btn-ghost'));
     // โหลดคิวของแต่ละชุดครั้งเดียว (กล่อง "แนะนำ" หยิบเรื่องจากชุดอื่นด้วย picks)
@@ -867,6 +899,9 @@
       const aud = st.find((x) => x.type === 'audio');
       return { title: d.title, note: d.note, date: d.date, href: dayUrl(id, d), minutes: st.reduce((a, x) => a + stepMinutes(x), 0), clip: vid && vid.minutes, read: aud && aud.minutes, yt: vid && vid.youtube };
     };
+    if (idx.today && idx.today.set) renderToday(idx.today, await loadSet(idx.today.set));
+    $('shareTop').appendChild(shareBox());
+    const done = doneDates();
     const boxes = [];
     for (const c of idx.categories) boxes.push(...(c.per_box && c.set ? splitBoxes(c, await loadSet(c.set)) : [c]));
     for (const c of boxes) {
@@ -887,6 +922,10 @@
       const h = el('h2', null, c.title); const cnt = el('span', 'count', ready ? `${ready} เรื่อง` + (items.length > ready ? ` · อีก ${items.length - ready} เรื่องเร็ว ๆ นี้` : '') : `${items.length} เรื่อง · เร็ว ๆ นี้`);
       h.appendChild(cnt); box.appendChild(h);
       box.appendChild(el('p', 'desc', c.desc || ''));
+      if (c.only) {
+        const n = items.filter((it) => done.has(it.date)).length;
+        if (n) box.appendChild(el('p', 'doneCount', `✓ รอบนี้ปฏิบัติแล้ว ${n} จาก ${items.length} วัน`));
+      }
       const grid = el('div', 'tiles');
       const limit = c.show && items.length > c.show + 2 ? c.show : 0;
       items.forEach((it, n) => {
@@ -895,6 +934,7 @@
         if (t.tagName === 'A') t.href = it.href;
         if (it.ext && /^https:/.test(it.href)) { t.target = '_blank'; t.rel = 'noopener'; }
         if (it.date && it.date === todayIso()) t.classList.add('today');
+        if (c.only && done.has(it.date)) { t.classList.add('did'); t.appendChild(el('span', 'ck', '✓ ทำแล้ว')); }
         if (c.picks && it.yt) { const im = el('img', 'thumb'); im.src = `https://i.ytimg.com/vi/${it.yt}/hqdefault.jpg`; im.alt = ''; im.loading = 'lazy'; t.appendChild(im); }
         if (it.note) t.appendChild(el('span', 'tn', it.note));
         const tt = el('span', 'tt', it.title); t.appendChild(tt);
@@ -928,6 +968,7 @@
 
   if (!QS.has('set') && !QS.has('date') && !QS.has('id')) {
     renderIndex();
+    window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); }); // กดย้อนกลับมา: วันที่และเครื่องหมายทำแล้วต้องใหม่
   } else {
     show('home');
     Promise.all([loadClass(), fetch('moradok/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([k, idx]) => {
