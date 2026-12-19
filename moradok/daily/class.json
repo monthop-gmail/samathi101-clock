@@ -373,6 +373,278 @@
      "use": "closing"
     }
    ]
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "activity",
+   "title": "เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม",
+   "note": "29 ธ.ค. 2569 · ธรรมะ FAQ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "use": "voice_note"
+    },
+    {
+     "type": "card",
+     "title": "คำถามวันนี้",
+     "text": [
+      "เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม"
+     ],
+     "intro": "คำถามวันนี้คือ เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม ครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "mc/13_monthop.mp3"
+    },
+    {
+     "type": "audio",
+     "title": "เวลาเดินและนั่งแล้วเวียนหัว กำหนดว่า \"ไม่เวียน\" ถูกไหม",
+     "src": "../../library/faq/read/faq-0307.mp3",
+     "srt": "../../library/faq/read/faq-0307.srt",
+     "minutes": 0.9
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "activity",
+   "title": "ธรรมะต่างแดน ตอน 3",
+   "note": "30 ธ.ค. 2569 · ธรรมะต่างแดน",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "ธรรมะหลวงพ่อวันนี้",
+     "text": [
+      "ธรรมะต่างแดน",
+      "ตอน 3",
+      "ความยาวประมาณ 5 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง ธรรมะต่างแดน ตอนที่สาม ความยาวประมาณ ห้านาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "mc/14_monthop.mp3"
+    },
+    {
+     "type": "video",
+     "title": "ธรรมะต่างแดน ตอน 3",
+     "youtube": "r4FbHFTNixI",
+     "minutes": 4.7
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "activity",
+   "title": "สวดมนต์ก่อนทำสมาธิดีไหม",
+   "note": "31 ธ.ค. 2569 · ธรรมะ FAQ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "use": "voice_note"
+    },
+    {
+     "type": "card",
+     "title": "คำถามวันนี้",
+     "text": [
+      "สวดมนต์ก่อนทำสมาธิดีไหม"
+     ],
+     "intro": "คำถามวันนี้คือ สวดมนต์ก่อนทำสมาธิดีไหม ครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "mc/15_monthop.mp3"
+    },
+    {
+     "type": "audio",
+     "title": "สวดมนต์ก่อนทำสมาธิดีไหม",
+     "src": "../../library/faq/read/faq-0504.mp3",
+     "srt": "../../library/faq/read/faq-0504.srt",
+     "minutes": 1.0
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "activity",
+   "title": "ธรรมะต่างแดน ตอน 7",
+   "note": "1 ม.ค. 2570 · ธรรมะต่างแดน",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "ธรรมะหลวงพ่อวันนี้",
+     "text": [
+      "ธรรมะต่างแดน",
+      "ตอน 7",
+      "ความยาวประมาณ 4 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง ธรรมะต่างแดน ตอนที่เจ็ด ความยาวประมาณ สี่นาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "mc/16_monthop.mp3"
+    },
+    {
+     "type": "video",
+     "title": "ธรรมะต่างแดน ตอน 7",
+     "youtube": "rkc-K6cDGAU",
+     "minutes": 4.2
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "activity",
+   "title": "ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม",
+   "note": "2 ม.ค. 2570 · ธรรมะ FAQ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "use": "voice_note"
+    },
+    {
+     "type": "card",
+     "title": "คำถามวันนี้",
+     "text": [
+      "ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม"
+     ],
+     "intro": "คำถามวันนี้คือ ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม ครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "mc/17_monthop.mp3"
+    },
+    {
+     "type": "audio",
+     "title": "ตั้งไว้ที่หน้าผาก มันปวดหัวมาก รู้ได้ยังไงว่าตรงไหนเหมาะสม",
+     "src": "../../library/faq/read/faq-0701.mp3",
+     "srt": "../../library/faq/read/faq-0701.srt",
+     "minutes": 0.8
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "activity",
+   "title": "ธรรมะต่างแดน ตอน 106",
+   "note": "3 ม.ค. 2570 · ธรรมะต่างแดน",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "ธรรมะหลวงพ่อวันนี้",
+     "text": [
+      "ธรรมะต่างแดน",
+      "ตอน 106",
+      "ความยาวประมาณ 6 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง ธรรมะต่างแดน ตอนที่หนึ่งร้อยหก ความยาวประมาณ หกนาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "mc/18_monthop.mp3"
+    },
+    {
+     "type": "video",
+     "title": "ธรรมะต่างแดน ตอน 106",
+     "youtube": "RhtsocQpOH0",
+     "minutes": 5.6
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "kind": "activity",
+   "title": "วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+   "note": "4 ม.ค. 2570 · ธรรมะหลวงพ่อ",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "card",
+     "title": "ธรรมะหลวงพ่อวันนี้",
+     "text": [
+      "วิธีนั่งสมาธิ",
+      "โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+      "ความยาวประมาณ 4 นาที"
+     ],
+     "intro": "วันนี้ขอเชิญฟัง วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ ความยาวประมาณ สี่นาทีครับ",
+     "intro_voice": "monthop",
+     "intro_audio": "mc/19_monthop.mp3"
+    },
+    {
+     "type": "video",
+     "title": "วิธีนั่งสมาธิ โดยหลวงพ่อวิริยังค์ สิรินฺธโร",
+     "youtube": "Ctmuu4dePKg",
+     "minutes": 3.9
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
   }
  ]
 }

@@ -308,11 +308,14 @@
   function pickDay(k) {
     const days = k.days || [];
     const id = QS.get('id');
-    if (id) { const d = days.find((x) => x.steps && dayId(x) === id); if (d) return d; }
+    if (id) { // เรื่องเดียวกันอาจอยู่หลายวัน: ใช้วันที่ในลิงก์แยก ถ้าวันที่ไม่ตรงแล้วใช้รหัสเรื่อง
+      const same = days.filter((x) => x.steps && dayId(x) === id);
+      if (same.length) return same.find((x) => x.date === QS.get('date')) || same[0];
+    }
     const want = QS.get('date') || todayIso();
     return days.find((d) => d.date === want) || days.find((d) => d.steps) || null;
   }
-  const dayUrl = (setId, d) => `moradok?set=${setId}&id=${encodeURIComponent(dayId(d))}`;
+  const dayUrl = (setId, d) => `moradok?set=${setId}&id=${encodeURIComponent(dayId(d))}&date=${d.date}`;
   function flatten(k, d) {
     const out = [];
     (d.steps || []).forEach((s) => { if (s.use) (k.shared_steps[s.use] || []).forEach((x) => out.push(x)); else out.push(s); });
@@ -335,7 +338,7 @@
   const isPlaceholderUrl = (u) => !u || /^https:\/\/([a-z0-9-]+\.)*example\.(org|com)\//.test(u) || /^https:\/\/forms\.example\//.test(u);
 
   // ---------- จำตำแหน่งที่เรียนค้าง (ในเครื่องผู้เรียน)
-  const posKey = () => `samathi-moradok-pos:${klass.id}:${dayId(day)}`;
+  const posKey = () => `samathi-moradok-pos:${klass.id}:${dayId(day)}:${day.date}`;
   const getPos = () => { const n = parseInt(localStorage.getItem(posKey()), 10); return n > 0 && n < steps.length ? n : 0; };
   const setPos = (n) => { try { localStorage.setItem(posKey(), String(n)); } catch (e) { /* ignore */ } };
 
@@ -402,7 +405,7 @@
       const list = el('ol', 'queue');
       others.forEach((d) => {
         const li = el('li'); const a = el('a', 't', d.title || thaiDate(d.date));
-        const q = new URLSearchParams(location.search); q.delete('date'); q.set('id', dayId(d)); a.href = '?' + q.toString();
+        const q = new URLSearchParams(location.search); q.set('date', d.date); q.set('id', dayId(d)); a.href = '?' + q.toString();
         a.style.color = 'inherit';
         li.appendChild(el('span', 'n', '')); li.appendChild(a); list.appendChild(li);
       });
