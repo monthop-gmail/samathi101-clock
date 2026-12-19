@@ -46,8 +46,8 @@
     /* มรดกสมาธิ: วรรคทองและปุ่มบนหน้าแรก */
     #quote { margin: 18px auto; max-width: 560px; padding: 18px 20px; border: 1px solid #c9a44a; border-radius: 16px; background: rgba(201,164,74,0.10); font-size: 1.08em; line-height: 1.8; text-align: center; }
     #quote .by { display: block; margin-top: 10px; font-size: 0.85em; opacity: 0.75; }
-    #heroActs { display: flex; flex-direction: column; gap: 10px; align-items: center; margin: 14px 0; }
-    #heroActs a { text-decoration: none; display: inline-block; }
+    #heroActs, #todayAct { display: flex; flex-direction: column; gap: 10px; align-items: center; margin: 14px 0; }
+    #heroActs a, #todayAct a { text-decoration: none; display: inline-block; }
     .tile.today { border-color: #c9a44a; box-shadow: 0 0 0 2px rgba(201,164,74,0.35); }
     /* หน้าแรกห้องสมุด */
     #index { padding: 24px 18px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
@@ -149,6 +149,7 @@
     <blockquote id="quote" hidden></blockquote>
     <div id="heroActs"></div>
     <div id="recordTop"></div>
+    <div id="todayAct"></div>
     <input id="search" hidden type="search" placeholder="ค้นหาเรื่อง…" autocomplete="off" aria-label="ค้นหาเรื่อง">
     <div id="cats"></div>
     <p class="empty" id="noResult" hidden>ไม่พบเรื่องที่ค้นหา</p>
@@ -825,9 +826,10 @@
       idx.quote.lines.forEach((ln) => q.appendChild(el('div', null, ln)));
       if (idx.quote.by) q.appendChild(el('span', 'by', idx.quote.by));
     }
-    [['today', 'btn btn-main'], ['about', 'btn btn-ghost']].forEach(([key, cls]) => {
+    // ลำดับบนหน้าแรก (ผู้ประสานงานขอ 19 ธ.ค. 2569): รู้จักโครงการ → บันทึกกิจกรรม → เริ่มหัวข้อของวันนี้
+    [['about', 'btn btn-ghost', 'heroActs'], ['today', 'btn btn-main', 'todayAct']].forEach(([key, cls, where]) => {
       const h = idx[key]; if (!h || !h.set) return;
-      const a = el('a', cls, h.label); a.href = `moradok?set=${h.set}`; $('heroActs').appendChild(a);
+      const a = el('a', cls, h.label); a.href = `moradok?set=${h.set}`; $(where).appendChild(a);
     });
     RECORD = idx.record_link || null;
     if (RECORD) $('recordTop').appendChild(linkButton(RECORD, 'btn btn-ghost'));
