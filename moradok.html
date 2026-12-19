@@ -878,10 +878,10 @@
       out.push({ ...c, id: `${c.id}-${n}`, title: `${c.title} รอบที่ ${n}`, range: dateRange(part[0], part[part.length - 1]), desc: dateRange(part[0], part[part.length - 1]) + (n === 1 && c.desc ? ` · ${c.desc}` : ''), only: new Set(part), from: part[0] });
     }
     if (!out.length) return [c];
-    // โครงการยาวทั้งปี (52 รอบ): รอบปัจจุบันอยู่บน รอบถัดไปและรอบที่ผ่านมาอยู่ล่างสุด รอบที่ไกลกว่านั้นยังไม่แสดง
+    // โครงการยาวทั้งปี (52 รอบ): รอบปัจจุบันอยู่บน รอบถัดไปทุกรอบที่มีหัวข้อแล้ว (ให้ทีมตรวจล่วงหน้า) และรอบที่ผ่านมาอยู่ล่างสุด
     const now = Math.max(0, out.filter((b) => b.from <= todayIso()).length - 1);
-    out.forEach((b, n) => { b.slot = n === now ? 'now' : n === now + 1 ? 'next' : n < now ? 'past' : 'later'; });
-    return out.filter((b) => b.slot !== 'later');
+    out.forEach((b, n) => { b.slot = n === now ? 'now' : n > now ? 'next' : 'past'; });
+    return out;
   }
 
   async function renderIndex() {
@@ -962,7 +962,7 @@
         more.onclick = () => { box.classList.add('open'); more.remove(); };
         box.appendChild(more);
       }
-      if (c.slot === 'next') { $('nextRound').appendChild(el('h3', 'roundHead', 'รอบถัดไป')); $('nextRound').appendChild(box); }
+      if (c.slot === 'next') { const nx = $('nextRound'); if (!nx.children.length) nx.appendChild(el('h3', 'roundHead', 'รอบถัดไป')); nx.appendChild(box); }
       else if (c.slot === 'past') { // รอบล่าสุดขึ้นก่อน แตะเพื่อเปิดดูทีละรอบ
         const past = $('pastRounds'), r = el('details', 'round');
         r.appendChild(el('summary', null, `รอบที่ ${c.id.split('-').pop()} · ${c.range}${n ? ` · ✓ ${n}/${items.length}` : ''}`)); r.appendChild(grid);
