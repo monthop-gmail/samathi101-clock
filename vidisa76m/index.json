@@ -38,5 +38,9 @@
   "join": {
     "label": "สมัครร่วมโครงการ 76 ล้านนาที",
     "url": "https://vitisa76m.samathi.online/register.html"
+  },
+  "about": {
+    "label": "รู้จักโครงการ วิทิสาสมาธิ 76 ล้านนาที",
+    "set": "about"
   }
 }
