@@ -48,6 +48,8 @@
     #index h1 { font-size: 1.5em; margin: 0 0 4px; }
     #index .sub { color: #94a3b8; margin: 0 0 14px; font-size: 0.95em; }
     #recordTop .btn { margin: 0 0 12px; width: 100%; }
+    #recordTop .share .btn { width: auto; margin: 0; }
+    #recordTop .share { margin-bottom: 16px; }
     #recordTop .countdown { margin: -6px 0 12px; color: #94a3b8; font-size: 0.85em; }
     #search { width: 100%; font: inherit; font-size: 1.05em; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
       background: rgba(255,255,255,0.06); color: #f1f5f9; margin-bottom: 18px; }
@@ -67,6 +69,18 @@
     .slots .tile .tt { font-size: 1.3em; color: var(--gold); }
     .slots .tile.now { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,164,74,0.35); }
     .slots .tile.did .tm { color: #86efac; }
+    .sharehint { color: #94a3b8; font-size: 0.9em; text-align: center; margin: 6px 0 8px; }
+    .round summary { cursor: pointer; font-size: 1.15em; color: var(--gold); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .round summary .count { color: #94a3b8; font-size: 0.7em; }
+    .round[open] summary { margin-bottom: 8px; }
+    .dayrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 10px; border-top: 1px solid var(--line); color: inherit; text-decoration: none; border-radius: 8px; }
+    .dayrow.sel { background: rgba(201,164,74,0.12); }
+    .dayrow.today .dd { color: var(--gold); }
+    .chips { display: flex; gap: 6px; }
+    .chip { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 0.8em; color: #94a3b8; }
+    .chip.did { color: #0b1220; background: #86efac; border-color: #86efac; }
+    .chip.none { opacity: 0.35; }
+    #cats { margin-top: 20px; }
     .cat.featured { border-color: #f5c86a66; background: linear-gradient(160deg, rgba(245,200,106,0.10), var(--card)); }
     .cat.featured .tiles { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
     .cat.featured .tile { font-size: 1em; }
@@ -814,7 +828,7 @@
   $('prevBtn').addEventListener('click', () => { if (idx > 0) { paused = false; runStep(idx - 1); } });
   $('exitBtn').addEventListener('click', () => { cancelCurrent(); disableWakeLock(); renderHome(); show('home'); });
   $('doneBack').textContent = 'ดูช่วงอื่นของวันนี้';
-  $('doneBack').addEventListener('click', () => { location.href = 'vidisa76m'; });
+  $('doneBack').addEventListener('click', () => { location.href = 'vidisa76m' + (day && day.date !== todayIso() ? '?date=' + day.date : ''); });
 
   function finishDay() {
     cancelCurrent(); disableWakeLock();
@@ -834,16 +848,17 @@
     let t = $('toast'); if (!t) { t = el('div', 'toast'); t.id = 'toast'; document.body.appendChild(t); }
     t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
   }
-  async function copyLink() {
-    const url = shareUrl();
+  async function copyLink(u) {
+    const url = typeof u === 'string' ? u : shareUrl();
     try { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); return; } catch (e) { /* ใช้วิธีสำรอง */ }
     const ta = el('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* ignore */ }
     ta.remove();
     if (ok) toast('คัดลอกลิงก์แล้ว'); else window.prompt('คัดลอกลิงก์นี้', url);
   }
-  function shareBox() {
+  function shareBox(text, url) {
     const box = el('div', 'share');
+    const shareText = () => text || `${day.title} · ${klass.title}`, shareUrl = () => url || new URL(dayUrl(SET, day), location.href.replace(/[?#].*$/, '')).href;
     if (navigator.share) {
       const b = el('button', 'btn btn-ghost', 'แชร์');
       b.addEventListener('click', () => navigator.share({ title: shareText(), text: shareText(), url: shareUrl() }).catch(() => {}));
@@ -853,45 +868,80 @@
     line.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareText() + '\n' + shareUrl());
     line.target = '_blank'; line.rel = 'noopener';
     box.appendChild(line);
-    const c = el('button', 'btn btn-ghost', 'คัดลอกลิงก์'); c.addEventListener('click', copyLink); box.appendChild(c);
+    const c = el('button', 'btn btn-ghost', 'คัดลอกลิงก์'); c.addEventListener('click', () => copyLink(shareUrl())); box.appendChild(c);
     return box;
   }
 
   // ---------- หน้าแรกห้องสมุด (ไม่มี ?set และ ?date): vidisa76m/index.json + คิวของหมวดที่พร้อม
   const norm = (t) => (t || '').toLowerCase().replace(/\s+/g, '');
+  // หน้าแรกแบบ /moradok: วันที่เลือก (ค่าเริ่มต้นคือวันนี้) 3 ช่วง + แชร์ของวันนั้น แล้วกล่องรอบละ per_box วัน
   async function renderIndex() {
-    let idx = null;
-    try { const r = await fetch('vidisa76m/index.json', { cache: 'no-store' }); if (r.ok) idx = await r.json(); } catch (e) { debug('index failed'); }
+    const get = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const idx = await get('vidisa76m/index.json');
     const box = $('slots');
     if (!idx) { box.appendChild(el('div', 'empty', 'ยังโหลดรายการไม่ได้')); return; }
     setupReturn(idx);
     $('indexSub').textContent = idx.subtitle || '';
     RECORD = idx.record_link || null;
-    const today = todayIso(), now = slotNow(), done = getDone()[today] || {};
-    $('todayLine').textContent = 'วันนี้ ' + thaiDate(today);
-    for (const sl of idx.slots || []) {
-      let k = null;
-      try { const r = await fetch(`vidisa76m/${sl.id}/class.json`, { cache: 'no-store' }); if (r.ok) k = await r.json(); } catch (e) { debug('slot ' + sl.id + ' failed'); }
-      const d = k && ((k.days || []).find((x) => x.steps && x.date === today) || (k.days || []).find((x) => x.steps));
+    const slots = idx.slots || [];
+    const ks = await Promise.all(slots.map((sl) => get(`vidisa76m/${sl.id}/class.json`)));
+    const byDate = {};                                   // วันที่ → { ช่วง: วันในคิว }
+    ks.forEach((k, n) => ((k && k.days) || []).forEach((d) => { if (d.steps) (byDate[d.date] = byDate[d.date] || {})[slots[n].id] = d; }));
+    const dates = Object.keys(byDate).sort();
+    if (!dates.length) { box.appendChild(el('div', 'empty', 'ยังไม่มีคิว')); return; }
+    const today = todayIso(), now = slotNow(), done = getDone();
+    const want = /^\d{4}-\d{2}-\d{2}$/.test(QS.get('date') || '') ? QS.get('date') : today;
+    const sel = byDate[want] ? want : (dates.filter((x) => x <= want).pop() || dates[0]);
+    const nDone = (dt) => Object.keys(done[dt] || {}).length;
+    $('todayLine').textContent = (sel === today ? 'วันนี้ ' : sel !== want ? 'ยังไม่มีคิวของวันที่เลือก · แสดง ' : '') + thaiDate(sel) + (nDone(sel) ? ` · ทำแล้ว ${nDone(sel)} จาก ${slots.length} ช่วง` : '');
+    slots.forEach((sl) => {
+      const d = byDate[sel][sl.id];
       const t = d ? el('a', 'tile') : el('div', 'tile soon');
-      if (d) t.href = `vidisa76m?slot=${sl.id}&date=${d.date}`;
-      if (sl.id === now) t.classList.add('now');
-      if (done[sl.id]) t.classList.add('did');
-      t.appendChild(el('span', 'tn', sl.id === now ? 'ช่วงนี้' : ''));
+      if (d) t.href = `vidisa76m?slot=${sl.id}&date=${sel}`;
+      const isNow = sel === today && sl.id === now, did = (done[sel] || {})[sl.id];
+      if (isNow) t.classList.add('now');
+      if (did) t.classList.add('did');
+      t.appendChild(el('span', 'tn', isNow ? 'ช่วงนี้' : ''));
       t.appendChild(el('span', 'tt', sl.label));
-      t.appendChild(el('span', 'tm', !d ? 'ยังไม่มีคิว' : done[sl.id] ? '✓ ทำแล้ว' : d.date === today ? 'อาจาริยวาท + วิทิสาสมาธิ 5 นาที' : 'ตัวอย่างของ ' + thaiDate(d.date)));
+      t.appendChild(el('span', 'tm', !d ? 'ยังไม่มีคิว' : did ? '✓ ทำแล้ว' : 'อาจาริยวาท + วิทิสาสมาธิ 5 นาที'));
       box.appendChild(t);
-    }
-    const n = Object.keys(done).length;
-    if (n) $('todayLine').textContent += ` · วันนี้ทำแล้ว ${n} จาก 3 ช่วง`;
-    if (RETURN) { const a = el('a', 'btn btn-ghost', '← กลับไปแอป 76 ล้านนาที'); a.href = RETURN.href; a.style.display = 'inline-block'; a.style.textDecoration = 'none'; $('recordTop').appendChild(a); }
+    });
+    const top = $('recordTop');
+    const dayLink = new URL('vidisa76m?date=' + sel, location.href.replace(/[?#].*$/, '')).href;
+    top.appendChild(el('p', 'sharehint', 'ชวนเพื่อนทำวิทิสาสมาธิของวันนี้'.replace('วันนี้', sel === today ? 'วันนี้' : 'วันที่ ' + thaiDate(sel))));
+    top.appendChild(shareBox(`${idx.title} · ${thaiDate(sel)} · ฟังอาจาริยวาท แล้วทำวิทิสาสมาธิ 5 นาที เช้า กลางวัน เย็น`, dayLink));
+    if (RETURN) { const a = el('a', 'btn btn-ghost', '← กลับไปแอป 76 ล้านนาที'); a.href = RETURN.href; a.style.display = 'inline-block'; a.style.textDecoration = 'none'; top.appendChild(a); }
     else {
-      if (RECORD) $('recordTop').appendChild(linkButton(RECORD, 'btn btn-ghost'));
-      if (idx.project && idx.project.url) $('recordTop').appendChild(linkButton(idx.project, 'btn btn-ghost'));
+      if (idx.join && idx.join.url) top.appendChild(linkButton(idx.join, 'btn btn-main'));
+      if (RECORD) top.appendChild(linkButton(RECORD, 'btn btn-ghost'));
+      if (idx.project && idx.project.url) top.appendChild(linkButton(idx.project, 'btn btn-ghost'));
     }
+    // กล่องรอบ: รอบของวันที่เลือกเปิดไว้ รอบอื่นพับ
+    const per = idx.per_box || 7, cats = $('cats');
+    const rounds = []; for (let i = 0; i < dates.length; i += per) rounds.push(dates.slice(i, i + per));
+    const cur = rounds.findIndex((r) => r.includes(sel));
+    const letter = { morning: 'ช', noon: 'ก', evening: 'ย' };
+    const roundBox = (r, n, open) => {
+      const c = el('details', 'cat round'); c.open = open;
+      const got = r.filter((dt) => nDone(dt) >= slots.length).length;
+      const sm = el('summary', null, `รอบที่ ${n + 1}`);
+      sm.appendChild(el('span', 'count', `${thaiDate(r[0]).replace(/ \d{4}$/, '')} – ${thaiDate(r[r.length - 1])}` + (got ? ` · ครบ 3 ช่วง ${got} จาก ${r.length} วัน` : '')));
+      c.appendChild(sm);
+      r.forEach((dt) => {
+        const row = el('a', 'dayrow' + (dt === sel ? ' sel' : '') + (dt === today ? ' today' : '')); row.href = 'vidisa76m?date=' + dt;
+        row.appendChild(el('span', 'dd', thaiDate(dt).replace(/ \d{4}$/, '') + (dt === today ? ' · วันนี้' : '')));
+        const chips = el('span', 'chips');
+        slots.forEach((sl) => chips.appendChild(el('span', 'chip' + ((done[dt] || {})[sl.id] ? ' did' : '') + (byDate[dt][sl.id] ? '' : ' none'), (done[dt] || {})[sl.id] ? '✓' : (letter[sl.id] || sl.label[0]))));
+        row.appendChild(chips); c.appendChild(row);
+      });
+      return c;
+    };
+    cats.appendChild(roundBox(rounds[cur], cur, true));
+    rounds.forEach((r, n) => { if (n > cur) cats.appendChild(roundBox(r, n, false)); });
+    for (let n = cur - 1; n >= 0; n--) cats.appendChild(roundBox(rounds[n], n, false));
   }
 
-  if (!QS.has('set') && !QS.has('slot') && !QS.has('date')) {
+  if (!QS.has('set') && !QS.has('slot')) {
     renderIndex();
   } else {
     show('home');
