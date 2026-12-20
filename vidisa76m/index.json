@@ -1,0 +1,42 @@
+{
+  "title": "วิทิสาสมาธิ 76 ล้านนาที",
+  "subtitle": "วันละ 3 ช่วง เช้า กลางวัน เย็น · ฟังอาจาริยวาท แล้วทำวิทิสาสมาธิ 5 นาที แล้วบันทึกในโครงการ 76 ล้านนาที",
+  "project": {
+    "label": "ไปหน้าโครงการ 76 ล้านนาที",
+    "url": "https://vitisa76m.samathi.online/"
+  },
+  "record_link": {
+    "label": "บันทึกในโครงการ 76 ล้านนาที",
+    "url": "https://vitisa76m.samathi.online/#practice",
+    "note": "หน้าบันทึกของระบบ 76 ล้านนาที (ต้องเข้าสู่ระบบด้วยรหัสสมาชิกของระบบนั้น)"
+  },
+  "return": {
+    "label": "กลับไปบันทึกในแอป 76 ล้านนาที",
+    "hosts": [
+      "vitisa76m.samathi.online"
+    ],
+    "note": "โหมดเปิดจากแอป 76 ล้านนาที: ?slot=<morning|noon|evening>&return=<ลิงก์กลับ https ของ host ในรายการนี้>"
+  },
+  "slots": [
+    {
+      "id": "morning",
+      "label": "เช้า",
+      "from": "00:00"
+    },
+    {
+      "id": "noon",
+      "label": "กลางวัน",
+      "from": "11:00"
+    },
+    {
+      "id": "evening",
+      "label": "เย็น",
+      "from": "16:00"
+    }
+  ],
+  "per_box": 7,
+  "join": {
+    "label": "สมัครร่วมโครงการ 76 ล้านนาที",
+    "url": "https://vitisa76m.samathi.online/register.html"
+  }
+}

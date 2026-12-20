@@ -1,0 +1,217 @@
+{
+ "format": "samathi-class/1",
+ "id": "vidisa76m-noon-demo",
+ "title": "วิทิสาสมาธิ 76 ล้านนาที · ช่วงกลางวัน",
+ "subtitle": "ต้นแบบ: อาจาริยวาท แล้วต่อด้วยวิทิสาสมาธิ 5 นาที แล้วบันทึกในโครงการ 76 ล้านนาที",
+ "repo": "monthop-gmail/samathi101-clock",
+ "status": "draft",
+ "timezone": "Asia/Bangkok",
+ "window": {
+  "open": "00:00",
+  "close": "23:59"
+ },
+ "record_link": {
+  "label": "บันทึกในโครงการ 76 ล้านนาที",
+  "url": "https://example.org/form"
+ },
+ "shared_steps": {
+  "opening": [
+   {
+    "type": "card",
+    "title": "วิทิสาสมาธิ 76 ล้านนาที",
+    "text": [
+     "วิทิสาสมาธิ 76 ล้านนาที",
+     "ช่วงกลางวัน"
+    ],
+    "intro": "สวัสดีครับ ขอต้อนรับสู่วิทิสาสมาธิ เจ็ดสิบหกล้านนาที ช่วงกลางวันครับ ขอเชิญฟังอาจาริยวาทครับ",
+    "intro_voice": "monthop"
+   }
+  ],
+  "vitisa": [
+   {
+    "type": "practice",
+    "profile": "vitisa",
+    "minutes": 5
+   }
+  ],
+  "record": [
+   {
+    "type": "link",
+    "label": "บันทึกในโครงการ 76 ล้านนาที",
+    "url": "https://example.org/form",
+    "intro": "ขอเชิญบันทึกวิทิสาสมาธิรอบนี้ ในโครงการเจ็ดสิบหกล้านนาที แล้วกดปุ่ม ไปต่อ ค่ะ",
+    "intro_voice": "salee"
+   }
+  ],
+  "closing": [
+   {
+    "type": "card",
+    "title": "อนุโมทนา",
+    "text": [
+     "ขออนุโมทนาบุญ",
+     "พบกันใหม่ในช่วงถัดไป"
+    ],
+    "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในช่วงถัดไปครับ",
+    "intro_voice": "monthop"
+   }
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-20",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงกลางวัน",
+   "note": "20 ธ.ค. 2569 · ธรรมะรุ่งอรุณ “ธรรมะปฏิสันถาร การต้อนรับด้วยธรรมเป็นมงคลอันสูงสุด” หน้า ๔๒",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "nE_CErUK_iw",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงกลางวัน",
+   "note": "21 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"การทำบุญให้ถึงพร้อม บุญจะส่งให้เราถึงซึ่งพระนิพพาน\" หน้า ๒๑๘",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "vdiddXfZGXs",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงกลางวัน",
+   "note": "22 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๘๐",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "d9MgsxNxNzA",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงกลางวัน",
+   "note": "23 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "Ishtd7E8zw8",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงกลางวัน",
+   "note": "24 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๐",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "_F71Ql_5JpU",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงกลางวัน",
+   "note": "25 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "9SziBt4RkVc",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  }
+ ]
+}
