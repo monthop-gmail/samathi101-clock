@@ -1,0 +1,217 @@
+{
+ "format": "samathi-class/1",
+ "id": "vidisa76m-evening-demo",
+ "title": "วิทิสาสมาธิ 76 ล้านนาที · ช่วงเย็น",
+ "subtitle": "ต้นแบบ: อาจาริยวาท แล้วต่อด้วยวิทิสาสมาธิ 5 นาที แล้วบันทึกในโครงการ 76 ล้านนาที",
+ "repo": "monthop-gmail/samathi101-clock",
+ "status": "draft",
+ "timezone": "Asia/Bangkok",
+ "window": {
+  "open": "00:00",
+  "close": "23:59"
+ },
+ "record_link": {
+  "label": "บันทึกในโครงการ 76 ล้านนาที",
+  "url": "https://example.org/form"
+ },
+ "shared_steps": {
+  "opening": [
+   {
+    "type": "card",
+    "title": "วิทิสาสมาธิ 76 ล้านนาที",
+    "text": [
+     "วิทิสาสมาธิ 76 ล้านนาที",
+     "ช่วงเย็น"
+    ],
+    "intro": "สวัสดีครับ ขอต้อนรับสู่วิทิสาสมาธิ เจ็ดสิบหกล้านนาที ช่วงเย็นครับ ขอเชิญฟังอาจาริยวาทครับ",
+    "intro_voice": "monthop"
+   }
+  ],
+  "vitisa": [
+   {
+    "type": "practice",
+    "profile": "vitisa",
+    "minutes": 5
+   }
+  ],
+  "record": [
+   {
+    "type": "link",
+    "label": "บันทึกในโครงการ 76 ล้านนาที",
+    "url": "https://example.org/form",
+    "intro": "ขอเชิญบันทึกวิทิสาสมาธิรอบนี้ ในโครงการเจ็ดสิบหกล้านนาที แล้วกดปุ่ม ไปต่อ ค่ะ",
+    "intro_voice": "salee"
+   }
+  ],
+  "closing": [
+   {
+    "type": "card",
+    "title": "อนุโมทนา",
+    "text": [
+     "ขออนุโมทนาบุญ",
+     "พบกันใหม่ในช่วงถัดไป"
+    ],
+    "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในช่วงถัดไปครับ",
+    "intro_voice": "monthop"
+   }
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-20",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "20 ธ.ค. 2569 · ธรรมะรุ่งอรุณ “ธรรมะปฏิสันถาร การต้อนรับด้วยธรรมเป็นมงคลอันสูงสุด” หน้า ๔๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "nedyJPGeK2I",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "21 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"ข้อเท็จจริงของสมถะและวิปัสสนาเป็นอย่างไร\" หน้า ๒๒๕",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "RQ4CKf0Jruo",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "22 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๐๕",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "PG6bWUFOgaE",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "23 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "Q9RRIi68V-Q",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "24 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๑",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "TjD8fUCpdVs",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "25 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๙",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "Wyrg79XNmiU",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  }
+ ]
+}
