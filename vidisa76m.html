@@ -46,6 +46,7 @@
     /* หน้าแรกห้องสมุด */
     #index { padding: 24px 18px 40px; max-width: 980px; margin: 0 auto; width: 100%; }
     #index h1 { font-size: 1.5em; margin: 0 0 4px; }
+    .aboutLink { display: block; margin: 0 0 12px; text-align: center; text-decoration: none; }
     #index .sub { color: #94a3b8; margin: 0 0 14px; font-size: 0.95em; }
     #recordTop .btn { margin: 0 0 12px; width: 100%; }
     #recordTop .share .btn { width: auto; margin: 0; }
@@ -160,6 +161,7 @@
   <section class="screen active" id="index">
     <h1>วิทิสาสมาธิ 76 ล้านนาที</h1>
     <p class="sub" id="indexSub"></p>
+    <div id="heroActs"></div>
     <p class="sub" id="todayLine"></p>
     <div id="slots" class="tiles slots"></div>
     <div id="recordTop"></div>
@@ -292,7 +294,11 @@
   // ช่วงตามเวลาเครื่อง: ก่อน 11:00 เช้า · 11:00–15:59 กลางวัน · 16:00 เป็นต้นไป เย็น (ตรงกับ slots ใน vidisa76m/index.json)
   function slotNow() { const h = new Date().getHours(); return h < 11 ? 'morning' : h < 16 ? 'noon' : 'evening'; }
   const wantSlot = QS.get('slot') || QS.get('set');
-  const SET = SLOT_IDS.includes(wantSlot) ? wantSlot : slotNow();
+  const ABOUT = wantSlot === 'about';                // ?set=about หน้ารู้จักโครงการ (ไม่ใช่ช่วงของวัน ไม่นับ ✓)
+  const SET = ABOUT || SLOT_IDS.includes(wantSlot) ? wantSlot : slotNow();
+  const FROM = /^\d{4}-\d{2}-\d{2}$/.test(QS.get('from') || '') ? QS.get('from') : '';   // วันและช่วงที่กดมา ใช้กลับไปหน้าเดิม
+  const FROM_SLOT = SLOT_IDS.includes(QS.get('fs')) ? QS.get('fs') : '';
+  const aboutBack = () => (FROM ? `vidisa76m?${FROM_SLOT ? `slot=${FROM_SLOT}&` : ''}date=${FROM}` : 'vidisa76m');
   let klass = null, day = null, steps = [], dataDir = `vidisa76m/${SET}/`;
 
   async function loadClass() {
@@ -335,7 +341,7 @@
     const want = /^\d{4}-\d{2}-\d{2}$/.test(QS.get('date') || '') ? QS.get('date') : todayIso();
     return days.find((d) => d.steps && d.date === want) || days.find((d) => d.steps) || null;
   }
-  const dayUrl = (setId, d) => `vidisa76m?slot=${setId}&date=${d.date}`;
+  const dayUrl = (setId, d) => (ABOUT ? 'vidisa76m?set=about' : `vidisa76m?slot=${setId}&date=${d.date}`);
   function flatten(k, d) {
     const out = [];
     (d.steps || []).forEach((s) => { if (s.use) (k.shared_steps[s.use] || []).forEach((x) => out.push(x)); else out.push(s); });
@@ -383,9 +389,13 @@
       }
     });
 
+    if (!ABOUT) { // ทุกช่วงมีทางไปรู้จักโครงการ เหนือกล่องหัวข้อ แบบเดียวกับ /moradok (ผู้ประสานงานขอ 20 ธ.ค. 2569)
+      const ab = el('a', 'btn btn-ghost aboutLink', 'รู้จักโครงการ วิทิสาสมาธิ 76 ล้านนาที'); ab.href = `vidisa76m?set=about&from=${day.date}&fs=${SET}`; box.appendChild(ab);
+    }
     const card = el('div', 'day');
     card.appendChild(el('div', 'code', [klass.title.replace(/^วิทิสาสมาธิ 76 ล้านนาที · /, ''), day.note].filter(Boolean).join(' · ')));
     card.appendChild(el('div', 'title', [day.topic ? `หัวข้อ ${day.topic}` : '', day.title].filter(Boolean).join(' ')));
+    if (ABOUT) { $('courseSub').textContent = 'พิธีกร AI แนะนำโครงการ กดเริ่มเมื่อพร้อม'; $('homeBack').href = aboutBack(); }
     const w = klass.window || {};
     const total = steps.reduce((a, s) => a + stepMinutes(s), 0);
     const meta = el('div', 'meta');
@@ -460,6 +470,7 @@
   let RECORD = null;
   // โหมดเปิดจากแอป 76 ล้านนาที: ?return=<ลิงก์กลับ> ใช้ได้เฉพาะ https ของ host ใน vidisa76m/index.json return.hosts (กันพาไปเว็บอื่น)
   // จำไว้ใน sessionStorage ให้อยู่ตลอดการใช้งานในแท็บนี้ ปุ่มบันทึกและปุ่มหน้าจบพากลับไปลิงก์นั้น พร้อมบอกช่วง วันที่ และนาที
+  let JOIN = null;                                    // ปุ่มสมัครร่วมโครงการ (index.json join)
   let RETURN = null, RETURN_LABEL = 'กลับไปบันทึกในแอป 76 ล้านนาที', practiced = false;
   function setupReturn(idx) {
     const conf = (idx && idx.return) || {}, hosts = conf.hosts || [];
@@ -826,8 +837,8 @@
   $('nextBtn').addEventListener('click', () => { paused = false; runStep(idx + 1); });
   $('prevBtn').addEventListener('click', () => { if (idx > 0) { paused = false; runStep(idx - 1); } });
   $('exitBtn').addEventListener('click', () => { cancelCurrent(); disableWakeLock(); renderHome(); show('home'); });
-  $('doneBack').textContent = 'ดูช่วงอื่นของวันนี้';
-  $('doneBack').addEventListener('click', () => { location.href = 'vidisa76m' + (day && day.date !== todayIso() ? '?date=' + day.date : ''); });
+  $('doneBack').textContent = !ABOUT ? 'ดูช่วงอื่นของวันนี้' : FROM_SLOT ? 'กลับไปหน้าของช่วง' : 'ไปหน้าวิทิสาสมาธิ 76 ล้านนาที';
+  $('doneBack').addEventListener('click', () => { location.href = ABOUT ? aboutBack() : 'vidisa76m' + (day && day.date !== todayIso() ? '?date=' + day.date : ''); });
 
   function finishDay() {
     cancelCurrent(); disableWakeLock();
@@ -836,6 +847,7 @@
     $('doneText').textContent = `จบ${day.title}แล้ว` + (practiced ? ' ทำวิทิสาสมาธิครบ 5 นาที' : '');
     const box = $('doneLink'); box.innerHTML = '';
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-main'));
+    if (ABOUT && JOIN) box.appendChild(linkButton(JOIN, 'btn btn-main'));
     show('done');
   }
 
@@ -880,6 +892,7 @@
     if (!idx) { box.appendChild(el('div', 'empty', 'ยังโหลดรายการไม่ได้')); return; }
     setupReturn(idx);
     $('indexSub').textContent = idx.subtitle || '';
+    if (idx.about && idx.about.set) { const a = el('a', 'btn btn-ghost aboutLink', idx.about.label); a.href = `vidisa76m?set=${idx.about.set}` + (QS.get('date') && /^\d{4}-\d{2}-\d{2}$/.test(QS.get('date')) ? '&from=' + QS.get('date') : ''); $('heroActs').appendChild(a); }
     RECORD = idx.record_link || null;
     const slots = idx.slots || [];
     const ks = await Promise.all(slots.map((sl) => get(`vidisa76m/${sl.id}/class.json`)));
@@ -945,7 +958,7 @@
     show('home');
     Promise.all([loadClass(), fetch('vidisa76m/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(async ([k, idx]) => {
       await loadMoved(k);
-      RECORD = (idx && idx.record_link) || null;
+      RECORD = (idx && idx.record_link) || null; JOIN = (idx && idx.join && idx.join.url && idx.join) || null;
       setupReturn(idx);
       klass = k;
       if (k) { day = pickDay(k); if (day) steps = flatten(k, day); }
