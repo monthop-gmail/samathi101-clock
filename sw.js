@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samathi-clock-v1.79';
+const CACHE_NAME = 'samathi-clock-v1.80';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -22,7 +22,8 @@ const STATIC_ASSETS = [
   './js/profiles.js',
   './js/audio.js',
   './js/engine.js',
-  './js/tv.js'
+  './js/tv.js',
+  './js/backlink.js'
 ];
 
 self.addEventListener('install', (event) => {

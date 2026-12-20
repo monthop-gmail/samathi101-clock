@@ -39,17 +39,17 @@
     {
      "title": "วิทิสาสมาธิ 76 ล้านนาที",
      "note": "อาจาริยวาท แล้วต่อด้วยวิทิสาสมาธิ เช้า กลางวัน เย็น",
-     "url": "vidisa76m"
+     "url": "vidisa76m?back=moradok"
     },
     {
      "title": "ห้องสมุดธรรม",
      "note": "ธรรมะหลวงพ่อ · ธรรมะ FAQ · บทความ",
-     "url": "library"
+     "url": "library?back=moradok"
     },
     {
      "title": "อาจาริยวาทรายวัน",
      "note": "อาจาริยวาท แล้วต่อด้วยวิทิสาสมาธิ",
-     "url": "ajariyawat"
+     "url": "ajariyawat?back=moradok"
     },
     {
      "title": "เว็บไซต์สถาบันพลังจิตตานุภาพ",
