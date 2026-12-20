@@ -37,9 +37,9 @@ def main():
         cues, buf = [], None                      # รวมบรรทัดสั้นที่ติดกันในย่อหน้าเดียวเป็นหนึ่งหน้าจอ
         for line, (a, b) in zip(e['lines'], t['lines']):
             if not line: buf = None; continue
-            if buf and len(buf[2]) + len(line) < 46: buf[1], buf[2] = b, buf[2] + ' ' + line
+            if buf and len(buf[2]) + len(line) < 46: buf[1], buf[2] = b, buf[2] + '\n' + line
             else: buf = [a, b, line]; cues.append(buf)
-        cues += [[*t['author'], f"{e['author']} {e['author_sub']}"], [*t['source'], e['source']], [*t['closing'], ' '.join(e['closing'])]]
+        cues += [[*t['author'], f"{e['author']}\n{e['author_sub']}"], [*t['source'], e['source']], [*t['closing'], '\n'.join(e['closing'])]]
         for c, n in zip(cues, cues[1:]): c[1] = max(c[1], n[0] - 0.05)   # ข้อความค้างจนขึ้นหน้าถัดไป
         mid = t['closing'][0] - 0.15              # รอยต่อเสียงผู้อ่านข้อความ | เสียงชวนทำวิทิสาสมาธิ (ช่วงเงียบ)
         parts = [f'atrim={cut:.3f}:{mid:.3f},asetpts=PTS-STARTPTS', f'atrim=start={mid:.3f},asetpts=PTS-STARTPTS']
