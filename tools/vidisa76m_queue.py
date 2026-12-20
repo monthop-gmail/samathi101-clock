@@ -7,21 +7,23 @@
 - เช้า: เรื่องที่ลงวันที่ตรงกับวันนั้น ถ้าไม่มีใช้เรื่องหมุนเวียน
 - กลางวัน เย็น (และเช้าที่ไม่มีเรื่องใหม่): เรื่องที่ไม่ได้ใช้นานที่สุดก่อน ไม่ใช้เรื่องที่ลงวันที่หลังวันนั้น
 """
-import argparse, datetime as dt, json, os
+import argparse, datetime as dt, glob, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLOTS = [('morning', 'ช่วงเช้า'), ('noon', 'ช่วงกลางวัน'), ('evening', 'ช่วงเย็น')]
 MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
 path = lambda slot: f'{ROOT}/vidisa76m/{slot}/class.json'
 clip = lambda day: next(s['src'] for s in day['steps'] if s.get('src'))[-14:-4]   # วันที่ของเรื่อง
 MP3 = f'{ROOT}/vidisa76m/ajariyawat'
+ENTRIES = f'{ROOT}/../samathi-ajariyawat-short/entries'
 
 def step(d): return {'type': 'audio', 'title': 'อาจาริยวาท · เสียงอ่าน AI', 'src': f'../ajariyawat/{d}.mp3', 'srt': f'../ajariyawat/{d}.srt', 'minutes': 1}
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--from', dest='a', required=True); ap.add_argument('--until', dest='b', required=True)
     o = ap.parse_args(); a, b = dt.date.fromisoformat(o.a), dt.date.fromisoformat(o.b)
-    ents = json.load(open(f'{ROOT}/ajariyawat/entries.json', encoding='utf-8'))
-    ents = sorted((e for e in (ents if isinstance(ents, list) else ents['entries']) if os.path.exists(f"{MP3}/{e['date']}.mp3")), key=lambda e: e['date'])
+    # อ่านจากโฟลเดอร์ต้นทาง ไม่ใช้ ajariyawat/entries.json เพราะ 76m ไม่ต้องรอคลิป YouTube ของ /ajariyawat
+    ents = [json.load(open(p, encoding='utf-8')) for p in glob.glob(f'{ENTRIES}/*.json')]
+    ents = sorted((e for e in ents if os.path.exists(f"{MP3}/{e['date']}.mp3")), key=lambda e: e['date'])
     k = {s: json.load(open(path(s), encoding='utf-8')) for s, _ in SLOTS}
     last = {}   # เรื่อง -> วันที่ใช้ล่าสุด
     for s, _ in SLOTS:
