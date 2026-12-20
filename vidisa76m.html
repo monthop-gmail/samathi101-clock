@@ -204,7 +204,6 @@
       <p class="label">อนุโมทนาบุญ</p>
       <p class="big" id="doneText">จบรายการของวันนี้แล้ว</p>
       <div id="doneLink"></div>
-      <div id="doneShare"></div>
       <div><button class="btn btn-ghost" id="doneBack" data-tv-back>กลับไปหน้าคิวของวัน</button></div>
     </div>
   </section>
@@ -835,7 +834,6 @@
     setPos(0);
     $('barFill').style.width = '100%';
     $('doneText').textContent = `จบ${day.title}แล้ว` + (practiced ? ' ทำวิทิสาสมาธิครบ 5 นาที' : '');
-    $('doneShare').innerHTML = ''; $('doneShare').appendChild(shareBox());
     const box = $('doneLink'); box.innerHTML = '';
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-main'));
     show('done');
