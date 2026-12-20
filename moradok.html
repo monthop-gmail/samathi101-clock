@@ -976,6 +976,7 @@
         past.hidden = false; past.insertBefore(r, past.children[1] || null);
         past.children[0].textContent = `รอบที่ผ่านมา (${past.children.length - 1} รอบ)`;
       } else cats.appendChild(box);
+      if (c.id === 'projects' && location.hash === '#projects') setTimeout(() => box.scrollIntoView(), 0); // กลับมาจากโครงการอื่น (js/backlink.js)
     }
     const esc = (x) => x.replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
     $('search').addEventListener('input', () => {
