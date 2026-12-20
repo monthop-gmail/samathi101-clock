@@ -24,7 +24,8 @@
      "ช่วงเย็น"
     ],
     "intro": "สวัสดีครับ ขอต้อนรับสู่วิทิสาสมาธิ เจ็ดสิบหกล้านนาที ช่วงเย็นครับ ขอเชิญฟังอาจาริยวาทครับ",
-    "intro_voice": "monthop"
+    "intro_voice": "monthop",
+    "intro_audio": "mc/01_monthop.mp3"
    }
   ],
   "vitisa": [
@@ -40,7 +41,8 @@
     "label": "บันทึกในโครงการ 76 ล้านนาที",
     "url": "https://example.org/form",
     "intro": "ขอเชิญบันทึกวิทิสาสมาธิรอบนี้ ในโครงการเจ็ดสิบหกล้านนาที แล้วกดปุ่ม ไปต่อ ค่ะ",
-    "intro_voice": "salee"
+    "intro_voice": "salee",
+    "intro_audio": "mc/02_salee.mp3"
    }
   ],
   "closing": [
@@ -49,10 +51,11 @@
     "title": "อนุโมทนา",
     "text": [
      "ขออนุโมทนาบุญ",
-     "พบกันใหม่ในช่วงถัดไป"
+     "พบกันใหม่ในวันพรุ่งนี้"
     ],
-    "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในช่วงถัดไปครับ",
-    "intro_voice": "monthop"
+    "intro": "ขออนุโมทนาบุญกับทุกท่านครับ แล้วพบกันใหม่ในวันพรุ่งนี้ครับ",
+    "intro_voice": "monthop",
+    "intro_audio": "mc/03_monthop.mp3"
    }
   ]
  },
@@ -200,6 +203,578 @@
      "type": "video",
      "title": "อาจาริยวาท",
      "youtube": "Wyrg79XNmiU",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "26 ธ.ค. 2569 · ธรรมะรุ่งอรุณ “ธรรมะปฏิสันถาร การต้อนรับด้วยธรรมเป็นมงคลอันสูงสุด” หน้า ๔๒",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "nE_CErUK_iw",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "27 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"การทำบุญให้ถึงพร้อม บุญจะส่งให้เราถึงซึ่งพระนิพพาน\" หน้า ๒๑๘",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "vdiddXfZGXs",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "28 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๘๐",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "d9MgsxNxNzA",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "29 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "Ishtd7E8zw8",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "30 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๑",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "TjD8fUCpdVs",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "31 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๙",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "Wyrg79XNmiU",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "1 ม.ค. 2570 · ธรรมะรุ่งอรุณ “ธรรมะปฏิสันถาร การต้อนรับด้วยธรรมเป็นมงคลอันสูงสุด” หน้า ๔๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "nedyJPGeK2I",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "2 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"ข้อเท็จจริงของสมถะและวิปัสสนาเป็นอย่างไร\" หน้า ๒๒๕",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "RQ4CKf0Jruo",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "3 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๐๕",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "PG6bWUFOgaE",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "4 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "Q9RRIi68V-Q",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "5 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๗",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "FaJYeB04_ZM",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "6 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "_N2E1py7oIs",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "7 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"ปาฏิหาริย์แห่งบุญ\" หน้า ๒๒๒",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "m5GcFfXS0h8",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "8 ม.ค. 2570 · ธรรมะรุ่งอรุณ เล่ม ๓ หน้า ๒๒๓",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "20bfcMX-7T8",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "9 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"ข้อเท็จจริงของสมถะและวิปัสสนาเป็นอย่างไร\" หน้า ๒๒๕",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "ZLlyh8uiKiM",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "10 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๔",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "zsZmVyHmmFU",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "11 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๐",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "_F71Ql_5JpU",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "12 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "9SziBt4RkVc",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "13 ม.ค. 2570 · ธรรมะรุ่งอรุณ “ธรรมะปฏิสันถาร การต้อนรับด้วยธรรมเป็นมงคลอันสูงสุด” หน้า ๔๒",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "nE_CErUK_iw",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "14 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"การทำบุญให้ถึงพร้อม บุญจะส่งให้เราถึงซึ่งพระนิพพาน\" หน้า ๒๑๘",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "vdiddXfZGXs",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "15 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๘๐",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "d9MgsxNxNzA",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "16 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "video",
+     "title": "อาจาริยวาท",
+     "youtube": "Ishtd7E8zw8",
      "minutes": 1
     },
     {
