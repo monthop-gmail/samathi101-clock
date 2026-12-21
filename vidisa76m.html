@@ -138,6 +138,30 @@
     .status { min-height: 1.6em; color: #cbd5e1; margin: 4px 0; font-size: 0.95em; }
     .status.warn { color: #fbbf24; }
     .countdown { color: #94a3b8; font-size: 0.9em; margin-top: 14px; min-height: 1.4em; }
+    /* จอทองของช่วงอ่านอาจาริยวาท */
+    #stage.gold { background: linear-gradient(180deg, #fdeaa9 0%, #fbdc85 55%, #f8d064 100%); }
+    #stage.gold .pill, #stage.gold .btn-ghost { background: rgba(255,255,255,0.35); color: #5b3d1e; border-color: rgba(91,61,30,0.35); }
+    #stage.gold .btn-main { background: #74512d; color: #fff3d6; }
+    #stage.gold #stepCount, #stage.gold .countdown { color: #8a6a3a; }
+    #stage.gold .bar { background: rgba(91,61,30,0.15); } #stage.gold .bar i { background: #74512d; }
+    #stage.gold #stepTitle { display: none; }
+    #stage.gold #body { justify-content: flex-start; padding-top: 6px; }
+    .reader { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; color: #5b3d1e; }
+    .r-org { align-self: flex-start; font-size: 0.95em; color: #74512d; margin-bottom: 6px; }
+    .r-photo { width: min(52vw, 30vh, 230px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #3f6df6; flex: none; }
+    .r-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .r-photo.empty { background: rgba(116,81,45,0.12); border: 2px dashed rgba(116,81,45,0.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.8em; color: #8a6a3a; padding: 18px; white-space: pre-line; line-height: 1.5; }
+    .r-name { margin-top: 10px; font-weight: 700; font-size: 0.95em; line-height: 1.5; white-space: pre-line; transition: transform 0.4s ease; }
+    .r-name.hl { transform: scale(1.12); }
+    .r-pill { margin-top: 10px; background: #74512d; color: #fff; font-weight: 700; font-size: 1.25em; border-radius: 999px; padding: 5px 34px; }
+    .r-note { margin-top: 5px; font-size: 0.75em; color: #8a6a3a; }
+    .r-label { margin-top: 14px; min-height: 1.3em; font-size: 0.9em; color: #8a6a3a; }
+    .r-text { min-height: 5.4em; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: clamp(1.15em, 5vw, 1.5em); line-height: 1.6; white-space: pre-line; opacity: 0; }
+    .r-text.in { animation: rIn 0.6s ease forwards; }
+    @media (max-height: 700px) { .r-photo { width: min(44vw, 20vh); } .r-text { min-height: 4.8em; } .r-label { margin-top: 6px; } .r-pill { font-size: 1.1em; } }
+    @keyframes rIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .r-orn { margin-top: 8px; width: 100%; display: flex; align-items: center; gap: 10px; color: #c79a4a; font-size: 0.8em; }
+    .r-orn::before, .r-orn::after { content: ''; flex: 1; height: 1px; background: #c79a4a; opacity: 0.7; }
 
     /* พิธีกร */
     #mc { margin: 0 14px; padding: 10px 14px; border-radius: 14px; background: rgba(245,200,106,0.1); border: 1px solid rgba(245,200,106,0.35);
@@ -474,6 +498,7 @@
   let RECORD = null;
   // โหมดเปิดจากแอป 76 ล้านนาที: ?return=<ลิงก์กลับ> ใช้ได้เฉพาะ https ของ host ใน vidisa76m/index.json return.hosts (กันพาไปเว็บอื่น)
   // จำไว้ใน sessionStorage ให้อยู่ตลอดการใช้งานในแท็บนี้ ปุ่มบันทึกและปุ่มหน้าจบพากลับไปลิงก์นั้น พร้อมบอกช่วง วันที่ และนาที
+  let CARD = null;                                    // หน้าตาจอทองของช่วงอ่าน (index.json reader_card)
   let JOIN = null;                                    // ปุ่มสมัครร่วมโครงการ (index.json join)
   let RETURN = null, RETURN_LABEL = 'กลับไปบันทึกในแอป 76 ล้านนาที', practiced = false;
   function setupReturn(idx) {
@@ -767,7 +792,21 @@
     const promise = new Promise((r) => { resolve = r; });
     const fallback = (why) => { debug('audio ไม่พร้อม: ' + why); if (cancelled) return; inner = placeholder(s, 'เสียงบรรยายพร้อมคำบรรยาย'); if (paused) inner.pause(); inner.promise.then(resolve); };
     const v = $('view'); v.innerHTML = '';
-    const cap = el('div', 'caption', ''); v.appendChild(cap);
+    // จอทองแบบคลิป "หลวงพ่อสอนว่า" ของสถาบัน (ผู้ประสานงานขอ 21 ธ.ค. 2569): ชื่อสถาบัน → วงกลมภาพ → ชื่อผู้กล่าว → ป้าย → ข้อความตามเสียง
+    const C = CARD || {}, stage = $('stage'); stage.classList.add('gold');
+    const ungold = () => stage.classList.remove('gold');
+    const rd = el('div', 'reader'); v.appendChild(rd);
+    if (C.org) rd.appendChild(el('div', 'r-org', C.org));
+    const ph = el('div', 'r-photo' + (C.portrait ? '' : ' empty'));
+    if (C.portrait) { const im = el('img'); im.src = 'vidisa76m/' + C.portrait; im.alt = ''; ph.appendChild(im); } else ph.appendChild(el('span', null, C.portrait_note || 'ภาพ'));
+    rd.appendChild(ph);
+    const nm = el('div', 'r-name', (C.name || []).join('\n')); rd.appendChild(nm);
+    rd.appendChild(el('div', 'r-pill', C.pill || 'อาจาริยวาท'));
+    if (C.voice_note) rd.appendChild(el('div', 'r-note', C.voice_note));
+    const lab = el('div', 'r-label', ''); rd.appendChild(lab);
+    const cap = el('div', 'r-text', ''); rd.appendChild(cap);
+    rd.appendChild(el('div', 'r-orn', '❖'));
+    let shown = null;
     let cues = [];
     if (s.srt) fetch(dataDir + s.srt, { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => { cues = parseSrt(t); }).catch(() => {});
     const key = 'lec:' + i; sounds[key] = dataDir + s.src;
@@ -775,17 +814,25 @@
     let started = false;
     bank.play(key).then((reason) => { if (!started && !cancelled && (reason === 'error' || reason === 'blocked')) fallback(reason); });
     a.onended = () => { if (!cancelled) resolve('ended'); };
+    promise.then(ungold);
     a.ontimeupdate = () => {
       started = started || a.currentTime > 0;
       const c = cues.find((q) => a.currentTime >= q.from && a.currentTime < q.to);
-      cap.textContent = c ? c.text : '';
+      if (c !== shown) {
+        shown = c;
+        const n = c ? cues.indexOf(c) : -1, isName = !!c && !!(C.name || [])[0] && c.text.indexOf(C.name[0]) === 0;
+        const afterName = n > 0 && !!(C.name || [])[0] && cues[n - 1].text.indexOf(C.name[0]) === 0;
+        nm.classList.toggle('hl', isName);
+        lab.textContent = afterName ? (C.source_label || '') : '';
+        cap.classList.remove('in'); cap.textContent = c && !isName ? c.text.replace(/^[“"]|[”"]$/g, '') : ''; void cap.offsetWidth; cap.classList.add('in');
+      }
       if (isFinite(a.duration)) $('countdown').textContent = `เหลือ ${Math.ceil((a.duration - a.currentTime) / 60)} นาที`;
     };
     return {
       promise,
       pause() { if (inner) inner.pause(); else a.pause(); },
       resume() { if (inner) inner.resume(); else a.play().catch(() => {}); },
-      cancel() { cancelled = true; a.onended = null; a.ontimeupdate = null; if (inner) inner.cancel(); bank.stopAll(); resolve('cancelled'); }
+      cancel() { cancelled = true; a.onended = null; a.ontimeupdate = null; if (inner) inner.cancel(); bank.stopAll(); ungold(); resolve('cancelled'); }
     };
   }
 
@@ -962,7 +1009,7 @@
     show('home');
     Promise.all([loadClass(), fetch('vidisa76m/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(async ([k, idx]) => {
       await loadMoved(k);
-      RECORD = (idx && idx.record_link) || null; JOIN = (idx && idx.join && idx.join.url && idx.join) || null;
+      RECORD = (idx && idx.record_link) || null; JOIN = (idx && idx.join && idx.join.url && idx.join) || null; CARD = (idx && idx.reader_card) || null;
       setupReturn(idx);
       klass = k;
       if (k) { day = pickDay(k); if (day) steps = flatten(k, day); }
