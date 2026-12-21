@@ -70,6 +70,8 @@
     .slots .tile { min-height: 120px; text-decoration: none; color: inherit; }
     .slots .tile .tt { font-size: 1.3em; color: var(--gold); }
     .slots .tile.now { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,164,74,0.35); }
+    .slots .tile .tm { white-space: pre-line; }   /* ขึ้นบรรทัดตามที่กำหนด ไม่ตัดกลางคำ วิทิสาสมาธิ */
+    @media (max-width: 350px) { .slots { gap: 6px; } .slots .tile { padding: 10px 7px; } .slots .tile .tt { font-size: 1.1em; } .slots .tile .tm { font-size: 0.72em; } }
     .slots .tile.did .tm { color: #86efac; }
     .sharehint { color: #94a3b8; font-size: 0.9em; text-align: center; margin: 6px 0 8px; }
     .round summary { cursor: pointer; font-size: 1.15em; color: var(--gold); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
@@ -916,7 +918,7 @@
       if (did) t.classList.add('did');
       t.appendChild(el('span', 'tn', isNow ? 'ช่วงนี้' : ''));
       t.appendChild(el('span', 'tt', sl.label));
-      t.appendChild(el('span', 'tm', !d ? 'ยังไม่มีคิว' : did ? '✓ ทำแล้ว' : 'อาจาริยวาท + วิทิสาสมาธิ 5 นาที'));
+      t.appendChild(el('span', 'tm', !d ? 'ยังไม่มีคิว' : did ? '✓ ทำแล้ว' : 'อาจาริยวาท +\nวิทิสาสมาธิ\n5 นาที'));
       box.appendChild(t);
     });
     const top = $('recordTop');
