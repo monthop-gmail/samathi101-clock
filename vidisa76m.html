@@ -24,6 +24,7 @@
     .btn { font: inherit; font-size: 1.05em; border: none; border-radius: 14px; padding: 14px 24px; margin: 6px 4px; cursor: pointer; }
     .btn-main { background: linear-gradient(135deg, #f5c86a, #e09b3d); color: #1f1300; font-weight: 700; }
     .btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-ghost.btn-gold { border-color: var(--gold); color: var(--gold); }
     .btn[disabled] { opacity: 0.45; cursor: default; }
     .tag { display: inline-block; font-size: 0.75em; color: #fbbf24; border: 1px solid #fbbf2466; border-radius: 6px; padding: 1px 6px; }
 
@@ -845,7 +846,7 @@
     cancelCurrent(); disableWakeLock();
     setPos(0);
     $('barFill').style.width = '100%';
-    $('doneText').textContent = `จบ${day.title}แล้ว` + (practiced ? ' ทำวิทิสาสมาธิครบ 5 นาที' : '');
+    $('doneText').textContent = `จบ${day.title}แล้ว` + (practiced ? '\nทำวิทิสาสมาธิครบ 5 นาที' : ''); $('doneText').style.whiteSpace = 'pre-line';
     const box = $('doneLink'); box.innerHTML = '';
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-main'));
     if (ABOUT && JOIN) box.appendChild(linkButton(JOIN, 'btn btn-main'));
@@ -924,7 +925,7 @@
     top.appendChild(shareBox(`${idx.title} · ${thaiDate(sel)} · ฟังอาจาริยวาท แล้วทำวิทิสาสมาธิ 5 นาที เช้า กลางวัน เย็น`, dayLink));
     if (RETURN) { const a = el('a', 'btn btn-ghost', '← กลับไปแอป 76 ล้านนาที'); a.href = RETURN.href; a.style.display = 'inline-block'; a.style.textDecoration = 'none'; top.appendChild(a); }
     else {
-      if (idx.join && idx.join.url) top.appendChild(linkButton(idx.join, 'btn btn-main'));
+      if (idx.join && idx.join.url) top.appendChild(linkButton(idx.join, 'btn btn-ghost btn-gold'));   // เส้นทองเท่ากล่องช่วงของวัน ไม่ใช้ปุ่มทองทึบ (ผู้ประสานงานขอ 21 ธ.ค. 2569)
       if (RECORD) top.appendChild(linkButton(RECORD, 'btn btn-ghost'));
       if (idx.project && idx.project.url) top.appendChild(linkButton(idx.project, 'btn btn-ghost'));
     }
