@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samathi-clock-v1.85';
+const CACHE_NAME = 'samathi-clock-v1.86';
 const STATIC_ASSETS = [
   './',
   './index.html',
