@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>สมาธิน่ารัก · โหมดเยาวชน</title>
+  <meta property="og:title" content="สมาธิน่ารัก · โหมดเยาวชน">
+  <meta property="og:description" content="ทำวิทิสาสมาธิ สะสมแต้ม แต่งซีนของตัวเอง · สถาบันพลังจิตตานุภาพ">
+  <link rel="icon" href="icon.svg">
+  <script src="js/NoSleep.min.js"></script>
+  <style>
+    :root { --gold: #f5c86a; --ink: #0f172a; --card: rgba(255,255,255,0.06); --line: rgba(255,255,255,0.12); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--ink); color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif; }
+    .screen { display: none; min-height: 100vh; }
+    .screen.active { display: flex; flex-direction: column; }
+    button { font: inherit; }
+
+    /* หน้าแรก */
+    #home { padding: 16px 16px 40px; max-width: 560px; margin: 0 auto; width: 100%; }
+    .brand { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; color: #cbd5e1; font-size: 0.85em; }
+    .brand b { color: var(--gold); font-weight: 600; }
+    h1 { font-size: 1.5em; margin: 6px 0 2px; }
+    .tag { display: inline-block; font-size: 0.72em; color: #fbbf24; border: 1px solid #fbbf2466; border-radius: 6px; padding: 1px 6px; margin-bottom: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0 12px; }
+    .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; text-align: center; }
+    .stat .n { font-size: 1.35em; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .stat .l { font-size: 0.75em; color: #94a3b8; }
+    .level { font-size: 0.85em; color: #cbd5e1; margin: 0 0 10px; }
+    .level i { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.1); margin-top: 5px; overflow: hidden; }
+    .level i b { display: block; height: 100%; background: var(--gold); }
+    .stagebox { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); }
+    .cheer { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 12px 0; line-height: 1.6; }
+    .cheer small { display: block; color: var(--gold); margin-bottom: 2px; }
+    .mins { display: flex; gap: 8px; margin: 0 0 10px; }
+    .mins button { flex: 1; background: transparent; color: #cbd5e1; border: 1px solid var(--line); border-radius: 12px; padding: 10px; cursor: pointer; }
+    .mins button.on { border-color: var(--gold); color: var(--gold); font-weight: 700; }
+    .btn { font-size: 1.05em; border: none; border-radius: 14px; padding: 14px 22px; cursor: pointer; }
+    .btn-main { background: linear-gradient(135deg, #f5c86a, #e09b3d); color: #1f1300; font-weight: 700; width: 100%; font-size: 1.2em; }
+    .btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.25); }
+    .hint { color: #94a3b8; font-size: 0.85em; text-align: center; margin: 8px 0 0; min-height: 1.3em; }
+    h2 { font-size: 1.1em; margin: 26px 0 10px; color: var(--gold); }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .tile { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; color: inherit; cursor: pointer; }
+    .tile.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+    .tile .mini { position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 8px; }
+    .tile .em { font-size: 2em; line-height: 1.3; }
+    .tile .nm { font-weight: 600; }
+    .tile .st { font-size: 0.8em; color: #94a3b8; margin-top: 2px; }
+    .tile.lock .st { color: var(--gold); }
+    .tile.cant { opacity: 0.55; }
+    .items { grid-template-columns: repeat(3, 1fr); }
+    .foot { margin-top: 28px; color: #94a3b8; font-size: 0.8em; line-height: 1.7; }
+    .foot a, .foot button { color: #94a3b8; background: none; border: none; padding: 0; text-decoration: underline; cursor: pointer; }
+
+    /* ซีน */
+    .scene { position: absolute; inset: 0; }
+    .scene svg { width: 100%; height: 100%; display: block; }
+    .scene .it { position: absolute; font-size: clamp(20px, 7vw, 34px); transform: translate(-50%, -50%); animation: float 5s ease-in-out infinite; }
+    .scene .it:nth-child(odd) { animation-duration: 6.5s; }
+    @keyframes float { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+    @media (prefers-reduced-motion: reduce) { .scene .it { animation: none; } }
+
+    /* จับเวลา / จบ */
+    #timer, #done { position: fixed; inset: 0; align-items: center; text-align: center; background: var(--ink); }
+    .top { position: relative; width: 100%; max-width: 560px; aspect-ratio: 4 / 3; max-height: 46vh; flex: none; overflow: hidden; }
+    .panel { flex: 1; width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 20px max(22px, env(safe-area-inset-bottom)); }
+    #done .top { max-height: 30vh; } #done .panel { justify-content: flex-start; overflow: auto; min-height: 0; }
+    @media (max-height: 700px) { .gain { font-size: 2em; } .lines { line-height: 1.5; font-size: 0.9em; } .big { font-size: 1.05em; margin: 4px auto 10px; } }
+    .label { color: var(--gold); letter-spacing: 0.08em; margin: 0; }
+    .ring { position: relative; width: min(46vw, 190px); aspect-ratio: 1; margin: 8px auto 6px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 12; }
+    .ring .bg { stroke: rgba(255,255,255,0.12); }
+    .ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 0.4s linear; }
+    .ring .time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.2em; font-variant-numeric: tabular-nums; font-weight: 300; }
+    .status { min-height: 1.6em; color: #cbd5e1; margin: 2px 0 10px; font-size: 0.95em; }
+    .status.warn { color: #fbbf24; }
+    .row { display: flex; gap: 8px; justify-content: center; }
+    .gain { font-size: 2.6em; font-weight: 800; color: var(--gold); margin: 4px 0 0; }
+    .lines { color: #cbd5e1; line-height: 1.8; margin: 6px 0 12px; white-space: pre-line; }
+    .big { font-size: 1.25em; line-height: 1.6; margin: 8px auto 14px; max-width: 420px; }
+    #debugLog { position: fixed; bottom: 0; left: 0; right: 0; max-height: 30vh; overflow: auto; margin: 0; padding: 8px; background: #111827ee; color: #a7f3d0; font-size: 11px; white-space: pre-wrap; z-index: 9; }
+  </style>
+</head>
+<body>
+
+  <!-- 1) หน้าแรก -->
+  <section class="screen active" id="home">
+    <div class="brand"><b>สถาบันพลังจิตตานุภาพ</b><span id="modeTag"></span></div>
+    <h1>สมาธิน่ารัก</h1>
+    <span class="tag">ต้นแบบ · โหมดเยาวชน · รอสถาบันอนุญาตก่อนเผยแพร่</span>
+    <div class="stats">
+      <div class="stat"><div class="n" id="sPoints">0</div><div class="l">⭐ แต้ม</div></div>
+      <div class="stat"><div class="n" id="sStreak">0</div><div class="l">🔥 วันต่อเนื่อง</div></div>
+      <div class="stat"><div class="n" id="sMinutes">0</div><div class="l">⏳ นาทีสะสม</div></div>
+    </div>
+    <p class="level"><span id="levelText"></span><i><b id="levelBar"></b></i></p>
+    <div class="stagebox"><div class="scene" id="homeScene"></div></div>
+    <div class="cheer"><small>กำลังใจวันนี้</small><span id="cheerText"></span></div>
+    <div class="mins" id="mins"></div>
+    <button class="btn btn-main" id="startBtn">เริ่มวิทิสาสมาธิ</button>
+    <p class="hint" id="startHint"></p>
+
+    <h2>เลือกซีน</h2>
+    <div class="grid" id="sceneGrid"></div>
+    <h2>ร้านไอเทม</h2>
+    <div class="grid items" id="itemGrid"></div>
+    <p class="hint" id="shopHint"></p>
+
+    <div class="foot">
+      แต้มได้จากการนั่งครบเวลาเท่านั้น ใช้แลกซีนและไอเทมในหน้านี้ ไม่มีการใช้เงินจริง<br>
+      ข้อมูลทั้งหมดอยู่ในเครื่องนี้ ไม่ส่งออกไปที่ใด ·
+      <button id="resetBtn">ล้างข้อมูลในเครื่องนี้</button><br>
+      <a href="./">← กลับไปหน้าจับเวลา</a>
+    </div>
+  </section>
+
+  <!-- 2) จับเวลา -->
+  <section class="screen" id="timer">
+    <div class="top"><div class="scene" id="timerScene"></div></div>
+    <div class="panel">
+      <p class="label">วิทิสาสมาธิ</p>
+      <div class="ring">
+        <svg viewBox="0 0 320 320"><circle class="bg" cx="160" cy="160" r="140"/><circle class="fg" id="ringFg" cx="160" cy="160" r="140"/></svg>
+        <div class="time" id="timeText">05:00</div>
+      </div>
+      <p class="status" id="status"></p>
+      <p class="hint" style="margin:0 0 12px">หลับตาเบา ๆ วางมือถือไว้ข้างตัวได้เลย ระฆังจะดังเมื่อครบเวลา</p>
+      <div class="row">
+        <button class="btn btn-ghost" id="pauseBtn">หยุดชั่วคราว</button>
+        <button class="btn btn-ghost" id="stopBtn">เลิกรอบนี้</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) จบ -->
+  <section class="screen" id="done">
+    <div class="top"><div class="scene" id="doneScene"></div></div>
+    <div class="panel">
+      <p class="label">อนุโมทนา</p>
+      <p class="gain" id="gainText"></p>
+      <p class="lines" id="gainLines"></p>
+      <p class="big" id="doneCheer"></p>
+      <button class="btn btn-main" id="doneBack">กลับไปแต่งซีน</button>
+    </div>
+  </section>
+
+  <script src="js/profiles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script>
+  'use strict';
+  // ต้นแบบ /narak โหมดเยาวชน (ผู้ประสานงานขอ 22 ธ.ค. 2569) รอบแรก: ซีน แต้ม ไอเทม คำให้กำลังใจ
+  // ยังไม่มี: AI จับการหลับตา และการอ่านชีพจรจากนาฬิกา (รอบสอง ต้องให้สถาบันเห็นชอบก่อน)
+  const CONFIG = window.SAMATHI_PROFILES;
+  const PHASE = SamathiEngine.PHASE;
+  const $ = (id) => document.getElementById(id);
+  const QS = new URLSearchParams(location.search);
+  const FAST = QS.get('fast') === '1';                 // โหมดสาธิตสำหรับทีม: รอบละ 12 วินาที
+  const KEY = 'samathi-narak';
+  const DAILY_CAP = 3;                                 // รับแต้มได้วันละกี่รอบ (กันนั่งเพื่อปั๊มแต้ม)
+
+  // ── ข้อมูลของเกม ─────────────────────────────────────────────
+  const SCENES = [
+    { id: 'forest', name: 'ป่ายามเช้า', cost: 0 },
+    { id: 'water', name: 'ริมน้ำ', cost: 0 },
+    { id: 'temple', name: 'ลานวัดยามเย็น', cost: 120 },
+    { id: 'night', name: 'ฟ้ากลางคืน', cost: 200 }
+  ];
+  const ITEMS = [
+    { id: 'flower', em: '🌸', name: 'ดอกไม้', cost: 20, x: 22, y: 86 },
+    { id: 'tree', em: '🌳', name: 'ต้นไม้', cost: 30, x: 84, y: 66 },
+    { id: 'lantern', em: '🏮', name: 'โคมไฟ', cost: 40, x: 14, y: 44 },
+    { id: 'butterfly', em: '🦋', name: 'ผีเสื้อ', cost: 50, x: 72, y: 40 },
+    { id: 'bird', em: '🐦', name: 'นกน้อย', cost: 60, x: 30, y: 20 },
+    { id: 'star', em: '⭐', name: 'ดาว', cost: 80, x: 86, y: 14 },
+    { id: 'bell', em: '🔔', name: 'ระฆังใบเล็ก', cost: 100, x: 50, y: 12 },
+    { id: 'rainbow', em: '🌈', name: 'สายรุ้ง', cost: 150, x: 62, y: 24 }
+  ];
+  const LEVELS = [
+    { min: 0, name: 'ผู้เริ่มต้น' }, { min: 15, name: 'ผู้ตั้งใจ' }, { min: 60, name: 'ผู้สม่ำเสมอ' },
+    { min: 150, name: 'ผู้มีใจนิ่ง' }, { min: 300, name: 'ผู้สะสมพลังจิต' }
+  ];
+  // คำให้กำลังใจ: เขียนและตรวจไว้ล่วงหน้า ไม่ให้ AI แต่งสด ไม่ใช่คำสอนธรรมะ
+  const CHEER_BEFORE = [
+    'วันนี้มาแล้ว เก่งมาก นั่งสบาย ๆ หลับตาเบา ๆ นะ',
+    'ไม่ต้องรีบ ค่อย ๆ หายใจสบาย ๆ ก็พอ',
+    'แค่ตั้งใจนั่ง ก็เริ่มต้นได้ดีแล้ว',
+    'วางเรื่องอื่นไว้ก่อน ให้เวลานี้เป็นของเรา',
+    'ใจวอกแวกบ้างไม่เป็นไร กลับมานึกคำบริกรรมใหม่ได้เสมอ',
+    'นั่งวันละนิด ทำได้ทุกวัน สำคัญกว่านั่งนานวันเดียว'
+  ];
+  const CHEER_AFTER = [
+    'นั่งครบแล้ว ยอดเยี่ยมมาก',
+    'วันนี้ทำได้ดี พรุ่งนี้มาอีกนะ',
+    'ความตั้งใจของเธอวันนี้ น่าชื่นใจมาก',
+    'ทำได้ครบเวลา เก่งมากจริง ๆ',
+    'อีกหนึ่งวันที่ได้ดูแลใจตัวเอง ดีมากเลย',
+    'ค่อย ๆ สะสมไปทุกวัน แบบนี้แหละดีที่สุด'
+  ];
+
+  // ── เก็บข้อมูลในเครื่อง ──────────────────────────────────────
+  const blank = () => ({ points: 0, minutes: 0, sessions: 0, streak: 0, lastDay: '', day: '', dayCount: 0, scene: 'forest', scenes: ['forest', 'water'], items: {}, mins: 5 });
+  function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return blank(); } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* โหมดส่วนตัวของบางเบราว์เซอร์เขียนไม่ได้ */ } }
+  let S = load();
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const today = () => iso(new Date());
+  const yesterday = () => { const d = new Date(); d.setDate(d.getDate() - 1); return iso(d); };
+  const pick = (list, n) => list[n % list.length];
+  const dayNumber = () => Math.floor(Date.now() / 86400000);
+
+  let debugLog = null;
+  if (QS.get('debug') === '1') { debugLog = document.createElement('pre'); debugLog.id = 'debugLog'; document.body.appendChild(debugLog); }
+  const t0 = Date.now();
+  function debug(text) { console.log('[narak]', text); if (debugLog) { debugLog.textContent += `${((Date.now() - t0) / 1000).toFixed(1)}s ${text}\n`; debugLog.scrollTop = 1e9; } }
+
+  // ── ซีน (วาดด้วย SVG ในหน้าเอง ไม่ใช้ภาพจากภายนอก) ────────────
+  const SKY = {
+    forest: ['#bfe6ff', '#fff3cf'], water: ['#ffd9b8', '#bfe3f5'], temple: ['#ffb36b', '#7a4a8c'], night: ['#0b1437', '#27376e']
+  };
+  function sceneSvg(id) {
+    const [a, b] = SKY[id] || SKY.forest, g = 'g' + id + Math.random().toString(36).slice(2, 7);
+    let body = '';
+    if (id === 'forest') body = `<circle cx="285" cy="70" r="30" fill="#ffe08a"/>
+      <path d="M0 190 Q90 140 180 180 T360 165 V270 H0Z" fill="#9bd39a"/><path d="M0 215 Q120 180 220 212 T360 200 V270 H0Z" fill="#6fb873"/>
+      ${[30, 70, 300, 335].map((x, i) => `<path d="M${x} ${200 - i % 2 * 8} l-16 34 h32z" fill="#3f8f56"/>`).join('')}`;
+    if (id === 'water') body = `<path d="M0 150 L70 95 L130 140 L200 85 L280 135 L360 100 V170 H0Z" fill="#9db7d6"/>
+      <rect x="0" y="165" width="360" height="70" fill="#7cc4e8"/>${[178, 196, 214].map((y, i) => `<path d="M${20 + i * 40} ${y} h60 M${190 + i * 25} ${y + 6} h70" stroke="#d9f1fb" stroke-width="3" stroke-linecap="round"/>`).join('')}
+      <path d="M0 232 Q180 212 360 232 V270 H0Z" fill="#e8d6a8"/>`;
+    if (id === 'temple') body = `<circle cx="80" cy="120" r="34" fill="#ffe2a3"/>
+      <path d="M0 205 H360 V270 H0Z" fill="#3b2a4d"/>
+      <path d="M215 205 V150 H305 V205Z M200 152 L260 110 L320 152Z M222 126 L260 92 L298 126Z" fill="#2a1d38"/>
+      <path d="M40 205 v-40 M30 170 q10 -22 20 0z" stroke="#2a1d38" stroke-width="5" fill="#2a1d38"/>`;
+    if (id === 'night') body = `<circle cx="280" cy="68" r="26" fill="#fdf3c4"/><circle cx="291" cy="60" r="24" fill="${a}"/>
+      ${[[40, 40], [90, 80], [150, 30], [200, 95], [120, 130], [330, 140], [20, 120], [240, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}
+      <path d="M0 200 Q100 160 200 195 T360 180 V270 H0Z" fill="#16204a"/><path d="M0 225 Q140 198 360 222 V270 H0Z" fill="#0d1533"/>`;
+    // ตัวละครนั่งหลับตา (รูปทรงง่าย ๆ ไม่ใช่รูปบุคคลจริง)
+    const kid = `<g transform="translate(180 208)"><ellipse cx="0" cy="44" rx="46" ry="9" fill="rgba(0,0,0,0.18)"/>
+      <path d="M-34 40 Q-40 6 0 4 Q40 6 34 40 Q0 52 -34 40Z" fill="#f6b756"/><ellipse cx="0" cy="38" rx="20" ry="7" fill="#ffe0b5"/>
+      <circle cx="0" cy="-18" r="24" fill="#ffe0b5"/><path d="M-24 -22 Q-20 -46 0 -44 Q20 -46 24 -22 Q10 -34 0 -32 Q-10 -34 -24 -22Z" fill="#4a3526"/>
+      <path d="M-13 -16 q5 5 10 0 M3 -16 q5 5 10 0" stroke="#4a3526" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M-6 -5 q6 5 12 0" stroke="#c9735a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <circle cx="-16" cy="-9" r="4" fill="#ffb9a3" opacity="0.7"/><circle cx="16" cy="-9" r="4" fill="#ffb9a3" opacity="0.7"/></g>`;
+    return `<svg viewBox="0 0 360 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="360" height="270" fill="url(#${g})"/>${body}${kid}</svg>`;
+  }
+  function drawScene(box, id, withItems) {
+    box.innerHTML = sceneSvg(id);
+    if (!withItems) return;
+    ITEMS.forEach((it) => {
+      if (!S.items[it.id]) return;
+      const e = document.createElement('span'); e.className = 'it'; e.textContent = it.em; e.style.left = it.x + '%'; e.style.top = it.y + '%';
+      box.appendChild(e);
+    });
+  }
+
+  // ── หน้าแรก ──────────────────────────────────────────────────
+  function levelOf(min) { let i = 0; LEVELS.forEach((l, n) => { if (min >= l.min) i = n; }); return i; }
+  function renderHome() {
+    $('modeTag').textContent = FAST ? 'โหมดสาธิต รอบละ 12 วินาที' : '';
+    $('sPoints').textContent = S.points;
+    const alive = S.lastDay === today() || S.lastDay === yesterday();
+    $('sStreak').textContent = alive ? S.streak : 0;
+    $('sMinutes').textContent = Math.round(S.minutes);
+    const li = levelOf(S.minutes), next = LEVELS[li + 1];
+    $('levelText').textContent = `ระดับ ${li + 1} · ${LEVELS[li].name}` + (next ? ` · อีก ${Math.ceil(next.min - S.minutes)} นาทีถึงระดับถัดไป` : ' · ระดับสูงสุดของต้นแบบ');
+    $('levelBar').style.width = (next ? Math.min(100, (S.minutes - LEVELS[li].min) / (next.min - LEVELS[li].min) * 100) : 100) + '%';
+    drawScene($('homeScene'), S.scene, true);
+    $('cheerText').textContent = pick(CHEER_BEFORE, dayNumber() + S.sessions);
+    const left = S.day === today() ? Math.max(0, DAILY_CAP - S.dayCount) : DAILY_CAP;
+    $('startHint').textContent = left ? `วันนี้รับแต้มได้อีก ${left} รอบ` : 'วันนี้รับแต้มครบแล้ว นั่งต่อได้ แต้มจะเริ่มนับใหม่พรุ่งนี้';
+
+    const mins = $('mins'); mins.innerHTML = '';
+    [3, 5].forEach((m) => {
+      const b = document.createElement('button'); b.textContent = `${m} นาที · ${m * 10} แต้ม`; b.className = S.mins === m ? 'on' : '';
+      b.addEventListener('click', () => { S.mins = m; save(); renderHome(); });
+      mins.appendChild(b);
+    });
+
+    const sg = $('sceneGrid'); sg.innerHTML = '';
+    SCENES.forEach((sc) => {
+      const own = S.scenes.includes(sc.id), t = document.createElement('button');
+      t.className = 'tile' + (S.scene === sc.id ? ' on' : '') + (own ? '' : ' lock') + (!own && S.points < sc.cost ? ' cant' : '');
+      const mini = document.createElement('div'); mini.className = 'mini'; const inner = document.createElement('div'); inner.className = 'scene'; inner.innerHTML = sceneSvg(sc.id); mini.appendChild(inner);
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = sc.name;
+      const st = document.createElement('div'); st.className = 'st'; st.textContent = S.scene === sc.id ? 'ใช้อยู่' : own ? 'แตะเพื่อใช้' : `แลก ${sc.cost} แต้ม`;
+      t.append(mini, nm, st);
+      t.addEventListener('click', () => {
+        if (own) { S.scene = sc.id; save(); renderHome(); return; }
+        if (!buy(sc.cost, sc.name)) return;
+        S.scenes.push(sc.id); S.scene = sc.id; save(); renderHome(); say(`ได้ซีน ${sc.name} แล้ว`);
+      });
+      sg.appendChild(t);
+    });
+
+    const ig = $('itemGrid'); ig.innerHTML = '';
+    ITEMS.forEach((it) => {
+      const own = it.id in S.items, on = !!S.items[it.id], t = document.createElement('button');
+      t.className = 'tile' + (on ? ' on' : '') + (own ? '' : ' lock') + (!own && S.points < it.cost ? ' cant' : '');
+      const em = document.createElement('div'); em.className = 'em'; em.textContent = it.em;
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = it.name;
+      const st = document.createElement('div'); st.className = 'st'; st.textContent = on ? 'วางอยู่' : own ? 'เก็บไว้' : `${it.cost} แต้ม`;
+      t.append(em, nm, st);
+      t.addEventListener('click', () => {
+        if (own) { S.items[it.id] = !on; save(); renderHome(); return; }
+        if (!buy(it.cost, it.name)) return;
+        S.items[it.id] = true; save(); renderHome(); say(`ได้ ${it.name} แล้ว วางในซีนให้แล้ว`);
+      });
+      ig.appendChild(t);
+    });
+  }
+  function say(text) { $('shopHint').textContent = text; }
+  function buy(cost, name) {
+    if (S.points < cost) { say(`${name} ต้องใช้ ${cost} แต้ม ยังขาดอีก ${cost - S.points} แต้ม`); return false; }
+    S.points -= cost; return true;
+  }
+
+  // ── ตัวจับเวลา (engine เดิม ไม่แก้) ───────────────────────────
+  let wakeLock = null, wakeWanted = false;
+  const noSleep = new NoSleep();
+  function enableWakeLock() {
+    wakeWanted = true;
+    if ('wakeLock' in navigator && !(wakeLock && !wakeLock.released)) {
+      navigator.wakeLock.request('screen').then((lock) => { if (!wakeWanted) { lock.release().catch(() => {}); return; } wakeLock = lock; }).catch((e) => debug('wakeLock failed: ' + e));
+    }
+    try { noSleep.enable(); } catch (e) { /* ต้องอยู่ใน gesture ครั้งแรก */ }
+  }
+  function disableWakeLock() { wakeWanted = false; if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } noSleep.disable(); }
+
+  const bank = SamathiAudio.createAudioBank(Object.assign({}, CONFIG.sounds), { log: debug });
+  const vitisa = CONFIG.profiles.find((p) => p.id === 'vitisa');
+  let counted = true, sessionMin = 5;
+  const engine = SamathiEngine.createEngine({
+    audio: bank,
+    wakeLock: { enable: enableWakeLock, disable: disableWakeLock },
+    messages: CONFIG.messages,
+    sleepAlertEverySec: CONFIG.sleepAlertEverySec,
+    onChange: render,
+    onStatus: (text, warn) => { $('status').textContent = text || ''; $('status').classList.toggle('warn', !!warn); },
+    onFinish: () => {}
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') return; if (wakeWanted) enableWakeLock(); engine.sync(); });
+
+  function show(id) { document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id)); window.scrollTo(0, 0); }
+  const circumference = 2 * Math.PI * 140;
+  $('ringFg').style.strokeDasharray = circumference;
+
+  function render(state) {
+    const m = Math.floor(state.remainingSec / 60), s = state.remainingSec % 60;
+    $('timeText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    $('ringFg').style.strokeDashoffset = circumference * (1 - (state.totalSec ? state.remainingSec / state.totalSec : 1));
+    $('pauseBtn').textContent = state.phase === PHASE.PAUSED ? 'ทำต่อ' : 'หยุดชั่วคราว';
+    if (state.phase === PHASE.DONE && !counted) { counted = true; finish(); }
+  }
+
+  $('startBtn').addEventListener('click', () => {
+    sessionMin = S.mins; counted = false;
+    engine.select(vitisa, FAST ? 0.2 : sessionMin);
+    drawScene($('timerScene'), S.scene, true);
+    show('timer');
+    engine.start();                 // อยู่ใน gesture ของปุ่มนี้ ห้ามมี await ก่อนบรรทัดนี้ (กติกา iOS)
+  });
+  $('pauseBtn').addEventListener('click', () => { if (engine.getState().phase === PHASE.PAUSED) engine.start(); else engine.pause(); });
+  $('stopBtn').addEventListener('click', () => { counted = true; engine.reset(); renderHome(); show('home'); $('startHint').textContent = 'รอบนี้ยังไม่ครบเวลา จึงยังไม่ได้แต้ม ลองใหม่ได้เสมอ'; });
+  $('doneBack').addEventListener('click', () => { renderHome(); show('home'); });
+
+  // นั่งครบเวลา: ให้แต้ม (นาทีละ 10) + โบนัสรอบแรกของวัน + โบนัสวันต่อเนื่อง · เกินวันละ DAILY_CAP รอบไม่ได้แต้ม
+  function finish() {
+    const t = today(), lines = [];
+    if (S.day !== t) { S.day = t; S.dayCount = 0; }
+    let gain = 0;
+    if (S.dayCount < DAILY_CAP) {
+      gain = sessionMin * 10; lines.push(`นั่งครบ ${sessionMin} นาที +${sessionMin * 10}`);
+      if (S.dayCount === 0) {
+        S.streak = S.lastDay === yesterday() ? S.streak + 1 : S.lastDay === t ? S.streak : 1;
+        gain += 20; lines.push('รอบแรกของวัน +20');
+        if (S.streak > 1) { const b = Math.min(S.streak, 7) * 5; gain += b; lines.push(`ต่อเนื่อง ${S.streak} วัน +${b}`); }
+      }
+    } else lines.push('วันนี้รับแต้มครบแล้ว รอบนี้เป็นการนั่งเพื่อใจล้วน ๆ');
+    const before = levelOf(S.minutes);
+    S.dayCount += 1; S.lastDay = t; S.sessions += 1; S.minutes += sessionMin; S.points += gain;
+    if (levelOf(S.minutes) > before) lines.push(`เลื่อนเป็นระดับ ${levelOf(S.minutes) + 1} · ${LEVELS[levelOf(S.minutes)].name}`);
+    if (FAST) lines.push('(โหมดสาธิต นับเป็น ' + sessionMin + ' นาทีเพื่อให้ทีมดูการให้แต้ม)');
+    save();
+    $('gainText').textContent = gain ? `+${gain} ⭐` : '🙏';
+    $('gainLines').textContent = lines.join('\n');
+    $('doneCheer').textContent = pick(CHEER_AFTER, S.sessions);
+    drawScene($('doneScene'), S.scene, true);
+    show('done');
+  }
+
+  // ล้างข้อมูล: ต้องแตะสองครั้ง
+  let resetArmed = 0;
+  $('resetBtn').addEventListener('click', () => {
+    if (Date.now() - resetArmed < 4000) { try { localStorage.removeItem(KEY); } catch (e) {} S = blank(); resetArmed = 0; $('resetBtn').textContent = 'ล้างข้อมูลในเครื่องนี้'; renderHome(); say('ล้างข้อมูลแล้ว'); return; }
+    resetArmed = Date.now(); $('resetBtn').textContent = 'แตะอีกครั้งเพื่อยืนยันการล้าง';
+  });
+
+  // ต้องอยู่หลังประกาศตัวแปรทั้งหมด: setSleepAlert() เรียก render() ทันที
+  engine.setSleepAlert(false);
+  renderHome();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  </script>
+</body>
+</html>
