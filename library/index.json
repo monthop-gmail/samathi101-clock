@@ -230,7 +230,8 @@
       ],
       "set": "faq",
       "show": 12,
-      "soon_label": "รอเสียงอ่าน"
+      "soon_label": "ยังไม่เปิด",
+      "closed": true
     },
     {
       "id": "articles",

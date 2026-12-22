@@ -838,10 +838,11 @@
       if (c.set) {
         const k = await loadSet(c.set), hide = new Set(c.hide || []);
         const hidden = (d) => hide.has(d.date) || hide.has(dayId(d));
-        if (k) items = (k.days || []).filter((d) => d.steps && !hidden(d)).map((d) => toItem(k, c.set, d));
+        // หมวดที่ปิดไว้ก่อน ("closed": true ใน library/index.json) แสดงแค่ชื่อเรื่อง กดเข้าไปไม่ได้
+        if (k && !c.closed) items = (k.days || []).filter((d) => d.steps && !hidden(d)).map((d) => toItem(k, c.set, d));
       }
       for (const pk of c.picks || []) {
-        const k = await loadSet(pk.set), d = k && (k.days || []).find((x) => x.steps && (pk.id ? dayId(x) === pk.id : x.date === pk.date));
+        const k = await loadSet(pk.set), d = k && !closedSet(idx, pk.set) && (k.days || []).find((x) => x.steps && (pk.id ? dayId(x) === pk.id : x.date === pk.date));
         if (d) items.push({ ...toItem(k, pk.set, d), note: pk.note || d.note });
       }
       // เรื่องที่ยังไม่พร้อม (แสดงแค่ชื่อ) ต่อท้าย ข้ามเรื่องที่มีในคิวแล้ว
@@ -888,11 +889,13 @@
     });
   }
 
+  const closedSet = (idx, id) => !!(idx && (idx.categories || []).some((c) => c.set === id && c.closed));
   if (!QS.has('set') && !QS.has('date') && !QS.has('id')) {
     renderIndex();
   } else {
     show('home');
     Promise.all([loadClass(), fetch('library/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(async ([k, idx]) => {
+      if (closedSet(idx, SET)) { location.replace('library'); return; } // หมวดที่ปิดไว้ก่อน เปิดจากลิงก์ตรงไม่ได้
       await loadMoved(k);
       RECORD = (idx && idx.record_link) || null;
       klass = k;
