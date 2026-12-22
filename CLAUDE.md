@@ -27,6 +27,7 @@ Push to `main` → GitHub Actions (`.github/workflows/deploy.yml`) runs `wrangle
 `index.html` + `js/` is the app. These are kept deliberately as a **stable known-good fallback** and must not be edited, refactored, or "cleaned up", even though they lack the current features:
 
 - `index_old.html` — the legacy W3.CSS app, linked from the live app as the "แอพเดิม" button
+  - One approved exception (coordinator, 21 ธ.ค. 2569, PR #69): the revision line shows the fixed date "28 พ.ค. 2564" instead of `document.lastModified`, which changes on every Cloudflare deploy. That date is the last real edit (title change, 2021-05-28), verified against the old server copy. Do not change anything else; `index_th.html`, `index_en.html`, `index_dev.html` still use `document.lastModified` and stay untouched.
 - `index_th.html`, `index_en.html`, `index_dev.html` — copies of the legacy app
 - `phra/` — a separate legacy copy with its own presets
 
