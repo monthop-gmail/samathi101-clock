@@ -424,11 +424,11 @@
     if (klass.record_link) box.appendChild(linkButton(klass.record_link, 'btn btn-ghost'));
 
     // คิวที่มีหลายวัน (เช่นห้องสมุดธรรม): รายการวันอื่นให้เลือกดู
-    // ชุดใหญ่ (เช่นธรรมะต่างแดน 261 ตอน) แสดงเฉพาะตอนใกล้เคียง 3 ก่อน 3 หลัง
-    const all = (klass.days || []).filter((d) => d.steps), at = all.indexOf(day);
-    const others = (all.length > 8 ? all.slice(Math.max(0, at - 3), at + 4) : all).filter((d) => d !== day);
+    // ตอนใกล้เคียง: เฉพาะ 3 วันก่อนหน้า ไม่แสดงวันล่วงหน้า (ผู้ประสานงานขอ 23 ธ.ค. 2569)
+    const all = (klass.days || []).filter((d) => d.steps), at = all.indexOf(day), tdy = todayIso();
+    const others = all.slice(Math.max(0, at - 3), Math.max(0, at)).filter((d) => d !== day && (!d.date || d.date <= tdy));
     if (others.length) {
-      box.appendChild(el('p', 'meta', all.length > 8 ? 'ตอนใกล้เคียง' : 'รายการอื่น'));
+      box.appendChild(el('p', 'meta', 'ตอนใกล้เคียง'));
       const list = el('ol', 'queue');
       others.forEach((d) => {
         const li = el('li'); const a = el('a', 't', d.title || thaiDate(d.date));
@@ -438,7 +438,7 @@
       });
       box.appendChild(list);
     }
-    if (!FAST) { const a = el('a', 'back-link', 'ดูลำดับทั้งคิวแบบเร็ว (สำหรับทีม) →'); const fq = new URLSearchParams(location.search); fq.set('fast', '1'); a.href = '?' + fq.toString(); a.style.display = 'block'; box.appendChild(a); }
+    // ลิงก์ "ดูลำดับทั้งคิวแบบเร็ว" เอาออก (ผู้ประสานงานขอ 23 ธ.ค. 2569) ทีมยังเปิด ?fast=1 เองได้
   }
 
   // เล่นคลิปของ home_links บนจอเรียน (ไม่อยู่ในคิว ไม่จำตำแหน่ง) จบแล้วกลับหน้าแรกของห้องเรียน
