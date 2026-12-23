@@ -9,7 +9,7 @@
   <meta property="og:description" content="มรดกสมาธิ มุ่งสู่วาระครบ ๗ ปี มรณกาล พระอาจารย์หลวงพ่อวิริยังค์ สิรินฺธโร หัวข้อรายวัน แล้วต่อด้วยวิทิสาสมาธิ">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://samathi101-clock.pages.dev/apple-touch-icon.png">
-  <title>มรดกสมาธิ (ต้นแบบ)</title>
+  <title>มรดกสมาธิ</title>
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script src="js/NoSleep.min.js"></script>
@@ -372,7 +372,7 @@
     const box = $('homeBody'); box.innerHTML = '';
     if (!klass || !day) { box.appendChild(el('div', 'empty', 'ยังไม่มีคิวของวันนี้')); return; }
     $('courseTitle').textContent = klass.title;
-    document.title = klass.title + ' (ต้นแบบ)';
+    document.title = klass.title;
     // home_links: ปุ่มนอกคิวรายวัน เช่น "ระเบียบปฏิบัติ (ดูก่อนเรียนครั้งแรก)" — youtube เล่นในหน้า, url เปิดลิงก์
     (klass.home_links || []).forEach((h) => {
       const label = h.label + (h.minutes ? ` · ${fmtMin(h.minutes)}` : '');
@@ -396,9 +396,11 @@
     const meta = el('div', 'meta');
     meta.textContent = `${steps.length} ขั้น รวมราว ${Math.round(total)} นาที` + (w.open && w.open !== '00:00' ? ` · เปิด ${w.open}–${w.close} น.${w.close_next_day ? ' วันถัดไป' : ''}` : '');
     card.appendChild(meta);
-    const tags = el('div');
-    tags.appendChild(el('span', 'tag', 'ต้นแบบ · รอสถาบันอนุญาตก่อนเผยแพร่' + (FAST ? ' · โหมดดูเร็ว' : '')));
-    card.appendChild(tags);
+    if (FAST) {
+      const tags = el('div');
+      tags.appendChild(el('span', 'tag', 'โหมดดูเร็ว'));
+      card.appendChild(tags);
+    }
     box.appendChild(card);
 
     const pos = getPos();
@@ -475,7 +477,7 @@
     if (isPlaceholderUrl(link.url)) {
       const b = el('button', cls, link.label); b.disabled = true;
       wrap.appendChild(b);
-      wrap.appendChild(el('div', 'countdown', 'ต้นแบบ: ยังไม่ใส่ลิงก์แบบบันทึกจริง'));
+      wrap.appendChild(el('div', 'countdown', 'ยังไม่ได้ใส่ลิงก์แบบบันทึก'));
     } else {
       const a = el('a', cls, link.label + ' ↗'); a.href = link.url; a.target = '_blank'; a.rel = 'noopener';
       a.style.display = 'inline-block'; a.style.textDecoration = 'none';
@@ -662,7 +664,7 @@
     const v = $('view'); v.innerHTML = '';
     const p = el('div', 'placeholder');
     p.appendChild(el('b', '', stepTitle(s)));
-    p.appendChild(document.createTextNode(`ต้นแบบ: ขั้นนี้คือ${what}` + (s.minutes ? ` ยาวราว ${Math.round(s.minutes)} นาที` : '') + ' ในระบบจริงจะเล่นตรงนี้'));
+    p.appendChild(document.createTextNode(`ขั้นนี้คือ${what}` + (s.minutes ? ` ยาวราว ${Math.round(s.minutes)} นาที` : '') + ' ยังไม่พร้อมเล่น'));
     v.appendChild(p);
     const t = pausableTimer((FAST ? 3 : PLACEHOLDER_SEC) * 1000, (left) => { $('countdown').textContent = `ไปขั้นถัดไปใน ${Math.ceil(left / 1000)} วินาที`; });
     return t;
@@ -680,7 +682,7 @@
     if (s.type === 'video') return isPlaceholderId(s.youtube) ? placeholder(s, 'คลิป') : playYouTube(s);
     if (s.type === 'audio') return playAudio(s, i);
     if (s.type === 'practice') return runPractice(s);
-    return placeholder(s, 'ขั้นที่ต้นแบบยังไม่รองรับ');
+    return placeholder(s, 'ขั้นที่ยังไม่รองรับ');
   }
 
   // ---------- ขั้นปฏิบัติ: engine เดิม
