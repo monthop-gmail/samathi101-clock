@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""ทำเสียงของ /sukjai: ระฆัง + ดนตรีคลอเบา ๆ + เสียง AI อ่านอาจาริยวาท (ผู้ประสานงานขอ 24 ธ.ค. 2569)
+"""ทำเสียงของ /sukjai และ /ajariyawat: ระฆัง + ดนตรีคลอเบา ๆ + เสียง AI อ่านอาจาริยวาท (ผู้ประสานงานขอ 24 ธ.ค. 2569)
 
-  python3 tools/sukjai_audio.py            # ทำทุกวันใน sukjai/days.json ที่มี entry ข้ามไฟล์ที่มีแล้ว
+  python3 tools/sukjai_audio.py            # ทำทุกวันที่มีเสียงใน vidisa76m/ajariyawat/ ข้ามไฟล์ที่มีแล้ว
   python3 tools/sukjai_audio.py --force    # ทำใหม่ทั้งหมด
 
 เสียงอ่านใช้ไฟล์ของ /vidisa76m (vidisa76m/ajariyawat/<วัน>.mp3: ข้อความ ผู้กล่าว ที่มา และคำเชิญทำวิทิสาสมาธิ) ไม่ทำเสียงใหม่
@@ -9,7 +9,7 @@
 ลำดับ: ระฆังดังทันที พร้อมดนตรี LEAD วินาที → เสียงอ่าน (ดนตรีลดเป็นพื้น) → ดนตรีจางหาย ไม่มีระฆังปิด เพราะระฆังของวิทิสาสมาธิดังต่อ
 ออก sukjai/audio/<วัน>.mp3 และ sukjai/audio/index.json (ความยาวและ LEAD ให้หน้าเว็บเลื่อนเวลาคำบรรยาย)
 """
-import json, os, subprocess, sys
+import glob, json, os, subprocess, sys
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -67,10 +67,8 @@ def main():
     idx_path = f'{OUT}/index.json'
     idx = json.load(open(idx_path, encoding='utf-8')) if os.path.exists(idx_path) and not force else {'lead': LEAD, 'files': {}}
     idx['lead'] = LEAD
-    for d in json.load(open(f'{ROOT}/sukjai/days.json', encoding='utf-8'))['days']:
-        e = d.get('entry')
-        if not e or (e in idx['files'] and os.path.exists(f'{OUT}/{e}.mp3') and not force): continue
-        if not os.path.exists(f'{SRC}/{e}.mp3'): print('ไม่มีเสียงอ่าน', e); continue
+    for e in sorted(os.path.basename(p)[:-4] for p in glob.glob(f'{SRC}/*.mp3')):
+        if (e in idx['files'] and os.path.exists(f'{OUT}/{e}.mp3') and not force): continue
         idx['files'][e] = build(e); print(e, idx['files'][e], 'วินาที')
     if force or not os.path.exists(f'{OUT}/ambient.mp3'): idx['ambient'] = ambient(); print('ambient', idx['ambient'], 'วินาที')
     json.dump(idx, open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
