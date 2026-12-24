@@ -303,11 +303,13 @@
   function nextDay() { const t = todayIso(), r = readyDays(); return r.find((d) => d.date >= t) || r[0] || null; }
 
   // ---------- ลิงก์และข้อความแชร์
+  // ชื่อภาษาไทยอยู่ในลิงก์แบบอ่านออก (ผู้ประสานงานขอ 24 ธ.ค. 2569): ไม่แปลงเป็น %E0%B8… เข้ารหัสเฉพาะอักขระ ASCII ที่ทำให้ลิงก์ขาด
+  // ช่องว่างเป็น + · d อยู่หน้าเสมอ ถ้าแอปใดตัดลิงก์ตรงตัวอักษรไทย ผู้รับยังเปิดวันที่ถูกต้องได้ เพียงไม่มีชื่อผู้ส่ง
+  function readableParam(v) {
+    return Array.from(v).map((ch) => ch === ' ' ? '+' : (ch.charCodeAt(0) > 127 || /[A-Za-z0-9._~-]/.test(ch)) ? ch : encodeURIComponent(ch)).join('');
+  }
   function shareUrl() {
-    const u = new URL(location.origin + location.pathname);
-    u.searchParams.set('d', day.id);
-    if (sender) u.searchParams.set('from', sender);
-    return u.toString();
+    return location.origin + location.pathname + '?d=' + encodeURIComponent(day.id) + (sender ? '&from=' + readableParam(sender) : '');
   }
   function shareText() { return `${sender ? sender + ' ' : ''}ส่งความสุขใจ${day.name} มาฝากคุณ`; }
   function drawShare() {
@@ -317,7 +319,7 @@
     const mk = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
     if (navigator.share) {
       const b = mk('button', 'btn btn-ghost', 'แชร์');
-      b.addEventListener('click', () => navigator.share({ title: shareText(), text: shareText(), url: shareUrl() }).catch(() => {}));
+      b.addEventListener('click', () => navigator.share({ text: shareText() + '\n' + shareUrl() }).catch(() => {}));
       box.appendChild(b);
     }
     const line = mk('a', 'btn btn-ghost line', 'ส่งทาง LINE');
