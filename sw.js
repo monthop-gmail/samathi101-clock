@@ -1,4 +1,4 @@
-const CACHE_NAME = 'samathi-clock-v2.00';
+const CACHE_NAME = 'samathi-clock-v2.01';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const STATIC_ASSETS = [
   './silence.mp3',
   './shorts.html',
   './narak.html',
+  './sukjai.html',
   './ajariyawat.html',
   './vituntasa.html',
   './library.html',
@@ -81,7 +82,7 @@ self.addEventListener('fetch', (event) => {
   // คลิปของหน้า shorts.html: ไม่ผ่านแคช — ไฟล์ใหญ่ และ Safari เล่นวิดีโอต้องใช้ Range request ที่แคชตอบไม่ได้
   const url = new URL(event.request.url);
   // ข้อมูลของหน้า ajariyawat.html (/ajariyawat/): ไม่ผ่านแคชเช่นกัน — รายการเปลี่ยนทุกวัน แคชแบบ cache-first จะค้างของเก่า
-  if (url.pathname.includes('/shorts/') || url.pathname.includes('/ajariyawat/') || url.pathname.includes('/vituntasa/') || url.pathname.includes('/library/') || url.pathname.includes('/moradok/') || url.pathname.includes('/vidisa76m/') || /\.(mp4|webm|m4v)$/i.test(url.pathname)) {
+  if (url.pathname.includes('/shorts/') || url.pathname.includes('/ajariyawat/') || url.pathname.includes('/vituntasa/') || url.pathname.includes('/library/') || url.pathname.includes('/moradok/') || url.pathname.includes('/vidisa76m/') || url.pathname.includes('/sukjai/') || /\.(mp4|webm|m4v)$/i.test(url.pathname)) {
     return;
   }
 
