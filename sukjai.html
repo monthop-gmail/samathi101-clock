@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="robots" content="noindex">
+  <title>สุขใจ · ส่งธรรมะวันสำคัญให้กัน (ต้นแบบ)</title>
+  <meta property="og:title" content="สุขใจ · มีธรรมะวันสำคัญมาฝากคุณ">
+  <meta property="og:description" content="ธรรมะสั้น ๆ แล้วทำวิทิสาสมาธิ 5 นาทีด้วยกัน">
+  <meta property="og:image" content="https://samathi101-clock.pages.dev/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script src="js/NoSleep.min.js"></script>
+  <style>
+    :root { --gold: #f5c86a; --ink: #0f172a; --card: rgba(255,255,255,0.06); }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--ink); color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Sarabun", "Noto Sans Thai", "Segoe UI", sans-serif; }
+    .screen { display: none; min-height: 100%; }
+    .screen.active { display: flex; flex-direction: column; }
+    .tag { display: inline-block; font-size: 0.75em; color: #fbbf24; border: 1px solid #fbbf2466; border-radius: 6px; padding: 2px 8px; }
+
+    /* หน้าผู้ส่ง */
+    #compose { padding: 24px 18px 48px; max-width: 640px; margin: 0 auto; width: 100%; }
+    #compose h1 { font-size: 1.6em; margin: 8px 0 4px; color: var(--gold); }
+    #compose .sub { color: #94a3b8; margin: 0 0 22px; line-height: 1.6; }
+    #compose h2 { font-size: 1em; color: #cbd5e1; margin: 22px 0 10px; font-weight: 600; }
+    .day { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+    .day .d { flex: none; width: 52px; text-align: center; color: var(--gold); font-size: 0.8em; line-height: 1.3; }
+    .day .d b { display: block; font-size: 1.5em; }
+    .day .n { font-weight: 600; }
+    .day .g { color: #94a3b8; font-size: 0.82em; margin-top: 2px; }
+    .day.sel { border-color: var(--gold); background: rgba(245,200,106,0.12); }
+    .day[disabled] { opacity: 0.45; cursor: default; }
+    details.more { margin-top: 6px; } details.more summary { color: #94a3b8; cursor: pointer; padding: 8px 2px; }
+    #nameIn { width: 100%; font: inherit; font-size: 1.1em; padding: 13px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.06); color: #fff; }
+    #nameIn:focus { outline: 2px solid var(--gold); }
+    .hint { color: #94a3b8; font-size: 0.85em; margin: 6px 0 0; }
+    .preview { background: var(--card); border-radius: 12px; padding: 12px 14px; color: #f7f0dc; line-height: 1.6; margin: 14px 0 4px; }
+    .share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .share .btn { margin: 0; flex: 1 1 auto; text-align: center; text-decoration: none; }
+    .share .line { border-color: #06c755; color: #7ee2a8; }
+    .back-link { color: #94a3b8; font-size: 0.9em; display: inline-block; margin-top: 26px; }
+
+    /* หน้าผู้รับ: ของฝาก */
+    .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #gift { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px; overflow: hidden; }
+    #gift .in { position: relative; z-index: 1; max-width: 520px; }
+    #gift .from { font-family: "Noto Serif Thai", "Thonburi", serif; font-style: italic; font-weight: 700; color: #ffd76b;
+      font-size: clamp(2.2em, 13vw, 4.2em); line-height: 1.15; margin: 0 0 10px; text-shadow: 0 4px 18px rgba(0,0,0,0.45); overflow-wrap: anywhere; }
+    #gift .msg { font-size: clamp(1.3em, 6.2vw, 2em); font-weight: 700; line-height: 1.45; margin: 0; text-shadow: 0 2px 12px rgba(0,0,0,0.6); }
+    #gift .dayname { color: #ffe7a8; }
+    #openBtn { margin-top: 34px; width: 132px; height: 132px; border-radius: 50%; border: 2px solid #ffe7a8aa; cursor: pointer; font: inherit;
+      background: radial-gradient(circle at 50% 40%, #ffe7a8 0%, #f5c86a 45%, #c98a2b 100%); color: #3a2400; font-weight: 700; font-size: 1.05em;
+      box-shadow: 0 0 0 0 #f5c86a88; animation: pulse 1.8s ease-out infinite; }
+    #openBtn span { display: block; font-size: 2em; line-height: 1; margin-bottom: 4px; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 #f5c86aaa; } 100% { box-shadow: 0 0 0 34px #f5c86a00; } }
+    @media (prefers-reduced-motion: reduce) { #openBtn { animation: none; } }
+    #gift .foot { margin-top: 22px; color: #e2e8f0; font-size: 0.9em; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
+
+    /* หน้าอ่าน */
+    #reader { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 72px 20px 40px;
+      background: radial-gradient(circle at 50% 40%, #1e4a3a 0%, #10291f 60%, #07140f 100%); overflow: auto; }
+    #reader .head { color: var(--gold); letter-spacing: 0.08em; margin: 0 0 4px; font-size: 1.05em; }
+    #reader .date { color: #a8b8ac; font-size: 0.9em; margin: 0 0 26px; }
+    #readerLines { font-family: "Noto Serif Thai", "Thonburi", "Sarabun", serif; font-size: clamp(1.25em, 5.6vw, 1.9em); line-height: 1.9; font-weight: 600; color: #f7f0dc; }
+    #readerLines div { min-height: 0.6em; }
+    #readerLines div, #readerBy { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    #readerLines div.on, #readerBy.on { opacity: 1; transform: none; }
+    #readerBy { margin-top: 30px; }
+    #readerBy .who { font-size: 1.05em; font-weight: 600; }
+    #readerBy .sub { color: #a8b8ac; font-size: 0.88em; margin-top: 2px; }
+    #readerBy .src { color: var(--gold); font-size: 0.95em; margin-top: 10px; }
+    #readerBy .src::before { content: ""; display: block; width: 64px; height: 2px; background: var(--gold); margin: 0 auto 10px; opacity: 0.8; }
+    .top-bar { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; z-index: 2; }
+    .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
+    .screen:not(.active) .top-bar { display: none; }
+
+    /* สะพาน / จับเวลา / จบ */
+    .calm { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px; overflow: auto;
+      background: radial-gradient(circle at 50% 35%, #1e3a5f 0%, #0f172a 60%, #020617 100%); }
+    .quote { font-size: 1.35em; line-height: 1.7; max-width: 520px; margin: 0 0 28px; }
+    .count-hint { color: #94a3b8; margin-bottom: 22px; }
+    .btn { font: inherit; font-size: 1.05em; border: none; border-radius: 14px; padding: 14px 22px; margin: 6px; cursor: pointer; }
+    .btn-main { background: linear-gradient(135deg, #f5c86a, #e09b3d); color: #1f1300; font-weight: 700; }
+    .btn-ghost { background: transparent; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.25); }
+    .ring { position: relative; width: min(72vw, 300px); aspect-ratio: 1; margin: 10px auto 18px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring circle { fill: none; stroke-width: 10; }
+    .ring .bg { stroke: rgba(255,255,255,0.08); }
+    .ring .fg { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset 0.4s linear; filter: drop-shadow(0 0 8px #f5c86a88); }
+    .ring .time { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.2em; font-variant-numeric: tabular-nums; font-weight: 300; }
+    .label { color: var(--gold); letter-spacing: 0.08em; margin: 0; }
+    .status { min-height: 1.6em; color: #cbd5e1; margin: 4px 0 14px; font-size: 0.95em; }
+    .status.warn { color: #fbbf24; }
+    .stat { color: #94a3b8; margin: 0 0 22px; }
+    #debugLog { position: fixed; bottom: 0; left: 0; right: 0; max-height: 30vh; overflow: auto; margin: 0; padding: 8px; background: #111827ee; color: #a7f3d0; font-size: 11px; white-space: pre-wrap; z-index: 9; }
+  </style>
+</head>
+<body>
+
+  <!-- 1) ผู้ส่ง: เลือกวัน ใส่ชื่อ แล้วส่งลิงก์ -->
+  <section class="screen" id="compose">
+    <span class="tag">ต้นแบบ · เนื้อหาตัวอย่าง รอสถาบันเลือก</span>
+    <h1>สุขใจ</h1>
+    <p class="sub">ส่งธรรมะสั้น ๆ ในวันสำคัญให้คนที่คุณนึกถึง ผู้รับเปิดแล้วได้อ่านธรรมะ และทำวิทิสาสมาธิ 5 นาที</p>
+    <h2>1. เลือกวัน</h2>
+    <div id="dayList"></div>
+    <h2>2. ชื่อของคุณ (ผู้รับจะเห็นว่าใครส่งมา)</h2>
+    <input id="nameIn" type="text" maxlength="24" autocomplete="off" placeholder="เช่น มีมี่" aria-label="ชื่อผู้ส่ง">
+    <p class="hint">ไม่ใส่ก็ได้ ชื่อจะอยู่ในลิงก์เท่านั้น ไม่มีการเก็บไว้ที่ใด</p>
+    <h2>3. ส่งให้กัน</h2>
+    <div class="preview" id="previewText"></div>
+    <div class="share" id="shareBox"></div>
+    <div class="share"><button class="btn btn-ghost" id="previewBtn">ดูแบบที่ผู้รับจะเห็น</button></div>
+    <a class="back-link" href="./">← กลับไปหน้าจับเวลา</a>
+  </section>
+
+  <!-- 2) ผู้รับ: ของฝาก แตะเพื่อเปิด -->
+  <section class="screen" id="gift">
+    <div id="giftScene"></div>
+    <div class="top-bar"><button class="pill" id="giftBack" hidden>← กลับไปแก้</button><span></span></div>
+    <div class="in">
+      <p class="from" id="giftFrom"></p>
+      <p class="msg"><span id="giftLead"></span><br><span class="dayname" id="giftDay"></span><br>มาฝากคุณ</p>
+      <button id="openBtn"><span>✦</span>แตะเพื่อเปิด</button>
+      <p class="foot">ธรรมะสั้น ๆ แล้วทำวิทิสาสมาธิ 5 นาทีด้วยกัน</p>
+    </div>
+  </section>
+
+  <!-- 3) อ่านธรรมะ -->
+  <section class="screen" id="reader">
+    <div class="top-bar">
+      <span></span>
+      <button class="pill" id="skipToMeditate">ข้ามไปทำสมาธิ →</button>
+    </div>
+    <div>
+      <p class="head" id="readerHead"></p>
+      <p class="date">อาจาริยวาท · <span class="tag">เนื้อหาตัวอย่าง</span></p>
+      <div id="readerLines"></div>
+      <div id="readerBy"><div class="who"></div><div class="sub"></div><div class="src"></div></div>
+    </div>
+  </section>
+
+  <!-- 4) สะพาน -->
+  <section class="screen calm" id="bridge">
+    <p class="label">วิทิสาสมาธิ</p>
+    <p class="quote">วางมือถือลง แล้วมาทำวิทิสาสมาธิ 5 นาทีด้วยกัน</p>
+    <p class="count-hint" id="bridgeCount"></p>
+    <div>
+      <button class="btn btn-main" id="startNow">เริ่มเลย</button>
+      <button class="btn btn-ghost" id="bridgeCancel">ยังไม่ทำตอนนี้</button>
+    </div>
+  </section>
+
+  <!-- 5) จับเวลา -->
+  <section class="screen calm" id="timer">
+    <p class="label">วิทิสาสมาธิ</p>
+    <div class="ring">
+      <svg viewBox="0 0 320 320"><circle class="bg" cx="160" cy="160" r="140"/><circle class="fg" id="ringFg" cx="160" cy="160" r="140"/></svg>
+      <div class="time" id="timeText">05:00</div>
+    </div>
+    <p class="status" id="status"></p>
+    <div>
+      <button class="btn btn-ghost" id="pauseBtn">หยุดชั่วคราว</button>
+      <button class="btn btn-ghost" id="stopBtn">จบ</button>
+    </div>
+  </section>
+
+  <!-- 6) จบ: ส่งต่อ -->
+  <section class="screen calm" id="done">
+    <p class="label" id="doneLabel">อนุโมทนาบุญ</p>
+    <p class="quote" id="doneQuote">ขอให้สุขใจในวันนี้ และส่งต่อความสุขใจให้คนที่คุณนึกถึง</p>
+    <p class="stat" id="doneStat"></p>
+    <div>
+      <button class="btn btn-main" id="passOn">ส่งต่อให้คนอื่น</button>
+    </div>
+  </section>
+
+  <script src="js/profiles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script>
+  'use strict';
+  // ต้นแบบ /sukjai "สุขใจ": ส่งธรรมะสั้น ๆ ในวันสำคัญให้กัน (ผู้ประสานงานขอ 24 ธ.ค. 2569)
+  // ลิงก์ ?d=<รหัสวัน>&from=<ชื่อผู้ส่ง> → หน้าของฝาก "แตะเพื่อเปิด" → ธรรมะขึ้นทีละบรรทัด → วิทิสาสมาธิ 5 นาที → ส่งต่อ
+  // ไม่มี ?d = หน้าผู้ส่ง (เลือกวัน ใส่ชื่อ แชร์)
+  //
+  // วันสำคัญ: sukjai/days.json · ข้อความธรรมะ: อ่านจาก ajariyawat/entries.json ตามช่อง entry ไม่คัดลอก ไม่แก้ถ้อยคำ
+  // การจับคู่วันกับข้อความเป็นตัวอย่าง สถาบันจะเลือกเนื้อหาของแต่ละวันเอง
+  //
+  // iOS: ระฆังของวิทิสาสมาธิต้องดังเองหลังอ่านจบ จึงเล่น silence ผ่าน audio bank แบบ synchronous ในจังหวะแตะ "แตะเพื่อเปิด"
+  // ห้ามมี await ก่อนบรรทัดนั้น (กติกาเดียวกับ ajariyawat.html)
+  const CONFIG = window.SAMATHI_PROFILES;
+  const PHASE = SamathiEngine.PHASE;
+  const $ = (id) => document.getElementById(id);
+  const QS = new URLSearchParams(location.search);
+  const FAST = QS.get('fast') === '1';
+  const BRIDGE_SEC = 3, NAME_MAX = 24;
+  const STAT_KEY = 'samathi-sukjai-minutes';
+  const SEC_PER_CHAR = 0.125, MIN_LINE_SEC = 1.5, HOLD_SEC = 4;
+  const TH_MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+  // ---------- debug (?debug=1) เหมือนหน้าหลัก
+  let debugLog = null;
+  if (new URLSearchParams(location.search).get('debug') === '1') {
+    debugLog = document.createElement('pre'); debugLog.id = 'debugLog'; document.body.appendChild(debugLog);
+  }
+  const t0 = Date.now();
+  function debug(text) {
+    console.log('[sukjai]', text);
+    if (debugLog) { debugLog.textContent += `${((Date.now() - t0) / 1000).toFixed(1)}s ${text}\n`; debugLog.scrollTop = 1e9; }
+  }
+
+  // ---------- wake lock (ย่อจาก index.html): จอติดตลอดตั้งแต่แตะเล่นคลิปจนจบสมาธิ
+  let wakeLock = null, wakeWanted = false;
+  const noSleep = new NoSleep();
+  function enableWakeLock() {
+    wakeWanted = true;
+    if ('wakeLock' in navigator && !(wakeLock && !wakeLock.released)) {
+      navigator.wakeLock.request('screen').then((lock) => {
+        if (!wakeWanted) { lock.release().catch(() => {}); return; }
+        wakeLock = lock;
+      }).catch((e) => debug('wakeLock failed: ' + e));
+    }
+    try { noSleep.enable(); } catch (e) { /* ต้องอยู่ใน gesture ครั้งแรก — ครั้งต่อไปไม่เป็นไร */ }
+  }
+  function disableWakeLock() {
+    wakeWanted = false;
+    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    noSleep.disable();
+  }
+
+  // ---------- audio bank + engine (ใช้แบบ "วิทิสาสมาธิ" จาก profiles.js)
+  const sounds = Object.assign({}, CONFIG.sounds, { silence: './silence.mp3' });
+  const bank = SamathiAudio.createAudioBank(sounds, { log: debug });
+  const vitisa = CONFIG.profiles.find((p) => p.id === 'vitisa');
+  const engine = SamathiEngine.createEngine({
+    audio: bank,
+    wakeLock: { enable: enableWakeLock, disable: disableWakeLock },
+    messages: CONFIG.messages,
+    sleepAlertEverySec: CONFIG.sleepAlertEverySec,
+    onChange: render,
+    onStatus: (text, warn) => { $('status').textContent = text || ''; $('status').classList.toggle('warn', !!warn); },
+    onFinish: () => {}
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (wakeWanted) enableWakeLock();
+    engine.sync();
+  });
+
+  // ---------- หน้าจอ
+  function show(id) { document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id)); window.scrollTo(0, 0); }
+
+  // ชื่อผู้ส่งมาจากลิงก์ ใครก็พิมพ์ได้: ตัดอักขระควบคุมและวงเล็บมุม ไม่รับลิงก์ จำกัดความยาว และแสดงด้วย textContent เท่านั้น
+  function cleanName(v) {
+    let s = String(v || '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (/(https?:|www\.|:\/\/)/i.test(s)) return '';
+    return Array.from(s).slice(0, NAME_MAX).join('');
+  }
+  function todayIso() { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; }
+  function dateText(iso) { const [y, m, d] = iso.split('-').map(Number); return `${d} ${TH_MON[m - 1]} ${y + 543}`; }
+
+  // ---------- ฉากของวัน: วาดในหน้าเอง ไม่ใช้ภาพจากภายนอก ไม่มีรูปบุคคล
+  const SKY = { dawn: ['#27356b', '#f4a261'], moon: ['#0b1437', '#27406e'], water: ['#1c6fa8', '#9bdcf0'], gold: ['#3a2408', '#b9832f'] };
+  function sceneSvg(id) {
+    const [a, b] = SKY[id] || SKY.dawn;
+    const stars = [[40, 60], [95, 130], [150, 40], [210, 110], [300, 70], [330, 180], [25, 210], [260, 230], [120, 250], [340, 300]]
+      .map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${1.2 + i % 3 * 0.6}" fill="#fff" opacity="${0.5 + i % 3 * 0.2}"/>`).join('');
+    const lotus = (x, y, s, c) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 C-14 -10 -14 -34 0 -46 C14 -34 14 -10 0 0Z" fill="${c}"/>
+      <path d="M0 0 C-26 -4 -36 -24 -30 -38 C-14 -32 -4 -16 0 0Z M0 0 C26 -4 36 -24 30 -38 C14 -32 4 -16 0 0Z" fill="${c}" opacity="0.8"/></g>`;
+    let body = '';
+    if (id === 'dawn') body = `<circle cx="180" cy="470" r="120" fill="#ffd98a" opacity="0.35"/><circle cx="180" cy="470" r="62" fill="#ffe7a8"/>
+      <path d="M0 470 Q90 410 190 455 T360 430 V640 H0Z" fill="#3d3566"/><path d="M0 520 Q120 470 230 515 T360 495 V640 H0Z" fill="#2a2548"/>`;
+    if (id === 'moon') body = `${stars}<circle cx="262" cy="120" r="86" fill="#fdf3c4" opacity="0.12"/><circle cx="262" cy="120" r="52" fill="#fdf3c4"/>
+      <path d="M0 540 Q180 500 360 540 V640 H0Z" fill="#0a1026"/>${lotus(70, 560, 1.1, '#f3a6c0')}${lotus(292, 585, 0.9, '#f8c4d6')}`;
+    if (id === 'water') body = `<circle cx="80" cy="110" r="46" fill="#fff6c9"/><path d="M0 430 Q90 395 180 425 T360 410 V640 H0Z" fill="#3f9fd0"/>
+      ${[470, 510, 550, 590].map((y, i) => `<path d="M${20 + i * 30} ${y} h90 M${200 + i * 20} ${y + 14} h110" stroke="#e3f6fd" stroke-width="4" stroke-linecap="round" opacity="0.7"/>`).join('')}
+      ${lotus(280, 470, 1, '#ffd1e0')}`;
+    if (id === 'gold') body = `${stars}<circle cx="180" cy="250" r="190" fill="#ffd98a" opacity="0.14"/><circle cx="180" cy="250" r="120" fill="#ffd98a" opacity="0.14"/>
+      <path d="M0 560 Q180 520 360 560 V640 H0Z" fill="#2a1905"/>${lotus(180, 600, 1.6, '#f5c86a')}${lotus(70, 610, 0.9, '#e0a84a')}${lotus(290, 610, 0.9, '#e0a84a')}`;
+    return `<svg class="scene" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+      <rect width="360" height="640" fill="url(#sky-${id})"/>${body}<rect width="360" height="640" fill="#000" opacity="0.18"/></svg>`;
+  }
+
+  // ---------- ข้อมูล
+  let days = [], entries = {}, day = null, sender = '', previewing = false;
+  let bridgeTimer = null, sessionCounted = false, readRun = 0, readTimers = [];
+  async function getJson(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+  async function load() {
+    try { days = (await getJson('sukjai/days.json')).days || []; } catch (e) { debug('days failed ' + e); }
+    try { (await getJson('ajariyawat/entries.json')).forEach((en) => { entries[en.date] = en; }); } catch (e) { debug('entries failed ' + e); }
+    days.forEach((d) => { d.ready = !!(d.entry && entries[d.entry]); });
+  }
+  const readyDays = () => days.filter((d) => d.ready);
+  // วันที่ควรเสนอก่อน: วันสำคัญที่ใกล้จะถึง (หรือวันนี้) ถ้าเลยหมดแล้วใช้วันแรก
+  function nextDay() { const t = todayIso(), r = readyDays(); return r.find((d) => d.date >= t) || r[0] || null; }
+
+  // ---------- ลิงก์และข้อความแชร์
+  function shareUrl() {
+    const u = new URL(location.origin + location.pathname);
+    u.searchParams.set('d', day.id);
+    if (sender) u.searchParams.set('from', sender);
+    return u.toString();
+  }
+  function shareText() { return `${sender ? sender + ' ' : ''}ส่งความสุขใจ${day.name} มาฝากคุณ`; }
+  function drawShare() {
+    $('previewText').textContent = day ? shareText() : 'ยังไม่มีวันที่พร้อมส่ง';
+    const box = $('shareBox'); box.innerHTML = '';
+    if (!day) return;
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+    if (navigator.share) {
+      const b = mk('button', 'btn btn-ghost', 'แชร์');
+      b.addEventListener('click', () => navigator.share({ title: shareText(), text: shareText(), url: shareUrl() }).catch(() => {}));
+      box.appendChild(b);
+    }
+    const line = mk('a', 'btn btn-ghost line', 'ส่งทาง LINE');
+    line.href = 'https://line.me/R/share?text=' + encodeURIComponent(shareText() + '\n' + shareUrl());
+    line.target = '_blank'; line.rel = 'noopener';
+    const c = mk('button', 'btn btn-ghost', 'คัดลอกลิงก์');
+    c.addEventListener('click', () => {
+      const text = shareText() + '\n' + shareUrl();
+      const ok = () => { c.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { c.textContent = 'คัดลอกลิงก์'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok).catch(() => prompt('คัดลอกลิงก์นี้', text)); else prompt('คัดลอกลิงก์นี้', text);
+    });
+    box.append(line, c);
+  }
+
+  // ---------- หน้าผู้ส่ง
+  function dayButton(d) {
+    const b = document.createElement('button'); b.className = 'day' + (day && d.id === day.id ? ' sel' : '');
+    const [, m, dd] = d.date.split('-').map(Number);
+    const dt = document.createElement('div'); dt.className = 'd';
+    const big = document.createElement('b'); big.textContent = dd; dt.append(big, TH_MON[m - 1]);
+    const info = document.createElement('div');
+    const n = document.createElement('div'); n.className = 'n'; n.textContent = d.name;
+    const g = document.createElement('div'); g.className = 'g';
+    g.textContent = [d.group, d.ready ? '' : 'รอสถาบันเลือกเนื้อหา', d.confirm ? 'รอยืนยัน' + d.confirm : ''].filter(Boolean).join(' · ');
+    info.append(n, g); b.append(dt, info);
+    if (!d.ready) b.disabled = true;
+    else b.addEventListener('click', () => { day = d; renderCompose(); });
+    return b;
+  }
+  function renderCompose() {
+    const list = $('dayList'); list.innerHTML = '';
+    const t = todayIso();
+    const ordered = days.filter((d) => d.date >= t).concat(days.filter((d) => d.date < t));
+    ordered.filter((d) => d.ready).forEach((d) => list.appendChild(dayButton(d)));
+    const rest = ordered.filter((d) => !d.ready);
+    if (rest.length) {
+      const det = document.createElement('details'); det.className = 'more';
+      const sum = document.createElement('summary'); sum.textContent = `วันสำคัญอื่นในรอบปี (${rest.length} วัน รอเนื้อหา)`;
+      det.appendChild(sum); rest.forEach((d) => det.appendChild(dayButton(d))); list.appendChild(det);
+    }
+    drawShare();
+  }
+  function openCompose() {
+    previewing = false; stopAll();
+    if (!day) day = nextDay();
+    $('nameIn').value = sender;
+    renderCompose(); show('compose');
+  }
+  $('nameIn').addEventListener('input', () => { sender = cleanName($('nameIn').value); drawShare(); });
+  $('previewBtn').addEventListener('click', () => { if (day) { previewing = true; openGift(); } });
+
+  // ---------- หน้าผู้รับ
+  function openGift() {
+    $('giftScene').innerHTML = sceneSvg(day.scene);
+    $('giftFrom').textContent = sender; $('giftFrom').hidden = !sender;
+    $('giftLead').textContent = sender ? 'ส่งความสุขใจ' : 'มีความสุขใจ';
+    $('giftDay').textContent = day.name;
+    $('giftBack').hidden = !previewing;
+    show('gift');
+  }
+  $('giftBack').addEventListener('click', openCompose);
+
+  // แตะเพื่อเปิด = gesture เดียวของทั้งลำดับ: ให้สิทธิ์ <audio> + จอติด แบบ synchronous
+  $('openBtn').addEventListener('click', () => {
+    const en = entries[day.entry];
+    sessionCounted = false;
+    engine.select(vitisa, FAST ? 0.2 : 5);
+    const run = ++readRun;
+    bank.play('silence');             // ห้ามย้ายไปหลัง await ใด ๆ
+    enableWakeLock();
+
+    const lines = en.lines || [];
+    $('readerHead').textContent = day.name;
+    const box = $('readerLines'); box.innerHTML = '';
+    const els = lines.map((text) => { const d = document.createElement('div'); d.textContent = text; box.appendChild(d); return d; });
+    const by = $('readerBy'); by.classList.remove('on');
+    by.querySelector('.who').textContent = en.author || '';
+    by.querySelector('.sub').textContent = en.author_sub || '';
+    by.querySelector('.src').textContent = en.source || '';
+    show('reader'); $('reader').scrollTop = 0;
+
+    const k = FAST ? 0.15 : 1;
+    const durs = lines.map((t) => Math.max(MIN_LINE_SEC, t.length * SEC_PER_CHAR) * k);
+    clearReadTimers();
+    let at = 0.4;
+    els.forEach((el, i) => { readTimers.push(setTimeout(() => el.classList.add('on'), at * 1000)); at += durs[i]; });
+    readTimers.push(setTimeout(() => by.classList.add('on'), at * 1000));
+    readTimers.push(setTimeout(() => { if (run === readRun && $('reader').classList.contains('active')) goBridge(); }, (at + HOLD_SEC * k) * 1000));
+  });
+  function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
+  function stopReading() { readRun++; clearReadTimers(); bank.stopAll(); }
+  function stopAll() { clearInterval(bridgeTimer); bridgeTimer = null; stopReading(); engine.reset(); disableWakeLock(); }
+  $('skipToMeditate').addEventListener('click', () => { stopReading(); goBridge(); });
+
+  function goBridge() {
+    show('bridge');
+    let left = BRIDGE_SEC;
+    const tick = () => {
+      $('bridgeCount').textContent = `เริ่มเองใน ${left} วินาที`;
+      if (left-- <= 0) { clearInterval(bridgeTimer); bridgeTimer = null; startMeditation(); }
+    };
+    clearInterval(bridgeTimer); tick(); bridgeTimer = setInterval(tick, 1000);
+  }
+  function startMeditation() { clearInterval(bridgeTimer); bridgeTimer = null; show('timer'); engine.start(); }
+  $('startNow').addEventListener('click', startMeditation);
+  $('bridgeCancel').addEventListener('click', () => finishTo(false));
+  $('pauseBtn').addEventListener('click', () => { const s = engine.getState(); if (s.phase === PHASE.PAUSED) engine.start(); else engine.pause(); });
+  $('stopBtn').addEventListener('click', () => finishTo(false));
+
+  // หน้าจบ: นั่งครบ = อนุโมทนา + นาทีสะสม · เลิกก่อน = ไม่นับนาที แต่ยังส่งต่อได้
+  function finishTo(completed) {
+    stopAll();
+    $('doneLabel').textContent = completed ? 'อนุโมทนาบุญ' : 'สุขใจ';
+    if (!completed) $('doneStat').textContent = '';
+    show('done');
+  }
+  // ผู้รับส่งต่อ: เริ่มหน้าผู้ส่งด้วยวันเดียวกัน ชื่อว่างให้ใส่ของตัวเอง
+  $('passOn').addEventListener('click', () => { sender = ''; openCompose(); $('nameIn').focus(); });
+
+  const circumference = 2 * Math.PI * 140;
+  $('ringFg').style.strokeDasharray = circumference;
+  function render(state) {
+    const m = Math.floor(state.remainingSec / 60), s = state.remainingSec % 60;
+    $('timeText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    const frac = state.totalSec ? state.remainingSec / state.totalSec : 1;
+    $('ringFg').style.strokeDashoffset = circumference * (1 - frac);
+    $('pauseBtn').textContent = state.phase === PHASE.PAUSED ? 'ทำต่อ' : 'หยุดชั่วคราว';
+    if (state.phase === PHASE.DONE && !sessionCounted) {
+      sessionCounted = true;
+      if (FAST) $('doneStat').textContent = 'โหมดดูเร็ว ไม่นับนาที';
+      else {
+        let total = 0;
+        try { total = (parseFloat(localStorage.getItem(STAT_KEY)) || 0) + state.totalSec / 60; localStorage.setItem(STAT_KEY, String(total)); } catch (e) { /* ไม่มี storage */ }
+        $('doneStat').textContent = total ? `สะสมจากหน้านี้แล้ว ${Math.round(total)} นาที` : '';
+      }
+      $('doneLabel').textContent = 'อนุโมทนาบุญ';
+      disableWakeLock();
+      show('done');
+    }
+  }
+
+  // ต้องอยู่หลังประกาศตัวแปรทั้งหมด: setSleepAlert() เรียก render() ทันที
+  engine.setSleepAlert(false);
+  load().then(() => {
+    sender = cleanName(QS.get('from'));
+    const want = days.find((d) => d.id === QS.get('d') && d.ready);
+    if (want) { day = want; openGift(); }        // ลิงก์ที่ได้รับ
+    else { if (QS.get('d')) debug('ไม่พบวัน ' + QS.get('d')); sender = ''; openCompose(); }
+  });
+  </script>
+</body>
+</html>
