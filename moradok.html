@@ -772,7 +772,8 @@
       if (cancelled) return;
       yt = new YT.Player('ytPlayer', {
         width: '100%', height: '100%', videoId: s.youtube,
-        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1, origin: location.origin },
+        // start (วินาที): ข้ามช่วงนำของคลิป เริ่มตรงที่หลวงพ่อเริ่มพูด
+        playerVars: Object.assign({ playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1, origin: location.origin }, s.start ? { start: s.start } : {}),
         events: {
           onReady: () => { debug('yt ready'); if (wantPause) yt.pauseVideo(); else yt.playVideo(); },
           onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) end(); },
