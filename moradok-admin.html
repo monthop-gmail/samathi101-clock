@@ -93,7 +93,7 @@ function info(k, d) {
   const media = st.find((s) => s.type === 'video' || s.type === 'audio') || {};
   const practice = st.filter((s) => s.type === 'practice').reduce((a, s) => a + (s.minutes || 0), 0);
   const cards = st.filter((s) => s.type === 'card' || s.type === 'link').reduce((a, s) => a + (s.seconds || CARD_SEC) / 60, 0);
-  const clip = media.minutes || 0;
+  const clip = Math.max(0, (media.minutes || 0) - (media.start || 0) / 60); // หักช่วงนำที่ข้าม (start) แล้ว
   return { kind: media.type === 'video' ? 'คลิป' : media.type === 'audio' ? 'เสียงอ่าน' : '', yt: media.youtube || '', start: media.start || 0, clip, practice, total: clip + practice + cards };
 }
 async function copy(text, note) {
@@ -118,7 +118,7 @@ async function copy(text, note) {
   for (let i = 0; i < days.length; i += per) {
     const r = days.slice(i, i + per), n = i / per + 1;
     const isNow = r.some((x) => x.d.date === today), box = el('details', isNow ? 'now' : '');
-    box.open = isNow || (!days.some((x) => x.d.date === today) && i === 0);
+    box.open = true; // กางทุกรอบ (ผู้ประสานงานขอ 24 ธ.ค. 2569) ยังแตะหัวรอบเพื่อพับเองได้
     const sm = el('summary');
     sm.appendChild(el('b', null, `รอบที่ ${n}`));
     sm.appendChild(el('span', null, `${thai(r[0].d.date)} – ${thai(r[r.length - 1].d.date)} · คลิปรวม ${mmss(r.reduce((a, x) => a + x.clip, 0))} · ทั้งรอบราว ${Math.round(r.reduce((a, x) => a + x.total, 0))} นาที` + (isNow ? ' · รอบปัจจุบัน' : '')));
