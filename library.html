@@ -789,12 +789,13 @@
     t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200);
   }
   async function copyLink() {
-    const url = shareUrl();
-    try { await navigator.clipboard.writeText(url); toast('คัดลอกลิงก์แล้ว'); return; } catch (e) { /* ใช้วิธีสำรอง */ }
-    const ta = el('textarea'); ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+    // ข้อความเดียวกับปุ่ม "ส่งทาง LINE" (ผู้ประสานงานขอ 24 ธ.ค. 2569)
+    const text = shareText() + '\n' + shareUrl();
+    try { await navigator.clipboard.writeText(text); toast('คัดลอกข้อความและลิงก์แล้ว'); return; } catch (e) { /* ใช้วิธีสำรอง */ }
+    const ta = el('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand('copy'); } catch (e) { /* ignore */ }
     ta.remove();
-    if (ok) toast('คัดลอกลิงก์แล้ว'); else window.prompt('คัดลอกลิงก์นี้', url);
+    if (ok) toast('คัดลอกข้อความและลิงก์แล้ว'); else window.prompt('คัดลอกข้อความนี้', text);
   }
   function shareBox() {
     const box = el('div', 'share');
