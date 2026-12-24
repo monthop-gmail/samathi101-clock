@@ -63,19 +63,23 @@
     #gift .foot { margin-top: 22px; color: #e2e8f0; font-size: 0.9em; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
 
     /* หน้าอ่าน */
-    #reader { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 72px 20px 40px;
-      background: radial-gradient(circle at 50% 40%, #1e4a3a 0%, #10291f 60%, #07140f 100%); overflow: auto; }
-    #reader .head { color: var(--gold); letter-spacing: 0.08em; margin: 0 0 4px; font-size: 1.05em; }
-    #reader .date { color: #a8b8ac; font-size: 0.9em; margin: 0 0 26px; }
-    #readerLines { font-family: "Noto Serif Thai", "Thonburi", "Sarabun", serif; font-size: clamp(1.25em, 5.6vw, 1.9em); line-height: 1.9; font-weight: 600; color: #f7f0dc; }
-    #readerLines div { min-height: 0.6em; }
-    #readerLines div, #readerBy { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    #readerLines div.on, #readerBy.on { opacity: 1; transform: none; }
-    #readerBy { margin-top: 30px; }
-    #readerBy .who { font-size: 1.05em; font-weight: 600; }
-    #readerBy .sub { color: #a8b8ac; font-size: 0.88em; margin-top: 2px; }
-    #readerBy .src { color: var(--gold); font-size: 0.95em; margin-top: 10px; }
-    #readerBy .src::before { content: ""; display: block; width: 64px; height: 2px; background: var(--gold); margin: 0 auto 10px; opacity: 0.8; }
+    /* พื้นทองและสีเดียวกับช่วงอ่านของ /vidisa76m (ผู้ประสานงานขอ 24 ธ.ค. 2569) · แสดงทีละย่อหน้า fitReader() ย่อตัวหนังสือให้พอดีจอ */
+    #reader { position: fixed; inset: 0; text-align: center; padding: calc(64px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); color: #5b3d1e;
+      background: linear-gradient(180deg, #fdeaa9 0%, #fbdc85 55%, #f8d064 100%); overflow: hidden auto; }
+    #readerIn { width: 100%; max-width: 560px; margin: auto; }   /* margin auto ไม่ใช่ justify-content: ถ้ายังล้นจะเลื่อนดูได้ตั้งแต่บรรทัดแรก */
+    #reader .head { color: #74512d; font-weight: 700; margin: 0 0 6px; font-size: 1.15em; }
+    #reader .date { color: #74512d; font-size: 0.9em; margin: 0 0 18px; }
+    #reader .tag { color: #74512d; border-color: rgba(116,81,45,0.5); }
+    #reader .pill { background: rgba(255,255,255,0.35); color: #5b3d1e; border-color: rgba(91,61,30,0.35); }
+    #readerLines { font-family: "Noto Serif Thai", "Thonburi", "Sarabun", serif; font-size: clamp(1.35em, 6.4vw, 2em); line-height: 1.75; font-weight: 700; }
+    #readerLines .ln { white-space: nowrap; }
+    #readerLines .ln, #readerBy { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    #readerLines .ln.on, #readerBy.on { opacity: 1; transform: none; }
+    #readerBy .who { font-size: 1.3em; font-weight: 700; }
+    #readerBy .sub { font-size: 0.95em; margin-top: 4px; }
+    #readerBy .src { color: #74512d; font-size: 1.05em; margin-top: 14px; }
+    #reader .orn { margin-top: 18px; display: flex; align-items: center; gap: 10px; color: #b98a3a; font-size: 0.8em; }
+    #reader .orn::before, #reader .orn::after { content: ""; flex: 1; height: 1px; background: #c79a4a; opacity: 0.7; }
     .top-bar { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; z-index: 2; }
     .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
     .screen:not(.active) .top-bar { display: none; }
@@ -139,11 +143,12 @@
       <span></span>
       <button class="pill" id="skipToMeditate">ข้ามไปทำสมาธิ →</button>
     </div>
-    <div>
+    <div id="readerIn">
       <p class="head" id="readerHead"></p>
       <p class="date">อาจาริยวาท · <span class="tag">เนื้อหาตัวอย่าง</span> <span class="tag" id="voiceTag" hidden>เสียงอ่าน AI</span></p>
       <div id="readerLines"></div>
       <div id="readerBy"><div class="who"></div><div class="sub"></div><div class="src"></div></div>
+      <div class="orn" aria-hidden="true">❖</div>
     </div>
   </section>
 
@@ -423,6 +428,39 @@
     return { at, by: flat[real.length] ? lead + flat[real.length].at : at[at.length - 1] + 2 };
   }
 
+  // จออ่านแสดงทีละหน้า: หนึ่งหน้าต่อหนึ่งย่อหน้าของต้นฉบับ (คั่นด้วยบรรทัดว่าง) หน้าสุดท้ายเป็นชื่อผู้กล่าวและที่มา
+  let readerPages = [], readerPage = -1;
+  function buildReader(lines) {
+    const box = $('readerLines'); box.innerHTML = ''; readerPages = []; readerPage = -1;
+    let pg = null;
+    return lines.map((text) => {
+      if (!text) { pg = null; return null; }
+      if (!pg) { pg = document.createElement('div'); box.appendChild(pg); readerPages.push(pg); }
+      const d = document.createElement('div'); d.className = 'ln'; d.textContent = text; pg.appendChild(d);
+      return d;
+    });
+  }
+  function showReaderPage(n) {          // n = readerPages.length คือหน้าชื่อผู้กล่าว
+    if (n === readerPage) return;
+    readerPage = n;
+    readerPages.forEach((p, i) => { p.hidden = i !== n; });
+    $('readerBy').hidden = n < readerPages.length;
+    $('reader').scrollTop = 0;
+    fitReader();
+  }
+  // ย่อตัวหนังสือทีละ 1px จนไม่เกินทั้งความสูงและความกว้างของจอ (จอเล็ก แนวนอน หรือผู้ใช้ตั้งตัวหนังสือใหญ่)
+  function fitReader() {
+    const box = $('readerLines'), rd = $('reader'), cs = getComputedStyle(rd);
+    box.style.fontSize = '';
+    const pg = readerPages[readerPage]; if (!pg) return;
+    const room = rd.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    const over = () => $('readerIn').offsetHeight > room || [...pg.children].some((d) => d.scrollWidth > d.clientWidth);
+    for (let px = Math.floor(parseFloat(getComputedStyle(box).fontSize)); over() && px > 13; px--) box.style.fontSize = (px - 1) + 'px';
+  }
+  window.addEventListener('resize', () => { if ($('reader').classList.contains('active')) fitReader(); });
+  function lineOn(el) { if (!el) return; showReaderPage(readerPages.indexOf(el.parentNode)); el.classList.add('on'); }
+  function byOn() { showReaderPage(readerPages.length); void $('readerBy').offsetWidth; $('readerBy').classList.add('on'); }
+
   // แตะเพื่อเปิด = gesture เดียวของทั้งลำดับ: ให้สิทธิ์ <audio> + จอติด แบบ synchronous
   $('openBtn').addEventListener('click', () => {
     const en = entries[day.entry];
@@ -440,13 +478,12 @@
     const lines = en.lines || [];
     $('readerHead').textContent = day.name;
     $('voiceTag').hidden = !sec;
-    const box = $('readerLines'); box.innerHTML = '';
-    const els = lines.map((text) => { const d = document.createElement('div'); d.textContent = text; box.appendChild(d); return d; });
+    const els = buildReader(lines);
     const by = $('readerBy'); by.classList.remove('on');
     by.querySelector('.who').textContent = en.author || '';
     by.querySelector('.sub').textContent = en.author_sub || '';
     by.querySelector('.src').textContent = en.source || '';
-    show('reader'); $('reader').scrollTop = 0;
+    show('reader'); showReaderPage(0);
     clearReadTimers();
     const t0r = Date.now();
     const later = (fn, atSec) => readTimers.push(setTimeout(() => { if (run === readRun) fn(); }, Math.max(0, atSec * 1000 - (Date.now() - t0r))));
@@ -454,29 +491,32 @@
 
     // จังหวะบรรทัดแบบไม่มีเสียง: ประมาณจากจำนวนตัวอักษร
     const k = FAST ? 0.15 : 1;
-    const plain = () => {
-      let at = 0.4;
-      els.forEach((el, i) => { later(() => el.classList.add('on'), at); at += Math.max(MIN_LINE_SEC, lines[i].length * SEC_PER_CHAR) * k; });
-      later(() => by.classList.add('on'), at);
+    const plain = (from = 0) => {
+      let at = from + 0.4;
+      els.forEach((el, i) => { if (el && el.classList.contains('on')) return; later(() => lineOn(el), at); at += Math.max(MIN_LINE_SEC, lines[i].length * SEC_PER_CHAR) * k; });
+      later(byOn, at);
       return at + HOLD_SEC * k;
     };
+    let noAudio = false;
     if (!sec) { later(() => finish('text'), plain()); return; }
 
     // มีเสียง: บรรทัดขึ้นตามคำบรรยายของเสียงอ่าน จบเมื่อเสียงจบ ถ้าเสียงเล่นไม่ได้ ใช้จังหวะแบบไม่มีเสียง
     fetch(`vidisa76m/ajariyawat/${day.entry}.srt`, { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').catch(() => '').then((txt) => {
-      if (run !== readRun) return;
+      if (run !== readRun || noAudio) return;
       const tm = cueTimes(lines, parseSrt(txt), audioIdx.lead || 0);
       if (!tm) { debug('srt ไม่ตรงกับข้อความ ใช้จังหวะประมาณ'); const span = sec - (audioIdx.lead || 0) - 14; let at = (audioIdx.lead || 0) + 0.4;
         const sum = lines.reduce((a, t) => a + Math.max(1, t.length), 0);
-        els.forEach((el, i) => { later(() => el.classList.add('on'), at); at += span * Math.max(1, lines[i].length) / sum; }); later(() => by.classList.add('on'), at); return; }
-      els.forEach((el, i) => later(() => el.classList.add('on'), tm.at[i]));
-      later(() => by.classList.add('on'), tm.by);
+        els.forEach((el, i) => { later(() => lineOn(el), at); at += span * Math.max(1, lines[i].length) / sum; }); later(byOn, at); return; }
+      els.forEach((el, i) => later(() => lineOn(el), tm.at[i]));
+      later(byOn, tm.by);
     });
     played.then((reason) => {
       if (run !== readRun || reason === 'cancelled') return;
-      els.forEach((el) => el.classList.add('on')); by.classList.add('on');
-      if (reason === 'ended') later(() => finish('audio'), (Date.now() - t0r) / 1000 + 0.6);
-      else { debug('เสียงเล่นไม่ได้: ' + reason); later(() => finish('audio ' + reason), (Date.now() - t0r) / 1000 + HOLD_SEC * 2); }
+      const now = (Date.now() - t0r) / 1000;
+      if (reason === 'ended') { byOn(); later(() => finish('audio'), now + 0.6); return; }
+      // เล่นเสียงไม่ได้: อ่านบรรทัดที่เหลือต่อด้วยจังหวะแบบไม่มีเสียง (จอแสดงทีละย่อหน้า จึงขึ้นพร้อมกันทั้งหมดไม่ได้)
+      debug('เสียงเล่นไม่ได้: ' + reason);
+      noAudio = true; clearReadTimers(); later(() => finish('audio ' + reason), plain(now));
     });
   });
   function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
