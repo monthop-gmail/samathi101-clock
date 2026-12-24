@@ -33,28 +33,41 @@
     .empty { color: #94a3b8; line-height: 1.6; background: var(--card); padding: 16px; border-radius: 12px; }
     .back-link { color: #94a3b8; font-size: 0.9em; display: inline-block; margin-top: 18px; }
 
-    /* หน้าอ่านอาจาริยวาท: ข้อความขึ้นทีละบรรทัด */
-    #reader { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 72px 20px 40px;
-      background: radial-gradient(circle at 50% 40%, #1e4a3a 0%, #10291f 60%, #07140f 100%); overflow: auto; }
-    #reader .head { color: var(--gold); letter-spacing: 0.08em; margin: 0 0 4px; font-size: 1.05em; }
-    #reader .date { color: #a8b8ac; font-size: 0.9em; margin: 0 0 26px; }
-    #readerLines { font-family: "Noto Serif Thai", "Thonburi", "Sarabun", serif; font-size: clamp(1.25em, 5.6vw, 1.9em); line-height: 1.9; font-weight: 600; color: #f7f0dc; }
-    #readerLines div, #readerBy { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    #readerLines div.on, #readerBy.on { opacity: 1; transform: none; }
-    #readerBy { margin-top: 30px; }
-    #readerBy .who { font-size: 1.05em; font-weight: 600; }
-    #readerBy .sub { color: #a8b8ac; font-size: 0.88em; margin-top: 2px; }
-    #readerBy .src { color: var(--gold); font-size: 0.95em; margin-top: 10px; }
-    #readerBy .src::before { content: ""; display: block; width: 64px; height: 2px; background: var(--gold); margin: 0 auto 10px; opacity: 0.8; }
+    /* วันที่เลือก: ปุ่มฟัง + แชร์ */
+    .feature { background: rgba(245,200,106,0.1); border: 1px solid rgba(245,200,106,0.45); border-radius: 18px; padding: 18px 16px; margin-bottom: 24px; text-align: center; }
+    .feature .d { color: var(--gold); font-weight: 600; }
+    .feature .t { font-size: 1.25em; font-weight: 700; line-height: 1.55; margin: 8px 0 4px; }
+    .feature .s { color: #94a3b8; font-size: 0.88em; margin-bottom: 12px; }
+    .feature .msg { color: #fbbf24; font-size: 0.88em; margin-bottom: 8px; }
+    .share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; justify-content: center; }
+    .share .btn { margin: 0; flex: 1 1 auto; text-align: center; text-decoration: none; font-size: 0.95em; padding: 12px 14px; }
+    .share .line { border-color: #06c755; color: #7ee2a8; }
+    #library h2 { font-size: 1em; color: #cbd5e1; font-weight: 600; margin: 0 0 10px; }
+
+    /* จอทองเหมือนช่วงอ่านของ /vidisa76m และ /sukjai (ผู้ประสานงานขอ 24 ธ.ค. 2569) ค่า .r-* เหมือนกันทั้งสามหน้า แก้ที่หนึ่งให้แก้ทุกหน้า */
+    #reader { position: fixed; inset: 0; text-align: center; padding: calc(62px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom)); color: #5b3d1e;
+      background: linear-gradient(180deg, #fdeaa9 0%, #fbdc85 55%, #f8d064 100%); overflow: hidden auto; }
+    #readerIn { width: 100%; max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    #reader .pill { background: rgba(255,255,255,0.35); color: #5b3d1e; border-color: rgba(91,61,30,0.35); }
+    .r-date { font-size: 0.95em; font-weight: 700; color: #74512d; margin-bottom: 8px; }
+    .r-org { align-self: flex-start; font-size: 0.95em; color: #74512d; margin-bottom: 6px; }
+    .r-photo { width: min(52vw, 30vh, 230px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #3f6df6; flex: none; }
+    .r-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .r-photo.empty { background: rgba(116,81,45,0.12); border: 2px dashed rgba(116,81,45,0.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.8em; color: #8a6a3a; padding: 18px; white-space: pre-line; line-height: 1.5; }
+    .r-name { margin-top: 10px; font-weight: 700; font-size: 0.95em; line-height: 1.5; white-space: pre-line; transition: transform 0.4s ease; }
+    .r-name.hl { transform: scale(1.12); }
+    .r-pill { margin-top: 10px; background: #74512d; color: #fff; font-weight: 700; font-size: 1.25em; border-radius: 999px; padding: 5px 34px; }
+    .r-note { margin-top: 5px; font-size: 0.75em; color: #8a6a3a; }
+    .r-label { margin-top: 14px; min-height: 1.3em; font-size: 0.9em; color: #8a6a3a; }
+    .r-text { min-height: 5.4em; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: clamp(1.15em, 5vw, 1.5em); line-height: 1.6; white-space: pre-line; opacity: 0; }
+    .r-text.in { animation: rIn 0.6s ease forwards; }
+    @media (max-height: 700px) { .r-photo { width: min(44vw, 20vh); } .r-text { min-height: 4.8em; } .r-label { margin-top: 6px; } .r-pill { font-size: 1.1em; } }
+    @keyframes rIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .r-orn { margin-top: 8px; width: 100%; display: flex; align-items: center; gap: 10px; color: #c79a4a; font-size: 0.8em; }
+    .r-orn::before, .r-orn::after { content: ''; flex: 1; height: 1px; background: #c79a4a; opacity: 0.7; }
     .top-bar { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; z-index: 2; }
     .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
     #reader .top-bar { display: none; } #reader.active .top-bar { display: flex; }
-
-    /* หน้าเล่นคลิป (รายการที่มี "youtube") เหมือน shorts.html */
-    #player { background: #000; align-items: center; justify-content: center; position: fixed; inset: 0; }
-    #player iframe { width: 100%; height: 100%; background: #000; border: 0; }
-    #player .hidden { display: none; }
-    #player .top-bar { position: absolute; }
 
     /* สะพาน / จับเวลา / จบ */
     .calm { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px;
@@ -84,32 +97,30 @@
   <!-- 1) เลือกวัน -->
   <section class="screen active" id="library">
     <h1>อาจาริยวาท แล้วทำวิทิสาสมาธิ</h1>
-    <p class="sub">ชมคลิปคำสอนประจำวันจบ ระบบจะพาเข้าวิทิสาสมาธิ 5 นาทีต่อทันที</p>
+    <p class="sub">ฟังคำสอนประจำวันจบ ระบบจะพาเข้าวิทิสาสมาธิ 5 นาทีต่อทันที</p>
+    <div id="feature"></div>
+    <h2 id="listHead" hidden>ทุกวัน (แตะเพื่อฟัง)</h2>
     <div id="entryList"></div>
     <a class="back-link" href="./">← กลับไปหน้าจับเวลา</a>
   </section>
 
   <!-- 2) อ่านอาจาริยวาท -->
-  <section class="screen" id="reader">
+  <section class="screen" id="reader" data-tv-idle>
     <div class="top-bar">
       <button class="pill" id="readerBack" data-tv-back>← วันอื่น</button>
       <button class="pill" id="skipToMeditate">ข้ามไปทำสมาธิ →</button>
     </div>
-    <div>
-      <p class="head">อาจาริยวาท</p>
-      <p class="date" id="readerDate"></p>
-      <div id="readerLines"></div>
-      <div id="readerBy"><div class="who"></div><div class="sub"></div><div class="src"></div></div>
+    <div id="readerIn">
+      <div class="r-org" id="rOrg"></div>
+      <div class="r-date" id="readerDate"></div>
+      <div class="r-photo empty" id="rPhoto"></div>
+      <div class="r-name" id="rName"></div>
+      <div class="r-pill" id="rPill"></div>
+      <div class="r-note" id="rNote"></div>
+      <div class="r-label" id="rLabel"></div>
+      <div class="r-text" id="rText"></div>
+      <div class="r-orn" aria-hidden="true">❖</div>
     </div>
-  </section>
-
-  <!-- 2b) เล่นคลิปอาจาริยวาท (YouTube) -->
-  <section class="screen" id="player" data-tv-idle>
-    <div class="top-bar">
-      <button class="pill" id="playerBack" data-tv-back>← วันอื่น</button>
-      <button class="pill" id="skipClip">ข้ามไปทำสมาธิ →</button>
-    </div>
-    <div id="yt" class="hidden"></div>
   </section>
 
   <!-- 3) สะพาน: ประโยคชวนทำสมาธิ แล้วเริ่มเอง -->
@@ -142,6 +153,7 @@
     <p class="label">อนุโมทนาบุญ</p>
     <p class="quote" id="doneQuote">ขอให้พลังจิตที่สะสมไว้ เป็นที่พึ่งในทุกวัน</p>
     <p class="stat" id="doneStat"></p>
+    <div class="share" id="doneShare" style="margin:0 0 14px"></div>
     <div>
       <button class="btn btn-main" id="doneBack" data-tv-back>กลับไปหน้ารายการ</button>
     </div>
@@ -153,9 +165,8 @@
   <script src="js/engine.js"></script>
   <script>
   'use strict';
-  // หน้าต้นแบบ "อาจาริยวาท → วิทิสาสมาธิ 5 นาที": รายการที่มี "youtube" เล่นคลิปอาจาริยวาท (จาก samathi-ajariyawat-short)
-  // ผ่าน YouTube IFrame Player แบบเดียวกับ shorts.html; รายการที่ไม่มี ข้อความขึ้นทีละบรรทัด (มีเสียงบรรยายถ้ารายการมี "audio")
-  // → ประโยคสะพาน → วิทิสาสมาธิ 5 นาที (engine เดียวกับหน้าจับเวลา) โครงเดียวกับ shorts.html
+  // หน้าต้นแบบ "อาจาริยวาท → วิทิสาสมาธิ 5 นาที": เสียง AI อ่าน + ข้อความขึ้นทีละท่อนบนจอทอง แบบเดียวกับ /sukjai และ /vidisa76m
+  // (v2.07 ผู้ประสานงานขอ 24 ธ.ค. 2569: ไม่ใช้ YouTube Shorts แล้ว) → ประโยคสะพาน → วิทิสาสมาธิ 5 นาที (engine เดียวกับหน้าจับเวลา)
   //
   // iOS: อ่านจบแล้วระฆังต้องดังเองโดยไม่มี gesture จึงต้อง "ให้สิทธิ์" <audio> ตัวเดียวของ audio bank ไว้ก่อน
   // ตอนผู้ใช้แตะเลือกวัน — เล่นเสียงบรรยาย (หรือ silence.mp3 ถ้าไม่มีเสียง) ผ่าน bank แบบ synchronous ในจังหวะแตะ
@@ -165,6 +176,7 @@
   const $ = (id) => document.getElementById(id);
   const BRIDGE_SEC = 3;
   const STAT_KEY = 'samathi-ajariyawat-minutes';
+  const FAST = new URLSearchParams(location.search).get('fast') === '1';   // ดูเร็ว ไม่เล่นเสียง ไม่นับนาที
   const SEC_PER_CHAR = 0.125, MIN_LINE_SEC = 1.5, HOLD_SEC = 4; // จังหวะอ่านเมื่อไม่มีเสียงบรรยาย (ตรงกับ make_short.py)
 
   // ---------- debug (?debug=1) เหมือนหน้าหลัก
@@ -221,7 +233,7 @@
     document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('active', s.id === id));
   }
 
-  let entries = [], current = null, bridgeTimer = null, sessionCounted = false;
+  let entries = [], featured = null, audioIdx = { lead: 0, files: {} }, CARD = {}, current = null, bridgeTimer = null, sessionCounted = false;
   let readRun = 0, readTimers = [];
 
   async function loadEntries() {
@@ -240,10 +252,54 @@
     return null;
   }
 
+  async function getJson(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
+  async function loadAll() {
+    await Promise.all([loadEntries(),
+      getJson('sukjai/audio/index.json').then((x) => { audioIdx = x; }).catch((e) => debug('ไม่มีเสียงอ่าน ใช้ข้อความอย่างเดียว ' + e)),
+      getJson('vidisa76m/index.json').then((x) => { CARD = x.reader_card || {}; }).catch((e) => debug('reader_card failed ' + e))]);
+  }
+
   function todayIso() {
     const d = new Date(), p = (n) => String(n).padStart(2, '0');
     return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
   }
+
+  // ---------- ลิงก์ของวัน (/ajariyawat?date=YYYY-MM-DD) และแชร์
+  const dayUrl = (en) => location.origin + location.pathname + '?date=' + en.date;
+  const dayText = (en) => `อาจาริยวาท ประจำ${en.date_text}\nฟังธรรมะสั้น ๆ แล้วทำวิทิสาสมาธิ 5 นาทีด้วยกัน`;
+  function drawShare(box, en) {
+    const all = dayText(en) + '\n' + dayUrl(en);
+    box.innerHTML = '';
+    const mk = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; e.textContent = text; return e; };
+    if (navigator.share) {
+      const b = mk('button', 'btn btn-ghost', 'แชร์');
+      b.addEventListener('click', () => navigator.share({ text: all }).catch(() => {}));
+      box.appendChild(b);
+    }
+    const line = mk('a', 'btn btn-ghost line', 'ส่งทาง LINE');
+    line.href = 'https://line.me/R/share?text=' + encodeURIComponent(all); line.target = '_blank'; line.rel = 'noopener';
+    const c = mk('button', 'btn btn-ghost', 'คัดลอกลิงก์');
+    c.addEventListener('click', () => {
+      const ok = () => { c.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { c.textContent = 'คัดลอกลิงก์'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(all).then(ok).catch(() => prompt('คัดลอกข้อความนี้', all)); else prompt('คัดลอกข้อความนี้', all);
+    });
+    box.append(line, c);
+  }
+  // กล่องบนสุด: วันในลิงก์ → วันนี้ → วันล่าสุดที่มี (หลังฟังวันใด กล่องเป็นวันนั้น จึงแชร์วันเก่าได้)
+  function renderFeature(msg) {
+    const box = $('feature'); box.innerHTML = '';
+    if (!featured) return;
+    const en = featured, f = document.createElement('div'); f.className = 'feature';
+    const add = (cls, text) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; f.appendChild(d); };
+    if (msg) add('msg', msg);
+    add('d', (en.date === todayIso() ? 'วันนี้ · ' : '') + (en.date_text || en.date));
+    add('t', firstPart(en)); add('s', en.source || '');
+    const play = document.createElement('button'); play.className = 'btn btn-main'; play.setAttribute('data-tv-primary', ''); play.textContent = '▶ ฟังอาจาริยวาท';
+    play.addEventListener('click', () => openEntry(en));
+    const sh = document.createElement('div'); sh.className = 'share'; drawShare(sh, en);
+    f.append(play, sh); box.appendChild(f);
+  }
+  const firstPart = (en) => (en.lines || []).filter(Boolean).slice(0, 2).join(' ') + ' …';
 
   function renderLibrary() {
     const list = $('entryList');
@@ -255,7 +311,7 @@
       return;
     }
     const today = todayIso();
-    if (entries.some((en) => en.youtube)) loadYouTubeApi();
+    $('listHead').hidden = false;
     entries.forEach((en) => {
       const b = document.createElement('button'); b.className = 'ep';
       const thumb = document.createElement('div'); thumb.className = 'thumb';
@@ -265,7 +321,7 @@
       info.querySelector('.code').textContent = (en.date === today ? 'วันนี้ · ' : '') + (en.date_text || en.date || '');
       info.querySelector('.title').textContent = (en.lines && en.lines[0]) || '';
       info.querySelector('.meta').textContent = [en.source, `สมาธิ ${Math.round((en.meditation_sec || 300) / 60)} นาที`].filter(Boolean).join(' · ');
-      const notes = [en.note_label, (en.audio || en.youtube) ? '' : 'ไม่มีเสียงบรรยาย'].filter(Boolean);
+      const notes = [en.note_label, audioIdx.files[en.date] ? '' : 'ไม่มีเสียงบรรยาย'].filter(Boolean);
       if (notes.length) { const n = document.createElement('span'); n.className = 'note'; n.textContent = notes.join(' · '); info.appendChild(n); }
       b.append(thumb, info);
       b.addEventListener('click', () => openEntry(en));
@@ -273,106 +329,109 @@
     });
   }
 
+  // คำบรรยายของเสียงอ่าน (srt ของ /vidisa76m): ใช้เวลาเริ่มของแต่ละท่อนจัดจังหวะบรรทัดบนจอ ข้อความบนจอยังมาจาก entries
+  function parseSrt(text) {
+    return text.replace(/\r/g, '').split(/\n\n+/).map((blk) => {
+      const m = blk.match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)\n([\s\S]*)/);
+      if (!m) return null;
+      const t = (i) => (+m[i]) * 3600 + (+m[i + 1]) * 60 + (+m[i + 2]) + (+m[i + 3]) / 1000;
+      return { a: t(1), b: t(5), lines: m[9].split('\n').filter(Boolean) };
+    }).filter(Boolean);
+  }
+  // ท่อนที่ขึ้นจอทีละท่อน: { kind: 'text' | 'name' | 'src', text, at } ข้อความมาจาก entries เสมอ srt ใช้แบ่งท่อนและจับเวลา
+  // ไม่มีเสียงหรือไม่มี srt: ท่อนละไม่เกิน 3 บรรทัด ไม่ข้ามย่อหน้า
+  function plainChunks(en) {
+    const out = []; let cur = [];
+    const flush = () => { if (cur.length) out.push({ kind: 'text', text: cur.join('\n') }); cur = []; };
+    (en.lines || []).forEach((t) => { if (!t) { flush(); return; } cur.push(t); if (cur.length === 3) flush(); });
+    flush();
+    out.push({ kind: 'name', text: en.author || '' }, { kind: 'src', text: en.source || '' });
+    if ((en.closing || []).length) out.push({ kind: 'text', text: en.closing.join('\n') });
+    return out;
+  }
+  // คืน null ถ้าข้อความใน srt ไม่ตรงกับ entries
+  function cueChunks(en, cues, lead) {
+    const real = (en.lines || []).filter(Boolean), out = []; let k = 0;
+    for (const c of cues) {
+      const at = lead + c.a;
+      if (k < real.length) {
+        if (c.lines.some((t, i) => t !== real[k + i])) return null;
+        k += c.lines.length; out.push({ kind: 'text', text: c.lines.join('\n'), at });
+      } else out.push({ kind: c.lines[0] === en.author ? 'name' : c.lines[0] === en.source ? 'src' : 'text', text: c.lines.join('\n'), at });
+    }
+    return k === real.length && k ? out : null;
+  }
+  function drawCard(withVoice) {
+    const C = CARD, ph = $('rPhoto'); ph.innerHTML = '';
+    $('rOrg').textContent = C.org || '';
+    ph.className = 'r-photo' + (C.portrait ? '' : ' empty');
+    const inner = document.createElement(C.portrait ? 'img' : 'span');
+    if (C.portrait) { inner.src = 'vidisa76m/' + C.portrait; inner.alt = ''; } else inner.textContent = C.portrait_note || 'ภาพ';
+    ph.appendChild(inner);
+    $('rPill').textContent = C.pill || 'อาจาริยวาท';
+    $('rNote').textContent = withVoice ? (C.voice_note || 'เสียงอ่าน AI') : '';
+    $('rName').classList.remove('hl'); $('rLabel').textContent = ''; $('rText').textContent = '';
+  }
+  function showChunk(c) {
+    $('rName').classList.toggle('hl', c.kind === 'name');
+    $('rLabel').textContent = c.kind === 'src' ? (CARD.source_label || 'จากหนังสือ') : '';
+    const t = $('rText'); t.classList.remove('in');
+    t.textContent = c.kind === 'name' ? '' : c.text.replace(/^[“"]|[”"]$/g, '');
+    void t.offsetWidth; t.classList.add('in');
+  }
+
   // แตะเลือกวัน = gesture: เริ่มเสียง (ให้สิทธิ์ <audio>) + จอติด ทั้งหมดแบบ synchronous
   function openEntry(en) {
-    current = en; sessionCounted = false;
-    engine.select(vitisa, (en.meditation_sec || 300) / 60);
-    if (en.youtube) {                 // คลิปอาจาริยวาท: เล่นจบแล้วเข้าหน้าสะพาน
-      show('player');
-      $('yt').classList.remove('hidden');
-      ytMaxT = 0; if (ytReady) yt.loadVideoById(en.youtube); else ytPending = en.youtube;
-      bank.play('silence');           // ให้สิทธิ์ <audio> ไว้สำหรับระฆัง — ห้ามย้ายไปหลัง await ใด ๆ
-      enableWakeLock();
-      return;
-    }
+    current = featured = en; sessionCounted = false;
+    engine.select(vitisa, FAST ? 0.2 : (en.meditation_sec || 300) / 60);
     const run = ++readRun;
+    // ระฆัง + ดนตรีคลอ + เสียง AI อ่าน + คำเชิญทำวิทิสาสมาธิ (tools/sukjai_audio.py ใช้ไฟล์ร่วมกับ /sukjai) โหมดดูเร็วไม่เล่นเสียง
+    const sec = !FAST && audioIdx.files[en.date];
     let key = 'silence';
-    if (en.audio) { key = 'nar:' + en.date; sounds[key] = en.audio; }
+    if (sec) { key = 'nar:' + en.date; sounds[key] = `sukjai/audio/${en.date}.mp3`; }
     const played = bank.play(key);    // ห้ามย้ายไปหลัง await ใด ๆ
     enableWakeLock();
 
-    const lines = en.lines || [];
     $('readerDate').textContent = en.date_text || '';
-    const box = $('readerLines'); box.innerHTML = '';
-    const els = lines.map((text) => { const d = document.createElement('div'); d.textContent = text; box.appendChild(d); return d; });
-    const by = $('readerBy'); by.classList.remove('on');
-    by.querySelector('.who').textContent = en.author || '';
-    by.querySelector('.sub').textContent = en.author_sub || '';
-    by.querySelector('.src').textContent = en.source || '';
-    show('reader');
-    $('reader').scrollTop = 0;
-
-    // จังหวะบรรทัด: ประมาณจากจำนวนตัวอักษร ถ้ารู้ความยาวเสียง (audio_sec) จะย่อ/ยืดให้ข้อความจบก่อนช่วงอ่านชื่อและที่มา
-    let durs = lines.map((t) => Math.max(MIN_LINE_SEC, t.length * SEC_PER_CHAR));
-    const sum = durs.reduce((a, b) => a + b, 0) || 1;
-    if (en.audio && en.audio_sec > 0) { const k = Math.max(0.6, (en.audio_sec - HOLD_SEC) / sum); durs = durs.map((d) => d * k); }
+    drawCard(!!sec);
+    $('rName').textContent = [en.author, en.author_sub].filter(Boolean).join('\n');
+    show('reader'); $('reader').scrollTop = 0;
     clearReadTimers();
-    let at = 0.4;
-    els.forEach((el, i) => { readTimers.push(setTimeout(() => el.classList.add('on'), at * 1000)); at += durs[i]; });
-    readTimers.push(setTimeout(() => by.classList.add('on'), at * 1000));
-    const textDoneMs = (at + HOLD_SEC) * 1000;
-
+    const t0r = Date.now();
+    const later = (fn, atSec) => readTimers.push(setTimeout(() => { if (run === readRun) fn(); }, Math.max(0, atSec * 1000 - (Date.now() - t0r))));
     const finish = (why) => { if (run === readRun && $('reader').classList.contains('active')) { debug('read done: ' + why); goBridge(); } };
-    if (en.audio) {
-      // มีเสียง: จบเมื่อเสียงจบ; ถ้าเสียงเล่นไม่ได้ ใช้เวลาของข้อความแทน
-      const t0r = Date.now();
-      played.then((reason) => {
-        if (reason === 'ended') { els.forEach((el) => el.classList.add('on')); by.classList.add('on'); readTimers.push(setTimeout(() => finish('audio'), 1200)); }
-        else if (reason !== 'cancelled') readTimers.push(setTimeout(() => finish('audio ' + reason), Math.max(0, textDoneMs - (Date.now() - t0r))));
-      });
-    } else {
-      readTimers.push(setTimeout(() => finish('text'), textDoneMs));
-    }
-  }
 
-  // ---------- YouTube (IFrame Player API) — เหมือน shorts.html
-  let yt = null, ytReady = false, ytPending = null, ytMaxT = 0;
-  function loadYouTubeApi() {
-    if (document.getElementById('ytApi')) return;
-    window.onYouTubeIframeAPIReady = () => {
-      yt = new YT.Player('yt', {
-        width: '100%', height: '100%',
-        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
-        events: {
-          onReady: () => {
-            ytReady = true; debug('yt ready');
-            if (ytPending) { yt.loadVideoById(ytPending); ytPending = null; }
-          },
-          onStateChange: (e) => { debug('yt state ' + e.data); if (e.data === YT.PlayerState.ENDED) clipEnded(); },
-          onError: (e) => debug('yt error ' + e.data)
-        }
-      });
+    // จังหวะแบบไม่มีเสียง: ประมาณจากจำนวนตัวอักษร
+    const k = FAST ? 0.15 : 1;
+    let chunks = plainChunks(en), next = 0, noAudio = false;
+    const put = (i) => { next = i + 1; showChunk(chunks[i]); };
+    const plain = (from = 0) => {
+      let at = from + 0.4;
+      chunks.forEach((c, i) => { if (i < next) return; later(() => put(i), at); at += Math.max(MIN_LINE_SEC, c.text.length * SEC_PER_CHAR) * k; });
+      return at + HOLD_SEC * k;
     };
-    // สำรอง: บางเบราว์เซอร์ไม่ส่ง ENDED กลับมา — เช็กทุก 0.5 วิ ว่าเล่นถึงท้ายคลิปแล้วหรือยัง
-    setInterval(() => {
-      if (!ytReady || !$('player').classList.contains('active')) return;
-      try {
-        const st = yt.getPlayerState(), dur = yt.getDuration(), t = yt.getCurrentTime();
-        // คลิป Shorts อาจเล่นวนเอง: ถ้าเคยเล่นเกิน 80% แล้วเวลากลับไปต้นคลิป ถือว่าจบรอบแรกแล้ว
-        const looped = dur > 0 && ytMaxT > dur * 0.8 && t < ytMaxT - 2;
-        ytMaxT = Math.max(ytMaxT, t);
-        if (st === YT.PlayerState.ENDED || looped || (dur > 0 && t >= dur - 0.8 && st !== YT.PlayerState.BUFFERING)) {
-          debug(`yt end by poll st=${st} t=${t.toFixed(1)}/${dur.toFixed(1)} looped=${looped}`); clipEnded();
-        }
-      } catch (e) { /* player ยังไม่พร้อม */ }
-    }, 500);
-    const s = document.createElement('script');
-    s.id = 'ytApi'; s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => debug('yt api load failed');
-    document.head.appendChild(s);
+    if (!sec) { later(() => finish('text'), plain()); return; }
+
+    // มีเสียง: แต่ละท่อนขึ้นตามคำบรรยายของเสียงอ่าน จบเมื่อเสียงจบ ถ้าเสียงเล่นไม่ได้ ใช้จังหวะแบบไม่มีเสียง
+    fetch(`vidisa76m/ajariyawat/${en.date}.srt`, { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').catch(() => '').then((txt) => {
+      if (run !== readRun || noAudio) return;
+      const lead = audioIdx.lead || 0, cc = cueChunks(en, parseSrt(txt), lead);
+      if (cc) chunks = cc;
+      else {
+        debug('srt ไม่ตรงกับข้อความ ใช้จังหวะประมาณ');
+        const sum = chunks.reduce((a, c) => a + c.text.length, 0); let at = lead + 0.4;
+        chunks.forEach((c) => { c.at = at; at += (sec - lead - 3) * c.text.length / sum; });
+      }
+      chunks.forEach((c, i) => later(() => put(i), c.at));
+    });
+    played.then((reason) => {
+      if (run !== readRun || reason === 'cancelled') return;
+      const now = (Date.now() - t0r) / 1000;
+      if (reason === 'ended') { later(() => finish('audio'), now + 0.6); return; }
+      debug('เสียงเล่นไม่ได้: ' + reason);   // อ่านท่อนที่เหลือต่อด้วยจังหวะแบบไม่มีเสียง
+      noAudio = true; clearReadTimers(); later(() => finish('audio ' + reason), plain(now));
+    });
   }
-  function stopClip() {
-    ytPending = null;
-    if (ytReady) { try { yt.stopVideo(); } catch (e) { /* ignore */ } }
-  }
-  // เข้าหน้าสะพานเฉพาะตอนยังอยู่หน้าเล่นคลิป (กัน ENDED ที่มาช้าหลังผู้ใช้กดข้าม/ย้อนกลับ)
-  function clipEnded() {
-    if (!$('player').classList.contains('active')) return;
-    stopClip();   // หยุดตัวเล่น ไม่ให้วนเล่นซ้ำหรือค้างหน้าจบของ YouTube อยู่ข้างหลัง
-    goBridge();
-  }
-  $('skipClip').addEventListener('click', () => { stopClip(); goBridge(); });
-  $('playerBack').addEventListener('click', () => { stopClip(); backToLibrary(); });
 
   function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
   function stopReading() { readRun++; clearReadTimers(); bank.stopAll(); }
@@ -408,9 +467,9 @@
 
   function backToLibrary() {
     clearInterval(bridgeTimer); bridgeTimer = null;
-    stopReading(); stopClip();
+    stopReading();
     engine.reset(); disableWakeLock();
-    show('library');
+    renderFeature(); show('library'); window.scrollTo(0, 0);
   }
 
   const circumference = 2 * Math.PI * 140;
@@ -424,16 +483,23 @@
     $('pauseBtn').textContent = state.phase === PHASE.PAUSED ? 'ทำต่อ' : 'หยุดชั่วคราว';
     if (state.phase === PHASE.DONE && !sessionCounted) {
       sessionCounted = true;
-      const total = (parseFloat(localStorage.getItem(STAT_KEY)) || 0) + state.totalSec / 60;
+      const add = FAST ? 0 : state.totalSec / 60;
+      const total = (parseFloat(localStorage.getItem(STAT_KEY)) || 0) + add;
       localStorage.setItem(STAT_KEY, String(total));
       $('doneStat').textContent = `สะสมจากหน้านี้แล้ว ${Math.round(total)} นาที`;
+      if (current) drawShare($('doneShare'), current);
       show('done');
     }
   }
 
   // ต้องอยู่หลังประกาศตัวแปรทั้งหมด: setSleepAlert() เรียก render() ทันที
   engine.setSleepAlert(false); // 5 นาที ไม่ต้องเตือนหลับ
-  loadEntries().then(renderLibrary);
+  loadAll().then(() => {
+    const want = new URLSearchParams(location.search).get('date'), hit = want && entries.find((en) => en.date === want);
+    featured = hit || entries.find((en) => en.date === todayIso()) || entries[0] || null;
+    renderFeature(want && !hit ? 'ยังไม่มีอาจาริยวาทของวันในลิงก์นี้ จึงแสดงวันล่าสุดแทน' : '');
+    renderLibrary();
+  });
   </script>
 </body>
 </html>
