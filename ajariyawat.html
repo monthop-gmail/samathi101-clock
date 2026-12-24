@@ -20,7 +20,8 @@
 
     /* หน้าเลือกตอน */
     #library { padding: 24px 18px 40px; max-width: 640px; margin: 0 auto; }
-    #library h1 { font-size: 1.4em; margin: 0 0 4px; }
+    #library h1 { font-size: 1.4em; margin: 8px 0 4px; }
+    .tag { display: inline-block; font-size: 0.75em; color: #fbbf24; border: 1px solid #fbbf2466; border-radius: 6px; padding: 1px 6px; }
     #library .sub { color: #94a3b8; margin: 0 0 20px; font-size: 0.95em; }
     .ep { display: flex; gap: 14px; align-items: center; background: var(--card); border: 1px solid rgba(255,255,255,0.08);
       border-radius: 16px; padding: 12px; margin-bottom: 12px; cursor: pointer; text-align: left; color: inherit; width: 100%; font: inherit; }
@@ -96,6 +97,7 @@
 
   <!-- 1) เลือกวัน -->
   <section class="screen active" id="library">
+    <span class="tag">ต้นแบบ</span>
     <h1>อาจาริยวาท แล้วทำวิทิสาสมาธิ</h1>
     <p class="sub">ฟังคำสอนประจำวันจบ ระบบจะพาเข้าวิทิสาสมาธิ 5 นาทีต่อทันที</p>
     <div id="feature"></div>
