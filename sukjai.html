@@ -128,6 +128,7 @@
       <p class="from" id="giftFrom"></p>
       <p class="msg"><span id="giftLead"></span><br><span class="dayname" id="giftDay"></span><br>มาฝากคุณ</p>
       <button id="openBtn"><span>✦</span>แตะเพื่อเปิด</button>
+      <p class="foot" id="soundHint" hidden>🔈 แตะที่จอหนึ่งครั้ง เพื่อเปิดเสียงดนตรี</p>
       <p class="foot">ธรรมะสั้น ๆ มีเสียงอ่าน แล้วทำวิทิสาสมาธิ 5 นาทีด้วยกัน<br>เปิดเสียงเครื่องไว้ด้วยนะ</p>
     </div>
   </section>
@@ -373,6 +374,20 @@
   $('previewBtn').addEventListener('click', () => { if (day) { previewing = true; openGift(); } });
 
   // ---------- หน้าผู้รับ
+  // ดนตรีคลอของหน้าของฝาก (ผู้ประสานงานขอ 24 ธ.ค. 2569): ลองเล่นทันทีที่เปิดหน้า เบราว์เซอร์ส่วนใหญ่บนมือถือไม่ยอมให้มีเสียงก่อนผู้ใช้แตะ
+  // ถ้าถูกกัน จะขึ้นบรรทัดบอกให้แตะจอ แล้วเริ่มดนตรีเมื่อแตะที่ใดก็ได้บนหน้านี้ · เล่นผ่าน <audio> ตัวเดียวของ bank วนเองเมื่อจบ
+  let ambRun = 0;
+  function startAmbient() {
+    if (FAST || !audioIdx.ambient) return;
+    const run = ++ambRun;
+    sounds.ambient = 'sukjai/audio/ambient.mp3';
+    $('soundHint').hidden = true;
+    bank.play('ambient').then((reason) => {
+      if (run !== ambRun || !$('gift').classList.contains('active')) return;
+      if (reason === 'ended') startAmbient();
+      else if (reason === 'blocked') $('soundHint').hidden = false;
+    });
+  }
   function openGift() {
     $('giftScene').innerHTML = sceneSvg(day.scene);
     $('giftFrom').textContent = sender; $('giftFrom').hidden = !sender;
@@ -380,7 +395,13 @@
     $('giftDay').textContent = day.name;
     $('giftBack').hidden = !previewing;
     show('gift');
+    startAmbient();
   }
+  // แตะที่ว่างบนหน้าของฝาก = เริ่มดนตรี (ปุ่มเปิดและปุ่มกลับมีงานของตัวเอง)
+  $('gift').addEventListener('click', (e) => {
+    if (e.target.closest('#openBtn, #giftBack')) return;
+    if (bank.playingKey() !== 'ambient') startAmbient();
+  });
   $('giftBack').addEventListener('click', openCompose);
 
   // คำบรรยายของเสียงอ่าน (srt ของ /vidisa76m): ใช้เวลาเริ่มของแต่ละท่อนจัดจังหวะบรรทัดบนจอ ข้อความบนจอยังมาจาก entries
@@ -407,6 +428,7 @@
     const en = entries[day.entry];
     sessionCounted = false;
     engine.select(vitisa, FAST ? 0.2 : 5);
+    ambRun++;                         // เลิกวนดนตรีของหน้าของฝาก เสียงของวันจะเล่นแทน
     const run = ++readRun;
     // เสียงของวัน: ระฆัง + ดนตรีคลอ + เสียง AI อ่าน + คำเชิญทำวิทิสาสมาธิ (tools/sukjai_audio.py) โหมดดูเร็วไม่เล่นเสียง
     const sec = !FAST && audioIdx.files[day.entry];
@@ -459,7 +481,8 @@
   });
   function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
   function stopReading() { readRun++; clearReadTimers(); bank.stopAll(); }
-  function stopAll() { clearInterval(bridgeTimer); bridgeTimer = null; stopReading(); engine.reset(); disableWakeLock(); }
+  function stopAll() { ambRun++; $('soundHint').hidden = true; stopAll2(); }
+  function stopAll2() { clearInterval(bridgeTimer); bridgeTimer = null; stopReading(); engine.reset(); disableWakeLock(); }
   $('skipToMeditate').addEventListener('click', () => { stopReading(); goBridge(); });
 
   function goBridge() {
