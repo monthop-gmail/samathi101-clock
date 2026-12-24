@@ -63,19 +63,28 @@
     #gift .foot { margin-top: 22px; color: #e2e8f0; font-size: 0.9em; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
 
     /* หน้าอ่าน */
-    #reader { position: fixed; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 72px 20px 40px;
-      background: radial-gradient(circle at 50% 40%, #1e4a3a 0%, #10291f 60%, #07140f 100%); overflow: auto; }
-    #reader .head { color: var(--gold); letter-spacing: 0.08em; margin: 0 0 4px; font-size: 1.05em; }
-    #reader .date { color: #a8b8ac; font-size: 0.9em; margin: 0 0 26px; }
-    #readerLines { font-family: "Noto Serif Thai", "Thonburi", "Sarabun", serif; font-size: clamp(1.25em, 5.6vw, 1.9em); line-height: 1.9; font-weight: 600; color: #f7f0dc; }
-    #readerLines div { min-height: 0.6em; }
-    #readerLines div, #readerBy { opacity: 0; transform: translateY(14px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    #readerLines div.on, #readerBy.on { opacity: 1; transform: none; }
-    #readerBy { margin-top: 30px; }
-    #readerBy .who { font-size: 1.05em; font-weight: 600; }
-    #readerBy .sub { color: #a8b8ac; font-size: 0.88em; margin-top: 2px; }
-    #readerBy .src { color: var(--gold); font-size: 0.95em; margin-top: 10px; }
-    #readerBy .src::before { content: ""; display: block; width: 64px; height: 2px; background: var(--gold); margin: 0 auto 10px; opacity: 0.8; }
+    /* จอทองเหมือนช่วงอ่านของ /vidisa76m (ผู้ประสานงานขอ 24 ธ.ค. 2569) ค่า .r-* ยกมาจากหน้านั้น แก้ที่หนึ่งให้แก้อีกที่ด้วย */
+    #reader { position: fixed; inset: 0; text-align: center; padding: calc(62px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom)); color: #5b3d1e;
+      background: linear-gradient(180deg, #fdeaa9 0%, #fbdc85 55%, #f8d064 100%); overflow: hidden auto; }
+    #readerIn { width: 100%; max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; }
+    #reader .top-bar { align-items: center; }
+    #readerHead { color: #74512d; font-weight: 700; text-align: left; }
+    #reader .pill { flex: none; background: rgba(255,255,255,0.35); color: #5b3d1e; border-color: rgba(91,61,30,0.35); }
+    .r-org { align-self: flex-start; font-size: 0.95em; color: #74512d; margin-bottom: 6px; }
+    .r-photo { width: min(52vw, 30vh, 230px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #3f6df6; flex: none; }
+    .r-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .r-photo.empty { background: rgba(116,81,45,0.12); border: 2px dashed rgba(116,81,45,0.45); display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.8em; color: #8a6a3a; padding: 18px; white-space: pre-line; line-height: 1.5; }
+    .r-name { margin-top: 10px; font-weight: 700; font-size: 0.95em; line-height: 1.5; white-space: pre-line; transition: transform 0.4s ease; }
+    .r-name.hl { transform: scale(1.12); }
+    .r-pill { margin-top: 10px; background: #74512d; color: #fff; font-weight: 700; font-size: 1.25em; border-radius: 999px; padding: 5px 34px; }
+    .r-note { margin-top: 5px; font-size: 0.75em; color: #8a6a3a; }
+    .r-label { margin-top: 14px; min-height: 1.3em; font-size: 0.9em; color: #8a6a3a; }
+    .r-text { min-height: 5.4em; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: clamp(1.15em, 5vw, 1.5em); line-height: 1.6; white-space: pre-line; opacity: 0; }
+    .r-text.in { animation: rIn 0.6s ease forwards; }
+    @media (max-height: 700px) { .r-photo { width: min(44vw, 20vh); } .r-text { min-height: 4.8em; } .r-label { margin-top: 6px; } .r-pill { font-size: 1.1em; } }
+    @keyframes rIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .r-orn { margin-top: 8px; width: 100%; display: flex; align-items: center; gap: 10px; color: #c79a4a; font-size: 0.8em; }
+    .r-orn::before, .r-orn::after { content: ''; flex: 1; height: 1px; background: #c79a4a; opacity: 0.7; }
     .top-bar { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; z-index: 2; }
     .pill { background: rgba(15,23,42,0.7); color: #f1f5f9; border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9em; cursor: pointer; }
     .screen:not(.active) .top-bar { display: none; }
@@ -136,14 +145,18 @@
   <!-- 3) อ่านธรรมะ -->
   <section class="screen" id="reader">
     <div class="top-bar">
-      <span></span>
+      <span id="readerHead"></span>
       <button class="pill" id="skipToMeditate">ข้ามไปทำสมาธิ →</button>
     </div>
-    <div>
-      <p class="head" id="readerHead"></p>
-      <p class="date">อาจาริยวาท · <span class="tag">เนื้อหาตัวอย่าง</span> <span class="tag" id="voiceTag" hidden>เสียงอ่าน AI</span></p>
-      <div id="readerLines"></div>
-      <div id="readerBy"><div class="who"></div><div class="sub"></div><div class="src"></div></div>
+    <div id="readerIn">
+      <div class="r-org" id="rOrg"></div>
+      <div class="r-photo empty" id="rPhoto"></div>
+      <div class="r-name" id="rName"></div>
+      <div class="r-pill" id="rPill"></div>
+      <div class="r-note" id="rNote"></div>
+      <div class="r-label" id="rLabel"></div>
+      <div class="r-text" id="rText"></div>
+      <div class="r-orn" aria-hidden="true">❖</div>
     </div>
   </section>
 
@@ -291,13 +304,14 @@
   }
 
   // ---------- ข้อมูล
-  let days = [], entries = {}, day = null, sender = '', previewing = false, audioIdx = { lead: 0, files: {} };
+  let days = [], entries = {}, day = null, sender = '', previewing = false, audioIdx = { lead: 0, files: {} }, CARD = {};
   let bridgeTimer = null, sessionCounted = false, readRun = 0, readTimers = [];
   async function getJson(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
   async function load() {
     try { days = (await getJson('sukjai/days.json')).days || []; } catch (e) { debug('days failed ' + e); }
     try { (await getJson('ajariyawat/entries.json')).forEach((en) => { entries[en.date] = en; }); } catch (e) { debug('entries failed ' + e); }
     try { audioIdx = await getJson('sukjai/audio/index.json'); } catch (e) { debug('ไม่มีเสียงอ่าน ใช้ข้อความอย่างเดียว'); }
+    try { CARD = (await getJson('vidisa76m/index.json')).reader_card || {}; } catch (e) { debug('reader_card failed ' + e); }   // หน้าตาจอทองใช้ค่าเดียวกับ /vidisa76m
     days.forEach((d) => { d.ready = !!(d.entry && entries[d.entry]); });
   }
   const readyDays = () => days.filter((d) => d.ready);
@@ -413,14 +427,46 @@
       return { a: t(1), b: t(5), lines: m[9].split('\n').filter(Boolean) };
     }).filter(Boolean);
   }
-  // เวลาที่แต่ละบรรทัดของ entry ควรขึ้น (วินาทีนับจากเริ่มไฟล์เสียง) และเวลาของชื่อผู้กล่าว; คืน null ถ้าจับคู่ไม่ครบ
-  function cueTimes(lines, cues, lead) {
-    const real = lines.filter(Boolean), flat = [];
-    cues.forEach((c) => c.lines.forEach((t, i) => flat.push({ t, at: c.a + (c.b - c.a) * i / c.lines.length })));
-    if (flat.length < real.length || real.some((t, i) => flat[i].t !== t)) return null;
-    let k = 0; const at = lines.map((t) => t ? lead + flat[k++].at : null);
-    for (let i = 0; i < at.length; i++) if (at[i] === null) at[i] = i ? at[i - 1] : lead;   // บรรทัดว่างขึ้นพร้อมบรรทัดก่อนหน้า
-    return { at, by: flat[real.length] ? lead + flat[real.length].at : at[at.length - 1] + 2 };
+  // ท่อนที่ขึ้นจอทีละท่อน: { kind: 'text' | 'name' | 'src', text, at } ข้อความมาจาก entries เสมอ srt ใช้แบ่งท่อนและจับเวลา
+  // ไม่มีเสียงหรือไม่มี srt: ท่อนละไม่เกิน 3 บรรทัด ไม่ข้ามย่อหน้า
+  function plainChunks(en) {
+    const out = []; let cur = [];
+    const flush = () => { if (cur.length) out.push({ kind: 'text', text: cur.join('\n') }); cur = []; };
+    (en.lines || []).forEach((t) => { if (!t) { flush(); return; } cur.push(t); if (cur.length === 3) flush(); });
+    flush();
+    out.push({ kind: 'name', text: en.author || '' }, { kind: 'src', text: en.source || '' });
+    if ((en.closing || []).length) out.push({ kind: 'text', text: en.closing.join('\n') });
+    return out;
+  }
+  // คืน null ถ้าข้อความใน srt ไม่ตรงกับ entries
+  function cueChunks(en, cues, lead) {
+    const real = (en.lines || []).filter(Boolean), out = []; let k = 0;
+    for (const c of cues) {
+      const at = lead + c.a;
+      if (k < real.length) {
+        if (c.lines.some((t, i) => t !== real[k + i])) return null;
+        k += c.lines.length; out.push({ kind: 'text', text: c.lines.join('\n'), at });
+      } else out.push({ kind: c.lines[0] === en.author ? 'name' : c.lines[0] === en.source ? 'src' : 'text', text: c.lines.join('\n'), at });
+    }
+    return k === real.length && k ? out : null;
+  }
+  function drawCard(withVoice) {
+    const C = CARD, ph = $('rPhoto'); ph.innerHTML = '';
+    $('rOrg').textContent = C.org || '';
+    ph.className = 'r-photo' + (C.portrait ? '' : ' empty');
+    const inner = document.createElement(C.portrait ? 'img' : 'span');
+    if (C.portrait) { inner.src = 'vidisa76m/' + C.portrait; inner.alt = ''; } else inner.textContent = C.portrait_note || 'ภาพ';
+    ph.appendChild(inner);
+    $('rPill').textContent = C.pill || 'อาจาริยวาท';
+    $('rNote').textContent = (withVoice ? (C.voice_note || 'เสียงอ่าน AI') + ' · ' : '') + 'เนื้อหาตัวอย่าง';
+    $('rName').classList.remove('hl'); $('rLabel').textContent = ''; $('rText').textContent = '';
+  }
+  function showChunk(c) {
+    $('rName').classList.toggle('hl', c.kind === 'name');
+    $('rLabel').textContent = c.kind === 'src' ? (CARD.source_label || 'จากหนังสือ') : '';
+    const t = $('rText'); t.classList.remove('in');
+    t.textContent = c.kind === 'name' ? '' : c.text.replace(/^[“"]|[”"]$/g, '');
+    void t.offsetWidth; t.classList.add('in');
   }
 
   // แตะเพื่อเปิด = gesture เดียวของทั้งลำดับ: ให้สิทธิ์ <audio> + จอติด แบบ synchronous
@@ -437,46 +483,44 @@
     const played = bank.play(key);    // ห้ามย้ายไปหลัง await ใด ๆ
     enableWakeLock();
 
-    const lines = en.lines || [];
     $('readerHead').textContent = day.name;
-    $('voiceTag').hidden = !sec;
-    const box = $('readerLines'); box.innerHTML = '';
-    const els = lines.map((text) => { const d = document.createElement('div'); d.textContent = text; box.appendChild(d); return d; });
-    const by = $('readerBy'); by.classList.remove('on');
-    by.querySelector('.who').textContent = en.author || '';
-    by.querySelector('.sub').textContent = en.author_sub || '';
-    by.querySelector('.src').textContent = en.source || '';
+    drawCard(!!sec);
+    $('rName').textContent = [en.author, en.author_sub].filter(Boolean).join('\n');
     show('reader'); $('reader').scrollTop = 0;
     clearReadTimers();
     const t0r = Date.now();
     const later = (fn, atSec) => readTimers.push(setTimeout(() => { if (run === readRun) fn(); }, Math.max(0, atSec * 1000 - (Date.now() - t0r))));
     const finish = (why) => { if (run === readRun && $('reader').classList.contains('active')) { debug('read done: ' + why); goBridge(); } };
 
-    // จังหวะบรรทัดแบบไม่มีเสียง: ประมาณจากจำนวนตัวอักษร
+    // จังหวะแบบไม่มีเสียง: ประมาณจากจำนวนตัวอักษร
     const k = FAST ? 0.15 : 1;
-    const plain = () => {
-      let at = 0.4;
-      els.forEach((el, i) => { later(() => el.classList.add('on'), at); at += Math.max(MIN_LINE_SEC, lines[i].length * SEC_PER_CHAR) * k; });
-      later(() => by.classList.add('on'), at);
+    let chunks = plainChunks(en), next = 0, noAudio = false;
+    const put = (i) => { next = i + 1; showChunk(chunks[i]); };
+    const plain = (from = 0) => {
+      let at = from + 0.4;
+      chunks.forEach((c, i) => { if (i < next) return; later(() => put(i), at); at += Math.max(MIN_LINE_SEC, c.text.length * SEC_PER_CHAR) * k; });
       return at + HOLD_SEC * k;
     };
     if (!sec) { later(() => finish('text'), plain()); return; }
 
-    // มีเสียง: บรรทัดขึ้นตามคำบรรยายของเสียงอ่าน จบเมื่อเสียงจบ ถ้าเสียงเล่นไม่ได้ ใช้จังหวะแบบไม่มีเสียง
+    // มีเสียง: แต่ละท่อนขึ้นตามคำบรรยายของเสียงอ่าน จบเมื่อเสียงจบ ถ้าเสียงเล่นไม่ได้ ใช้จังหวะแบบไม่มีเสียง
     fetch(`vidisa76m/ajariyawat/${day.entry}.srt`, { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').catch(() => '').then((txt) => {
-      if (run !== readRun) return;
-      const tm = cueTimes(lines, parseSrt(txt), audioIdx.lead || 0);
-      if (!tm) { debug('srt ไม่ตรงกับข้อความ ใช้จังหวะประมาณ'); const span = sec - (audioIdx.lead || 0) - 14; let at = (audioIdx.lead || 0) + 0.4;
-        const sum = lines.reduce((a, t) => a + Math.max(1, t.length), 0);
-        els.forEach((el, i) => { later(() => el.classList.add('on'), at); at += span * Math.max(1, lines[i].length) / sum; }); later(() => by.classList.add('on'), at); return; }
-      els.forEach((el, i) => later(() => el.classList.add('on'), tm.at[i]));
-      later(() => by.classList.add('on'), tm.by);
+      if (run !== readRun || noAudio) return;
+      const lead = audioIdx.lead || 0, cc = cueChunks(en, parseSrt(txt), lead);
+      if (cc) chunks = cc;
+      else {
+        debug('srt ไม่ตรงกับข้อความ ใช้จังหวะประมาณ');
+        const sum = chunks.reduce((a, c) => a + c.text.length, 0); let at = lead + 0.4;
+        chunks.forEach((c) => { c.at = at; at += (sec - lead - 3) * c.text.length / sum; });
+      }
+      chunks.forEach((c, i) => later(() => put(i), c.at));
     });
     played.then((reason) => {
       if (run !== readRun || reason === 'cancelled') return;
-      els.forEach((el) => el.classList.add('on')); by.classList.add('on');
-      if (reason === 'ended') later(() => finish('audio'), (Date.now() - t0r) / 1000 + 0.6);
-      else { debug('เสียงเล่นไม่ได้: ' + reason); later(() => finish('audio ' + reason), (Date.now() - t0r) / 1000 + HOLD_SEC * 2); }
+      const now = (Date.now() - t0r) / 1000;
+      if (reason === 'ended') { later(() => finish('audio'), now + 0.6); return; }
+      debug('เสียงเล่นไม่ได้: ' + reason);   // อ่านท่อนที่เหลือต่อด้วยจังหวะแบบไม่มีเสียง
+      noAudio = true; clearReadTimers(); later(() => finish('audio ' + reason), plain(now));
     });
   });
   function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
