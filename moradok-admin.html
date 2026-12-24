@@ -136,7 +136,7 @@ async function copy(text, note) {
       len.appendChild(el('small', null, `รวมราว ${Math.round(x.total)} นาที` + (x.start ? ` · เริ่มที่ ${mmss(x.start / 60)}` : ''))); row.appendChild(len);
       const links = el('div', 'links');
       const open = el('a', 'btn', 'เปิดหน้าของวัน'); open.href = dayLink(x.d).replace(SITE, ''); open.target = '_blank'; open.rel = 'noopener'; links.appendChild(open);
-      const cp = el('button', null, 'คัดลอกลิงก์'); cp.addEventListener('click', () => copy(dayLink(x.d), `คัดลอกลิงก์ของ ${thai(x.d.date)} แล้ว`)); links.appendChild(cp);
+      const cp = el('button', null, 'คัดลอกลิงก์'); cp.addEventListener('click', () => copy(`${x.d.title} · ${k.title}\n${dayLink(x.d)}`, `คัดลอกข้อความและลิงก์ของ ${thai(x.d.date)} แล้ว`)); links.appendChild(cp);
       if (x.yt) { const y = el('a', 'btn', 'คลิปบน YouTube'); y.href = 'https://youtu.be/' + x.yt + (x.start ? '?t=' + x.start : ''); y.target = '_blank'; y.rel = 'noopener'; links.appendChild(y); }
       const f = el('a', 'btn', 'ดูแบบเร็ว'); f.href = dayLink(x.d).replace(SITE, '') + '&fast=1'; f.target = '_blank'; f.rel = 'noopener'; links.appendChild(f);
       row.appendChild(links); box.appendChild(row);
