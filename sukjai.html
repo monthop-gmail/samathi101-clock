@@ -128,7 +128,7 @@
       <p class="from" id="giftFrom"></p>
       <p class="msg"><span id="giftLead"></span><br><span class="dayname" id="giftDay"></span><br>มาฝากคุณ</p>
       <button id="openBtn"><span>✦</span>แตะเพื่อเปิด</button>
-      <p class="foot">ธรรมะสั้น ๆ แล้วทำวิทิสาสมาธิ 5 นาทีด้วยกัน</p>
+      <p class="foot">ธรรมะสั้น ๆ มีเสียงอ่าน แล้วทำวิทิสาสมาธิ 5 นาทีด้วยกัน<br>เปิดเสียงเครื่องไว้ด้วยนะ</p>
     </div>
   </section>
 
@@ -140,7 +140,7 @@
     </div>
     <div>
       <p class="head" id="readerHead"></p>
-      <p class="date">อาจาริยวาท · <span class="tag">เนื้อหาตัวอย่าง</span></p>
+      <p class="date">อาจาริยวาท · <span class="tag">เนื้อหาตัวอย่าง</span> <span class="tag" id="voiceTag" hidden>เสียงอ่าน AI</span></p>
       <div id="readerLines"></div>
       <div id="readerBy"><div class="who"></div><div class="sub"></div><div class="src"></div></div>
     </div>
@@ -290,12 +290,13 @@
   }
 
   // ---------- ข้อมูล
-  let days = [], entries = {}, day = null, sender = '', previewing = false;
+  let days = [], entries = {}, day = null, sender = '', previewing = false, audioIdx = { lead: 0, files: {} };
   let bridgeTimer = null, sessionCounted = false, readRun = 0, readTimers = [];
   async function getJson(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }
   async function load() {
     try { days = (await getJson('sukjai/days.json')).days || []; } catch (e) { debug('days failed ' + e); }
     try { (await getJson('ajariyawat/entries.json')).forEach((en) => { entries[en.date] = en; }); } catch (e) { debug('entries failed ' + e); }
+    try { audioIdx = await getJson('sukjai/audio/index.json'); } catch (e) { debug('ไม่มีเสียงอ่าน ใช้ข้อความอย่างเดียว'); }
     days.forEach((d) => { d.ready = !!(d.entry && entries[d.entry]); });
   }
   const readyDays = () => days.filter((d) => d.ready);
@@ -382,17 +383,41 @@
   }
   $('giftBack').addEventListener('click', openCompose);
 
+  // คำบรรยายของเสียงอ่าน (srt ของ /vidisa76m): ใช้เวลาเริ่มของแต่ละท่อนจัดจังหวะบรรทัดบนจอ ข้อความบนจอยังมาจาก entries
+  function parseSrt(text) {
+    return text.replace(/\r/g, '').split(/\n\n+/).map((blk) => {
+      const m = blk.match(/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)\n([\s\S]*)/);
+      if (!m) return null;
+      const t = (i) => (+m[i]) * 3600 + (+m[i + 1]) * 60 + (+m[i + 2]) + (+m[i + 3]) / 1000;
+      return { a: t(1), b: t(5), lines: m[9].split('\n').filter(Boolean) };
+    }).filter(Boolean);
+  }
+  // เวลาที่แต่ละบรรทัดของ entry ควรขึ้น (วินาทีนับจากเริ่มไฟล์เสียง) และเวลาของชื่อผู้กล่าว; คืน null ถ้าจับคู่ไม่ครบ
+  function cueTimes(lines, cues, lead) {
+    const real = lines.filter(Boolean), flat = [];
+    cues.forEach((c) => c.lines.forEach((t, i) => flat.push({ t, at: c.a + (c.b - c.a) * i / c.lines.length })));
+    if (flat.length < real.length || real.some((t, i) => flat[i].t !== t)) return null;
+    let k = 0; const at = lines.map((t) => t ? lead + flat[k++].at : null);
+    for (let i = 0; i < at.length; i++) if (at[i] === null) at[i] = i ? at[i - 1] : lead;   // บรรทัดว่างขึ้นพร้อมบรรทัดก่อนหน้า
+    return { at, by: flat[real.length] ? lead + flat[real.length].at : at[at.length - 1] + 2 };
+  }
+
   // แตะเพื่อเปิด = gesture เดียวของทั้งลำดับ: ให้สิทธิ์ <audio> + จอติด แบบ synchronous
   $('openBtn').addEventListener('click', () => {
     const en = entries[day.entry];
     sessionCounted = false;
     engine.select(vitisa, FAST ? 0.2 : 5);
     const run = ++readRun;
-    bank.play('silence');             // ห้ามย้ายไปหลัง await ใด ๆ
+    // เสียงของวัน: ระฆัง + ดนตรีคลอ + เสียง AI อ่าน + คำเชิญทำวิทิสาสมาธิ (tools/sukjai_audio.py) โหมดดูเร็วไม่เล่นเสียง
+    const sec = !FAST && audioIdx.files[day.entry];
+    let key = 'silence';
+    if (sec) { key = 'nar:' + day.entry; sounds[key] = `sukjai/audio/${day.entry}.mp3`; }
+    const played = bank.play(key);    // ห้ามย้ายไปหลัง await ใด ๆ
     enableWakeLock();
 
     const lines = en.lines || [];
     $('readerHead').textContent = day.name;
+    $('voiceTag').hidden = !sec;
     const box = $('readerLines'); box.innerHTML = '';
     const els = lines.map((text) => { const d = document.createElement('div'); d.textContent = text; box.appendChild(d); return d; });
     const by = $('readerBy'); by.classList.remove('on');
@@ -400,14 +425,37 @@
     by.querySelector('.sub').textContent = en.author_sub || '';
     by.querySelector('.src').textContent = en.source || '';
     show('reader'); $('reader').scrollTop = 0;
-
-    const k = FAST ? 0.15 : 1;
-    const durs = lines.map((t) => Math.max(MIN_LINE_SEC, t.length * SEC_PER_CHAR) * k);
     clearReadTimers();
-    let at = 0.4;
-    els.forEach((el, i) => { readTimers.push(setTimeout(() => el.classList.add('on'), at * 1000)); at += durs[i]; });
-    readTimers.push(setTimeout(() => by.classList.add('on'), at * 1000));
-    readTimers.push(setTimeout(() => { if (run === readRun && $('reader').classList.contains('active')) goBridge(); }, (at + HOLD_SEC * k) * 1000));
+    const t0r = Date.now();
+    const later = (fn, atSec) => readTimers.push(setTimeout(() => { if (run === readRun) fn(); }, Math.max(0, atSec * 1000 - (Date.now() - t0r))));
+    const finish = (why) => { if (run === readRun && $('reader').classList.contains('active')) { debug('read done: ' + why); goBridge(); } };
+
+    // จังหวะบรรทัดแบบไม่มีเสียง: ประมาณจากจำนวนตัวอักษร
+    const k = FAST ? 0.15 : 1;
+    const plain = () => {
+      let at = 0.4;
+      els.forEach((el, i) => { later(() => el.classList.add('on'), at); at += Math.max(MIN_LINE_SEC, lines[i].length * SEC_PER_CHAR) * k; });
+      later(() => by.classList.add('on'), at);
+      return at + HOLD_SEC * k;
+    };
+    if (!sec) { later(() => finish('text'), plain()); return; }
+
+    // มีเสียง: บรรทัดขึ้นตามคำบรรยายของเสียงอ่าน จบเมื่อเสียงจบ ถ้าเสียงเล่นไม่ได้ ใช้จังหวะแบบไม่มีเสียง
+    fetch(`vidisa76m/ajariyawat/${day.entry}.srt`, { cache: 'no-store' }).then((r) => r.ok ? r.text() : '').catch(() => '').then((txt) => {
+      if (run !== readRun) return;
+      const tm = cueTimes(lines, parseSrt(txt), audioIdx.lead || 0);
+      if (!tm) { debug('srt ไม่ตรงกับข้อความ ใช้จังหวะประมาณ'); const span = sec - (audioIdx.lead || 0) - 14; let at = (audioIdx.lead || 0) + 0.4;
+        const sum = lines.reduce((a, t) => a + Math.max(1, t.length), 0);
+        els.forEach((el, i) => { later(() => el.classList.add('on'), at); at += span * Math.max(1, lines[i].length) / sum; }); later(() => by.classList.add('on'), at); return; }
+      els.forEach((el, i) => later(() => el.classList.add('on'), tm.at[i]));
+      later(() => by.classList.add('on'), tm.by);
+    });
+    played.then((reason) => {
+      if (run !== readRun || reason === 'cancelled') return;
+      els.forEach((el) => el.classList.add('on')); by.classList.add('on');
+      if (reason === 'ended') later(() => finish('audio'), (Date.now() - t0r) / 1000 + 0.6);
+      else { debug('เสียงเล่นไม่ได้: ' + reason); later(() => finish('audio ' + reason), (Date.now() - t0r) / 1000 + HOLD_SEC * 2); }
+    });
   });
   function clearReadTimers() { readTimers.forEach(clearTimeout); readTimers = []; }
   function stopReading() { readRun++; clearReadTimers(); bank.stopAll(); }
