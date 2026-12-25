@@ -794,6 +794,29 @@
     };
   }
 
+  // ---------- ออกจากหน้า (v2.11 ผู้ประสานงานสั่ง 25 ธ.ค. 2569 ให้ทำทุกหน้า ยกเว้นหน้าแรก /): ปิดเบราว์เซอร์ของ LINE สลับแอป หรือล็อกจอ
+  // แล้วเสียงต้องเงียบ นาฬิกาและคิวต้องไม่เดินต่อ · เบราว์เซอร์ในแอปบางตัวปิดหน้าต่างโดยไม่ส่ง event จึงดูเพิ่มว่าหน้ายังถูกวาดอยู่ไหม
+  // รายละเอียดอยู่ใน CLAUDE.md หัวข้อ "ออกจากหน้าแล้วเสียงต้องเงียบ" โค้ดชุดนี้คัดลอกหลายหน้า แก้แล้วต้องแก้ทุกหน้า
+  let away = false, awayWhy = '', lastFrame = Date.now();
+  const onScreen = (id) => $(id).classList.contains('active');
+  function leave(why) {
+    if (away) return;
+    away = true; awayWhy = why; debug('ออกจากหน้า: ' + why);
+    if (!onScreen('stage')) return;
+    // เหมือนกดปุ่ม "หยุดชั่วคราว": คลิป เสียงอ่าน เสียงพิธีกร การ์ด และนาฬิกาหยุด กลับมากด "เรียนต่อ" ขั้นที่รอให้กดไม่ถูกกดแทน
+    if (!paused) { paused = true; if (current) current.pause(); setControls(); }
+    if (engine.getState().phase === PHASE.CLOSING) bank.stopAll();   // ระฆังและเสียงนำท้ายรอบหยุดชั่วคราวไม่ได้ จึงตัดเสียง ขั้นถัดไปจะรอ เพราะ paused
+  }
+  function comeBack() {
+    if (!away) return;
+    away = false; lastFrame = Date.now(); debug('กลับมาที่หน้า');
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave('hidden'); else comeBack(); });
+  window.addEventListener('pagehide', () => leave('pagehide'));
+  window.addEventListener('pageshow', comeBack);
+  (function beat() { lastFrame = Date.now(); if (away && awayWhy === 'no-frame' && document.visibilityState === 'visible') comeBack(); requestAnimationFrame(beat); })();   // กลับมาเองเฉพาะเมื่อออกเพราะหน้าไม่ถูกวาด
+  setInterval(() => { if (!away && Date.now() - lastFrame > 4000) leave('no-frame'); }, 1000);
+
   // ---------- ปุ่มควบคุม
   $('pauseBtn').addEventListener('click', () => {
     if (paused) { paused = false; if (current) current.resume(); else if (tapResolve) { const r = tapResolve; tapResolve = null; r(); return; } setControls(); return; }
