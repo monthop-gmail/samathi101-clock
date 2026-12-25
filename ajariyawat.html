@@ -474,6 +474,27 @@
     renderFeature(); show('library'); window.scrollTo(0, 0);
   }
 
+  // ---------- ออกจากหน้า (v2.10 ทีมแจ้ง 25 ธ.ค. 2569): ปิดเบราว์เซอร์ของ LINE สลับแอป หรือล็อกจอ แล้วเสียงต้องเงียบ นาฬิกาต้องไม่เดินต่อ
+  // เบราว์เซอร์ในแอปบางตัวปิดหน้าต่างแต่ยังไม่ทำลายหน้า และอาจไม่ส่ง event ใดเลย จึงดูเพิ่มว่าหน้ายังถูกวาดอยู่ไหม (requestAnimationFrame)
+  let away = false, awayWhy = '', lastFrame = Date.now();
+  const onScreen = (id) => $(id).classList.contains('active');
+  function leave(why) {
+    if (away) return;
+    away = true; awayWhy = why; debug('ออกจากหน้า: ' + why);
+    if (onScreen('timer')) { engine.pause(); bank.stopAll(); }           // กำลังนับ = หยุดชั่วคราว กลับมากด "ทำต่อ" ได้ · ระฆังท้ายเงียบ
+    else if (onScreen('reader') || onScreen('bridge')) backToLibrary();   // กำลังอ่าน = กลับไปหน้ารายการ ให้แตะฟังใหม่
+    else bank.stopAll();
+  }
+  function comeBack() {
+    if (!away) return;
+    away = false; lastFrame = Date.now(); debug('กลับมาที่หน้า');
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave('hidden'); else comeBack(); });
+  window.addEventListener('pagehide', () => leave('pagehide'));
+  window.addEventListener('pageshow', comeBack);
+  (function beat() { lastFrame = Date.now(); if (away && awayWhy === 'no-frame' && document.visibilityState === 'visible') comeBack(); requestAnimationFrame(beat); })();   // กลับมาเองเฉพาะเมื่อออกเพราะหน้าไม่ถูกวาด
+  setInterval(() => { if (!away && Date.now() - lastFrame > 4000) leave('no-frame'); }, 1000);
+
   const circumference = 2 * Math.PI * 140;
   $('ringFg').style.strokeDasharray = circumference;
 
