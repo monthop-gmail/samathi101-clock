@@ -226,439 +226,7 @@
    "date": "2026-12-26",
    "kind": "activity",
    "title": "อาจาริยวาทช่วงเย็น",
-   "note": "26 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-16.mp3",
-     "srt": "../ajariyawat/2026-12-16.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-27",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "27 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๙",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-19.mp3",
-     "srt": "../ajariyawat/2026-12-19.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-28",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "28 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"ปาฏิหาริย์แห่งบุญ\" หน้า ๒๒๒",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-01.mp3",
-     "srt": "../ajariyawat/2026-12-01.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-29",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "29 ธ.ค. 2569 · ธรรมะรุ่งอรุณ เล่ม ๓ หน้า ๒๒๓",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-04.mp3",
-     "srt": "../ajariyawat/2026-12-04.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-30",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "30 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"ข้อเท็จจริงของสมถะและวิปัสสนาเป็นอย่างไร\" หน้า ๒๒๕",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-07.mp3",
-     "srt": "../ajariyawat/2026-12-07.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-31",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "31 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๐๕",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-09.mp3",
-     "srt": "../ajariyawat/2026-12-09.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-01",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "1 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-12.mp3",
-     "srt": "../ajariyawat/2026-12-12.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-02",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "2 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๐",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-14.mp3",
-     "srt": "../ajariyawat/2026-12-14.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-03",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "3 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-16.mp3",
-     "srt": "../ajariyawat/2026-12-16.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-04",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "4 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๙",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-19.mp3",
-     "srt": "../ajariyawat/2026-12-19.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-05",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "5 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๓๐",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-20.mp3",
-     "srt": "../ajariyawat/2026-12-20.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-06",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "6 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๓๓",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-23.mp3",
-     "srt": "../ajariyawat/2026-12-23.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-07",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "7 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"การทำบุญให้ถึงพร้อม บุญจะส่งให้เราถึงซึ่งพระนิพพาน\" หน้า ๒๑๘",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-05.mp3",
-     "srt": "../ajariyawat/2026-12-05.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-08",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "8 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๓๕",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-21.mp3",
-     "srt": "../ajariyawat/2026-12-21.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-09",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "9 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๓๓",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-22.mp3",
-     "srt": "../ajariyawat/2026-12-22.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-10",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "10 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-12.mp3",
-     "srt": "../ajariyawat/2026-12-12.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-11",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "11 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๑",
+   "note": "26 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๑",
    "steps": [
     {
      "use": "opening"
@@ -682,10 +250,10 @@
    ]
   },
   {
-   "date": "2027-01-12",
+   "date": "2026-12-27",
    "kind": "activity",
    "title": "อาจาริยวาทช่วงเย็น",
-   "note": "12 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
+   "note": "27 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
    "steps": [
     {
      "use": "opening"
@@ -709,10 +277,37 @@
    ]
   },
   {
-   "date": "2027-01-13",
+   "date": "2026-12-28",
    "kind": "activity",
    "title": "อาจาริยวาทช่วงเย็น",
-   "note": "13 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"ปาฏิหาริย์แห่งบุญ\" หน้า ๒๒๒",
+   "note": "28 ธ.ค. 2569 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๙",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-19.mp3",
+     "srt": "../ajariyawat/2026-12-19.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "29 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"ปาฏิหาริย์แห่งบุญ\" หน้า ๒๒๒",
    "steps": [
     {
      "use": "opening"
@@ -736,37 +331,10 @@
    ]
   },
   {
-   "date": "2027-01-14",
+   "date": "2026-12-30",
    "kind": "activity",
    "title": "อาจาริยวาทช่วงเย็น",
-   "note": "14 ม.ค. 2570 · ธรรมะรุ่งอรุณ “ธรรมะปฏิสันถาร การต้อนรับด้วยธรรมเป็นมงคลอันสูงสุด” หน้า ๔๖",
-   "steps": [
-    {
-     "use": "opening"
-    },
-    {
-     "type": "audio",
-     "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-03.mp3",
-     "srt": "../ajariyawat/2026-12-03.srt",
-     "minutes": 1
-    },
-    {
-     "use": "vitisa"
-    },
-    {
-     "use": "record"
-    },
-    {
-     "use": "closing"
-    }
-   ]
-  },
-  {
-   "date": "2027-01-15",
-   "kind": "activity",
-   "title": "อาจาริยวาทช่วงเย็น",
-   "note": "15 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"การทำบุญให้ถึงพร้อม บุญจะส่งให้เราถึงซึ่งพระนิพพาน\" หน้า ๒๑๘",
+   "note": "30 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"การทำบุญให้ถึงพร้อม บุญจะส่งให้เราถึงซึ่งพระนิพพาน\" หน้า ๒๑๘",
    "steps": [
     {
      "use": "opening"
@@ -790,10 +358,10 @@
    ]
   },
   {
-   "date": "2027-01-16",
+   "date": "2026-12-31",
    "kind": "activity",
    "title": "อาจาริยวาทช่วงเย็น",
-   "note": "16 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๘๐",
+   "note": "31 ธ.ค. 2569 · ธรรมะรุ่งอรุณ \"ข้อเท็จจริงของสมถะและวิปัสสนาเป็นอย่างไร\" หน้า ๒๒๕",
    "steps": [
     {
      "use": "opening"
@@ -801,8 +369,440 @@
     {
      "type": "audio",
      "title": "อาจาริยวาท · เสียงอ่าน AI",
-     "src": "../ajariyawat/2026-12-08.mp3",
-     "srt": "../ajariyawat/2026-12-08.srt",
+     "src": "../ajariyawat/2026-12-07.mp3",
+     "srt": "../ajariyawat/2026-12-07.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "1 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๐๕",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-09.mp3",
+     "srt": "../ajariyawat/2026-12-09.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "2 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-12.mp3",
+     "srt": "../ajariyawat/2026-12-12.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "3 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๐",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-14.mp3",
+     "srt": "../ajariyawat/2026-12-14.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "4 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-16.mp3",
+     "srt": "../ajariyawat/2026-12-16.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "5 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๓๖",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-26.mp3",
+     "srt": "../ajariyawat/2026-12-26.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "6 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๔๐",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-27.mp3",
+     "srt": "../ajariyawat/2026-12-27.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "7 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๔๑",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-28.mp3",
+     "srt": "../ajariyawat/2026-12-28.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "8 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๓๓",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-23.mp3",
+     "srt": "../ajariyawat/2026-12-23.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "9 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"การทำบุญให้ถึงพร้อม บุญจะส่งให้เราถึงซึ่งพระนิพพาน\" หน้า ๒๑๘",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-05.mp3",
+     "srt": "../ajariyawat/2026-12-05.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "10 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๓๕",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-21.mp3",
+     "srt": "../ajariyawat/2026-12-21.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "11 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๔",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-10.mp3",
+     "srt": "../ajariyawat/2026-12-10.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "12 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๑๗",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-13.mp3",
+     "srt": "../ajariyawat/2026-12-13.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "13 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๑",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-15.mp3",
+     "srt": "../ajariyawat/2026-12-15.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "14 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๓",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-17.mp3",
+     "srt": "../ajariyawat/2026-12-17.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "15 ม.ค. 2570 · ธรรมะรุ่งอรุณ ๕ หน้า ๑๒๙",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-19.mp3",
+     "srt": "../ajariyawat/2026-12-19.srt",
+     "minutes": 1
+    },
+    {
+     "use": "vitisa"
+    },
+    {
+     "use": "record"
+    },
+    {
+     "use": "closing"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "kind": "activity",
+   "title": "อาจาริยวาทช่วงเย็น",
+   "note": "16 ม.ค. 2570 · ธรรมะรุ่งอรุณ \"ปาฏิหาริย์แห่งบุญ\" หน้า ๒๒๒",
+   "steps": [
+    {
+     "use": "opening"
+    },
+    {
+     "type": "audio",
+     "title": "อาจาริยวาท · เสียงอ่าน AI",
+     "src": "../ajariyawat/2026-12-01.mp3",
+     "srt": "../ajariyawat/2026-12-01.srt",
      "minutes": 1
     },
     {
