@@ -312,7 +312,9 @@
     try { (await getJson('ajariyawat/entries.json')).forEach((en) => { entries[en.date] = en; }); } catch (e) { debug('entries failed ' + e); }
     try { audioIdx = await getJson('sukjai/audio/index.json'); } catch (e) { debug('ไม่มีเสียงอ่าน ใช้ข้อความอย่างเดียว'); }
     try { CARD = (await getJson('vidisa76m/index.json')).reader_card || {}; } catch (e) { debug('reader_card failed ' + e); }   // หน้าตาจอทองใช้ค่าเดียวกับ /vidisa76m
-    days.forEach((d) => { d.ready = !!(d.entry && entries[d.entry]); });
+    // วันที่เปิดอยู่แล้ว ถ้าอาจาริยวาทของวันนั้นเองมีเสียงแล้ว ใช้ของวันนั้นแทนเรื่องตัวอย่าง (ผู้ประสานงานตัดสิน 30 ธ.ค. 2569)
+    // วันที่ยังไม่มี entry ยังปิดอยู่ตามเดิม รอสถาบันเลือกเนื้อหา
+    days.forEach((d) => { if (d.entry && entries[d.date] && audioIdx.files && audioIdx.files[d.date]) d.entry = d.date; d.ready = !!(d.entry && entries[d.entry]); });
   }
   const readyDays = () => days.filter((d) => d.ready);
   // วันที่ควรเสนอก่อน: วันสำคัญที่ใกล้จะถึง (หรือวันนี้) ถ้าเลยหมดแล้วใช้วันแรก
